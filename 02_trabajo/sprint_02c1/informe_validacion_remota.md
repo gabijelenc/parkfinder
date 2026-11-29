@@ -42,3 +42,18 @@ Los dos usuarios sintéticos `qa.driver` y `qa.driver2` tienen perfil y rol `dri
 La comunicación con Supabase se confirmó por login, perfil, vehículos, reservas, historial y métricas respaldados por el backend. El recorrido previo había observado cero errores de consola, pero no se capturaron logs durante la sesión autenticada. No se guardaron PNG en el repositorio; las capturas se inspeccionaron en el navegador. Las mediciones previas registraron cero overflow horizontal, controles observados con nombre accesible e imágenes con `alt`; no se completó auditoría integral de contraste/teclado.
 
 **Conclusión:** los flujos autenticados del alcance Sprint 2C.1 se completaron con usuarios y datos sintéticos, y el check de Preview está en éxito. Antes de autorizar publicación definitiva o merge conviene que una persona revise los registros de prueba que permanecen (vehículo y pagos/booking históricos) y que se persista evidencia visual conforme al procedimiento del equipo. El PR #2 permanece abierto y sin merge; Mercado Pago sigue deshabilitado.
+
+
+## Continuación: diagnóstico del bloqueo Auth — 2026-11-29
+
+En esta sesión no se encontró ninguna herramienta MCP de Supabase disponible; por ello no se pudieron consultar usuarios/identidades de Auth, estado de confirmación, perfil/rol actuales, auth logs ni configuración/límites de correo, y tampoco se pudo usar la API administrativa. No se hicieron cambios de Auth ni reintentos de registro. La evidencia de 2026-11-26 indicaba que los usuarios `qa.driver` y `qa.driver2` estaban preparados con perfil y rol `driver`; esa información no se volvió a leer desde el proyecto en esta sesión.
+
+Los errores no bastan para atribuir una causa raíz: la documentación de Supabase explica que `Invalid login credentials` no distingue entre usuario inexistente, combinación email/contraseña incorrecta o usuario con acceso sólo social. `email rate limit exceeded` corresponde al error de envío `over_email_send_rate_limit`; el proveedor integrado documenta un máximo actual de 2 emails/hora para todo el proyecto. Hace falta comprobar Authentication → Logs y Authentication → Rate Limits, sin modificar límites, para confirmar los eventos/configuración reales.
+
+### Preparar usuario sintético sin correo
+
+La Admin API soporta `createUser` con `email_confirm: true` y no envía correo; requiere ejecución de servidor/credencial administrativa, que no está disponible aquí. Procedimiento mínimo en Dashboard: proyecto `qerrmfdpxbjwmeprwrbc` → Authentication → Users → Add user → **Create new user** (no Invite); asignar un email sintético nuevo, ingresar la contraseña directamente en el Dashboard y activar **Auto Confirm User**. La migración de Auth del repo define un trigger que debería crear perfil y rol `driver`; verificar la fila resultante en Users/Profile y la app. No desactivar confirmación global, no tocar hashes mediante SQL, y no guardar la contraseña/token en el repo. Referencias: [Create user (Supabase Auth Admin)](https://supabase.com/docs/reference/javascript/auth-admin-createuser), [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits), [Auth logs in Studio](https://supabase.com/docs/guides/observability/logs).
+
+### Pendientes dependientes
+
+Login con la cuenta administrativamente confirmada, actualización de perfil/vehículos/favoritos, flujos de reserva y verificación read-only de ledger/capacidad, persistencia entre sesiones y aislamiento real entre dos identidades no se ejecutaron en esta continuación. Reanudar tras crear/verificar la cuenta y disponer de una sesión de navegador; sin credenciales compartidas por chat, pedir al usuario que complete el login mediante takeover cuando corresponda. No se hicieron llamadas externas ni se activó Mercado Pago.
