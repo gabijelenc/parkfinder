@@ -53,3 +53,20 @@ Se inspeccionaron visualmente capturas de escritorio, móvil claro y móvil oscu
 ## Conclusión y siguiente paso
 
 El Preview está desplegado y el check de Cloudflare pasó para el commit `4aaab0a4de034df9b2597f56794ffdf9d9d51fc7`. Se completaron los flujos autenticados principales con datos sintéticos, incluidos pagos demo, extensión, aceptación y cancelación. Mercado Pago continúa deshabilitado. **El Sprint 2C.1 está funcionalmente validado para revisión humana, pero no declaro lista la publicación definitiva ni autorizo el merge** hasta que una persona revise el vehículo y los registros de prueba que permanecen en la base compartida, y el equipo decida si necesita capturas persistidas como requisito de aceptación. No se guardaron PNG y no se registraron logs de consola autenticados en esta pasada. El PR #2 queda abierto y sin fusionar.
+
+
+## Continuación Auth — 2026-11-29
+
+### Estado de diagnóstico
+
+No hubo conexión MCP Supabase disponible en esta sesión. Quedaron sin verificar por lectura remota el usuario que originó el intento fallido, confirmación actual, identity provider, perfil/rol frescos, logs Auth y límites de correo. No se hicieron registros repetidos, cambios de configuración, cambios de contraseña ni operaciones SQL sobre Auth.
+
+Interpretación limitada: el mensaje exacto `email rate limit exceeded` es compatible con el límite global de correo del proveedor integrado de Supabase (actualmente documentado como 2 emails/hora/proyecto). El mensaje `Invalid login credentials` no permite saber si la cuenta no existe, si contraseña/grant no coincide o si el usuario sólo tiene proveedor social. Consultar Dashboard → Logs → Auth y Authentication → Rate Limits para corroborar; no cambiar los límites.
+
+### Crear usuario confirmado sin enviar email
+
+La documentación oficial de Supabase permite Admin `createUser` con `email_confirm: true`, que no envía correo, pero esta sesión no ofrece la Admin API. Como alternativa mínima: Dashboard del proyecto → Authentication → Users → Add user → **Create new user**, no “Invite”; email sintético, contraseña introducida directamente por el usuario y **Auto Confirm User** activado. El trigger documentado en la migración `20261126000200_auth_user_trigger.sql` crea perfil y rol `driver`; comprobarlos tras el alta. No compartir la contraseña en chat ni persistirla en GitHub.
+
+### Pruebas pendientes
+
+No se continuó la batería autenticada ni las verificaciones directas de reservas, pagos, capacidad y aislamiento en esta pasada: hacerlo requiere una sesión autenticada válida y acceso de lectura al backend para distinguir efectos reales de estado local. Las pruebas del 26-11 siguen reflejadas en la tabla superior; aislamiento entre dos usuarios no estaba cubierto allí. No se ejecutaron operaciones sobre Mercado Pago.
