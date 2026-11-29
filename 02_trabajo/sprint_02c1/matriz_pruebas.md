@@ -25,4 +25,17 @@
 
 La manipulación de importe se bloquea en el contrato porque `pf_extend_booking(uuid, uuid)` no recibe importes; el importe se vuelve a calcular en PostgreSQL. La prueba H05 inspecciona la firma y comprueba que el usuario autenticado no puede modificar directamente `payments`. La actualización de precio se comprueba en H08. Las extensiones pagas/simuladas requieren pago incremental y no se habilitan desde la interfaz. H06 confirma que el importe pendiente se incrementa con el nuevo total.
 
-Pruebas ejecutadas: remotas SQL en Supabase y prueba remota paralela MCP. Pruebas locales de navegador y flujos visuales: **no ejecutadas**. Los checks de preview de Cloudflare en GitHub fallaron en commits del PR y no hay URL de preview ni evidencia de despliegue exitoso. El detalle de logs no es accesible mediante MCP; inspeccionarlo antes de aceptar el merge. El build log no pudo inspeccionarse vía MCP. Pruebas de MP reales o sandbox externo: **no ejecutadas y fuera de alcance**. No se usaron datos personales.
+Pruebas SQL remotas y prueba paralela MCP: ejecutadas según DB-T/H. Preview Cloudflare funcional, check de interfaz exitoso para commit 4aaab0a; ver resultados de QA final. Flujos autenticados principales se ejecutaron el 2026-11-26 con usuario sintético, según resultados.md. Mercado Pago externo/sandbox: **no ejecutado y fuera de alcance**. Sin datos personales reales.
+
+
+## Continuación Auth — 2026-11-29
+
+| ID | Caso | Tipo/entorno | Resultado |
+|---|---|---|---|
+| AUTH-D01 | Descubrir herramientas Supabase MCP disponibles | Herramientas de la sesión | BLOCKED: ninguna herramienta MCP de Supabase disponible en esta sesión; no se invocó Auth/SQL. |
+| AUTH-D02 | Existencia, confirmación, perfil, rol y proveedor del usuario del intento fallido | Supabase Auth remoto | NO VERIFICADO esta fecha; requiere MCP o lectura desde Dashboard. En QA previo (26-11) dos usuarios sintéticos tenían perfil/rol driver y qa.driver inició sesión. |
+| AUTH-D03 | Investigar error de envío en logs y límites de correo | Supabase Auth remoto | NO VERIFICADO: sin acceso a Auth Logs/configuración. No se repitió signup. Documentación oficial: proveedor integrado actualmente limita a 2 correos por hora/proyecto. |
+| AUTH-D04 | Crear cuenta mediante API administrativa con email confirmado | Admin API | BLOQUEADO: no se dispone de conexión/credencial Admin API segura. Supabase documenta createUser(email_confirm=true), que no envía email. |
+| AUTH-QA01 | Login, aislamiento de dos usuarios y persistencia posterior al diagnóstico | Preview real + Supabase | PENDIENTE en esta continuación; requiere credencial de una cuenta sintética auto-confirmada y verificación en Backend. |
+
+Acción Dashboard si se requiere nueva cuenta: Authentication → Users → Add user → Create new user (no Invite); email sintético, contraseña introducida privadamente y Auto Confirm User activado. La migración localiza un trigger que crea perfil/rol driver; confirmar ambos después del alta. No desactivar confirmación global ni ampliar límites de correo.
