@@ -57,3 +57,8 @@ La Admin API soporta `createUser` con `email_confirm: true` y no envía correo; 
 ### Pendientes dependientes
 
 Login con la cuenta administrativamente confirmada, actualización de perfil/vehículos/favoritos, flujos de reserva y verificación read-only de ledger/capacidad, persistencia entre sesiones y aislamiento real entre dos identidades no se ejecutaron en esta continuación. Reanudar tras crear/verificar la cuenta y disponer de una sesión de navegador; sin credenciales compartidas por chat, pedir al usuario que complete el login mediante takeover cuando corresponda. No se hicieron llamadas externas ni se activó Mercado Pago.
+
+
+## QA autenticado del 29/11/2026
+
+Pasaron persistencia, cambio entre dos cuentas driver sin exposición de vehículos ni reservas, extensión aceptada y recuperación del cupo 149→150 al cancelar. Cero errores o advertencias de consola observados. Conciliación directa del backend pendiente por falta de MCP Supabase. Ver [resultados](qa_final/resultados.md).
