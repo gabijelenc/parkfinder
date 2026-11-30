@@ -766,17 +766,27 @@
     if (!sb || backendMode !== 'supabase') {
       return { ok: false, code: 'BACKEND_UNAVAILABLE' };
     }
+    // A timestamp, missing token, or malformed quote cannot authorize a mutation.
+    if (typeof quoteId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(quoteId)) {
+      return { ok: false, code: 'QUOTE_REQUIRED' };
+    }
     try {
       var res = await sb.rpc('pf_extend_booking', {
         p_booking_id: bookingId,
         p_quote_id: quoteId
       });
       if (res.error) {
+        if (res.error.code === 'PGRST202' || res.error.code === 'PGRST203') {
+          return { ok: false, code: 'EXTENSION_CONTRACT_UNAVAILABLE' };
+        }
         return { ok: false, code: isNetworkError(res.error) ? 'NETWORK_ERROR' : 'RPC_ERROR', message: res.error.message };
       }
       return res.data || { ok: false, code: 'EMPTY_RESPONSE' };
     } catch (err) {
-      return { ok: false, code: isNetworkError(err) ? 'NETWORK_ERROR' : 'RPC_ERROR', message: err.message || String(err) };
+      if (err && (err.code === 'PGRST202' || err.code === 'PGRST203')) {
+        return { ok: false, code: 'EXTENSION_CONTRACT_UNAVAILABLE' };
+      }
+      return { ok: false, code: isNetworkError(err) ? 'NETWORK_ERROR' : 'RPC_ERROR', message: (err && err.message) || String(err) };
     }
   }
 

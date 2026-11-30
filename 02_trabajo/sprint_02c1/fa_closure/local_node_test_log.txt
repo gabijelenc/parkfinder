@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: FA-C01 missing/timestamp/malformed quote never sends RPC
+ok 1 - FA-C01 missing/timestamp/malformed quote never sends RPC
+  ---
+  duration_ms: 3.004073
+  type: 'test'
+  ...
+# Subtest: FA-C02 sends accepted UUID only, no timestamp or price
+ok 2 - FA-C02 sends accepted UUID only, no timestamp or price
+  ---
+  duration_ms: 1.561392
+  type: 'test'
+  ...
+# Subtest: FA-C03 unavailable/ambiguous RPC schema fails closed without legacy fallback
+ok 3 - FA-C03 unavailable/ambiguous RPC schema fails closed without legacy fallback
+  ---
+  duration_ms: 0.998173
+  type: 'test'
+  ...
+# Subtest: FA-C04 thrown contract error and network failure do not retry
+ok 4 - FA-C04 thrown contract error and network failure do not retry
+  ---
+  duration_ms: 1.216415
+  type: 'test'
+  ...
+# Subtest: FA-C05 server rejects stale quote without client changing the result
+ok 5 - FA-C05 server rejects stale quote without client changing the result
+  ---
+  duration_ms: 0.548606
+  type: 'test'
+  ...
+# Subtest: FA-C06 backend unavailable has no mutation or offline fallback
+ok 6 - FA-C06 backend unavailable has no mutation or offline fallback
+  ---
+  duration_ms: 0.644654
+  type: 'test'
+  ...
+# Subtest: FA-C07 partial reversal display: reversed and retained exact, simulation only
+ok 7 - FA-C07 partial reversal display: reversed and retained exact, simulation only
+  ---
+  duration_ms: 1.514821
+  type: 'test'
+  ...
+# Subtest: FA-C08 full simulated reversal displays zero retained fee
+ok 8 - FA-C08 full simulated reversal displays zero retained fee
+  ---
+  duration_ms: 0.604783
+  type: 'test'
+  ...
+# Subtest: FA-C09 historical/malformed reversal is not asserted as verified
+ok 9 - FA-C09 historical/malformed reversal is not asserted as verified
+  ---
+  duration_ms: 0.774101
+  type: 'test'
+  ...
+# Subtest: FA-C10 no demo reversal claim for real, external, active or offline booking
+ok 10 - FA-C10 no demo reversal claim for real, external, active or offline booking
+  ---
+  duration_ms: 0.806781
+  type: 'test'
+  ...
+# Subtest: FA-C11 new analytics values preserved; old server figures unavailable
+ok 11 - FA-C11 new analytics values preserved; old server figures unavailable
+  ---
+  duration_ms: 1.593871
+  type: 'test'
+  ...
+# Subtest: FA-C12 SQL structural guard: legacy overload contains no data mutation or quote inference
+ok 12 - FA-C12 SQL structural guard: legacy overload contains no data mutation or quote inference
+  ---
+  duration_ms: 0.26171
+  type: 'test'
+  ...
+# Subtest: FA-C13 SQL structural guard: explicit split, ledger event, no backfill and no full-amount refund aggregate
+ok 13 - FA-C13 SQL structural guard: explicit split, ledger event, no backfill and no full-amount refund aggregate
+  ---
+  duration_ms: 0.146754
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.601636

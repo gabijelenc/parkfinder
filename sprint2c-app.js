@@ -940,9 +940,11 @@
         '<div class="analytics-kpis">' +
           '<div class="analytics-kpi"><span>' + host.escapeHtml(ts('profile2c.kpiBookedArs')) + '</span><strong>' + host.formatArs(summary.bookedEstimatedArs) + '</strong></div>' +
           '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Pending payment' : 'Pendiente de pago') + '</span><strong>' + host.formatArs(summary.amountPendingArs) + '</strong></div>' +
-          '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Simulated demo paid' : 'Pagado simulado demo') + '</span><strong>' + host.formatArs(summary.simulatedPaidArs) + '</strong></div>' +
+          '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Simulated demo paid' : 'Pagado simulado demo') + '</span><strong>' + formatDemoAmount(summary.simulatedPaidArs) + '</strong></div>' +
           '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Externally approved' : 'Aprobado por proveedor') + '</span><strong>' + host.formatArs(summary.externallyApprovedArs) + '</strong></div>' +
-          '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Refunded' : 'Reembolsado') + '</span><strong>' + host.formatArs(summary.refundedArs) + '</strong></div>' +
+          '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Simulated reversal (demo)' : 'Revertido simulado (demo)') + '</span><strong>' + formatDemoAmount(summary.refundedArs) + '</strong></div>' +
+          '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Simulated fee retained' : 'Penalidad retenida (demo)') + '</span><strong>' + formatDemoAmount(summary.simulatedRetainedArs) + '</strong></div>' +
+          '<div class="analytics-kpi"><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Demo payment pending reconciliation' : 'Demo pendiente de conciliación') + '</span><strong>' + formatDemoAmount(summary.unreconciledDemoCancelledArs) + '</strong></div>' +
           '<div class="analytics-kpi"><span>' + host.escapeHtml(ts('profile2c.kpiBookingsCount')) + '</span><strong>' + summary.activeOrConfirmedCount + '</strong></div>' +
           '<div class="analytics-kpi"><span>' + host.escapeHtml(ts('profile2c.kpiBookedHours')) + '</span><strong>' + summary.bookedEstimatedHours + ' h</strong></div>' +
           '<div class="analytics-kpi"><span>' + host.escapeHtml(ts('profile2c.kpiActualHours')) + '</span><strong>' + (summary.actualParkedHours === null ? (host.state.lang === 'en' ? 'Unavailable' : 'No disponible') : summary.actualParkedHours + ' h') + '</strong></div>' +
@@ -1157,14 +1159,46 @@
     }
   }
 
+  function formatDemoAmount(amount) {
+    return amount == null || !Number.isFinite(amount)
+      ? host.escapeHtml(host.state.lang === 'en' ? 'Unavailable' : 'No disponible')
+      : host.formatArs(amount);
+  }
+
+  function demoCancellationNote(b) {
+    if (b.persistenceScope !== 'supabase_centralized' || b.status !== 'cancelled' ||
+        b.paymentMethod !== 'demo_simulated' || b.isTestPayment !== true) return '';
+    var ev = (b.events || []).find(function (e) {
+      return e.eventType === 'cancelled' && e.details && e.details.demo_reversal;
+    });
+    var r = ev && ev.details.demo_reversal;
+    var valid = r && r.is_test === true && r.real_payment === false && r.externally_verified === false &&
+      [r.original_amount, r.reversed_amount, r.retained_amount].every(function (n) {
+        return typeof n === 'number' && Number.isFinite(n) && n >= 0;
+      }) && Math.abs(r.original_amount - r.reversed_amount - r.retained_amount) < 0.005;
+    var en = host.state.lang === 'en';
+    if (valid && b.paymentStatus === 'refunded') {
+      return (en ? 'Simulated reversal: ' : 'Reversión simulada: ') + host.formatArs(r.reversed_amount) +
+        (en ? ' · Simulated fee: ' : ' · Penalidad demo: ') + host.formatArs(r.retained_amount) +
+        (en ? ' · No real charge or external refund.' : ' · Sin cobro real ni devolución externa.');
+    }
+    if (b.paymentStatus === 'approved' || b.paymentStatus === 'refunded') {
+      return en ? 'Historical demo payment pending reconciliation; no external refund asserted.' : 'Pago demo histórico pendiente de conciliación; sin devolución externa acreditada.';
+    }
+    return '';
+  }
+
   function computeLocalOrServerAnalytics(bookings, serverAnalytics) {
     if (serverAnalytics && serverAnalytics.ok && serverAnalytics.summary) {
       return {
         bookedEstimatedArs: Number(serverAnalytics.summary.bookedEstimatedArs || 0),
         amountPendingArs: Number(serverAnalytics.summary.amountPendingArs || 0),
-        simulatedPaidArs: Number(serverAnalytics.summary.simulatedPaidArs || 0),
+        // Old analytics cannot distinguish cancelled approved demo payments or partial reversals.
+        simulatedPaidArs: serverAnalytics.summary.simulatedReversedArs == null ? null : Number(serverAnalytics.summary.simulatedPaidArs || 0),
         externallyApprovedArs: Number(serverAnalytics.summary.externallyApprovedArs || 0),
-        refundedArs: Number(serverAnalytics.summary.refundedArs || 0),
+        refundedArs: serverAnalytics.summary.simulatedReversedArs == null ? null : Number(serverAnalytics.summary.simulatedReversedArs),
+        simulatedRetainedArs: serverAnalytics.summary.simulatedRetainedArs == null ? null : Number(serverAnalytics.summary.simulatedRetainedArs),
+        unreconciledDemoCancelledArs: serverAnalytics.summary.unreconciledDemoCancelledArs == null ? null : Number(serverAnalytics.summary.unreconciledDemoCancelledArs),
         activeOrConfirmedCount: Number(serverAnalytics.summary.activeOrConfirmedCount || 0),
         bookedEstimatedHours: Number(serverAnalytics.summary.bookedEstimatedHours || 0),
         actualParkedHours: null,
@@ -1190,9 +1224,11 @@
     return {
       bookedEstimatedArs: Math.round(ars),
       amountPendingArs: 0,
-      simulatedPaidArs: 0,
+      simulatedPaidArs: null,
       externallyApprovedArs: 0,
-      refundedArs: 0,
+      refundedArs: null,
+      simulatedRetainedArs: null,
+      unreconciledDemoCancelledArs: null,
       activeOrConfirmedCount: active.length,
       bookedEstimatedHours: Math.round(hrs * 100) / 100,
       actualParkedHours: null,
@@ -1367,6 +1403,10 @@
     if (code === 'QUOTE_EXPIRED' || code === 'QUOTE_STALE' || code === 'QUOTE_CHANGED') return host.state.lang === 'en' ? 'The extension quote changed or expired. Request a new quote and accept the updated amount.' : 'La cotización de extensión cambió o venció. Solicitá una nueva y aceptá el importe actualizado.';
     if (code === 'PAYMENT_INCREMENT_REQUIRED') return host.state.lang === 'en' ? 'Prepaid bookings require a separately verified incremental payment before extension.' : 'Las reservas prepagas requieren un pago incremental verificado antes de extenderse.';
     if (code === 'PAYMENT_METHOD_MISMATCH') return host.state.lang === 'en' ? 'The payment method cannot be changed after creating the hold.' : 'No se puede cambiar el medio de pago después de crear la retención.';
+    if (code === 'CLIENT_UPDATE_REQUIRED' || code === 'EXTENSION_CONTRACT_UNAVAILABLE') return host.state.lang === 'en' ? 'Extension is unavailable for this version. Refresh ParkFinder and request a new quote.' : 'La extensión no está disponible en esta versión. Actualizá ParkFinder y solicitá una nueva cotización.';
+    if (code === 'QUOTE_REQUIRED') return host.state.lang === 'en' ? 'Request and accept a new server quote before extending.' : 'Solicitá y aceptá una nueva cotización del servidor antes de extender.';
+    if (code === 'PAYMENT_LEDGER_INCONSISTENT') return host.state.lang === 'en' ? 'Payment records need review. No cancellation or refund was recorded.' : 'Los registros de pago requieren revisión. No se registró cancelación ni devolución.';
+    if (code === 'PAYMENT_VERIFICATION_REQUIRED') return host.state.lang === 'en' ? 'Provider payment verification is required; no external refund was recorded.' : 'Se requiere verificar el pago con el proveedor; no se registró devolución externa.';
     if (code === 'PAST_START_TIME') return host.t('validation.PAST_DATE');
     if (code === 'NO_AVAILABILITY' || code === 'OUT_OF_HOURS' || code === 'VEHICLE_TYPE_NOT_ACCEPTED' || code === 'HEIGHT_EXCEEDS_CLEARANCE' || code === 'EXCEEDS_MAX_DURATION') {
       return host.t('validation.' + code, {
@@ -1730,6 +1770,7 @@
             '</div>' +
             quoteLine +
             awaitingNote +
+            (demoCancellationNote(b) ? '<div class="muted small">' + host.escapeHtml(demoCancellationNote(b)) + '</div>' : '') +
             eventsHtml +
             '<div class="booking-actions">' + actions + '</div>' +
           '</div>';
@@ -1908,6 +1949,9 @@
       var res = await Sb().extendBooking(b.uuid, p.quoteId);
       if (!res.ok) {
         extendState.error = mapServerError(res);
+        if (['QUOTE_EXPIRED', 'QUOTE_STALE', 'QUOTE_CHANGED', 'QUOTE_REQUIRED', 'CLIENT_UPDATE_REQUIRED', 'EXTENSION_CONTRACT_UNAVAILABLE'].indexOf(res.code) !== -1) {
+          extendState.preview = null;
+        }
         renderExtendModal();
         return;
       }
