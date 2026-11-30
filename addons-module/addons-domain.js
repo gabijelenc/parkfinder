@@ -245,7 +245,10 @@
       if (bp.requiresVehicleMovementConsent) requiresMovementConsent = true;
     });
 
-    const addonsSubtotalArs = cleanSelected.reduce((sum, item) => sum + item.priceArs, 0);
+    const cleaningAddonsSubtotalArs = cleanSelected.reduce((sum, item) => sum + item.priceArs, 0);
+    const evEstimate = params.evEstimate || null;
+    const evChargingSubtotalArs = evEstimate ? Number(evEstimate.estimatedCostArs || 0) : 0;
+    const addonsSubtotalArs = cleaningAddonsSubtotalArs + evChargingSubtotalArs;
     const grandTotalArs = parkingSubtotalArs + addonsSubtotalArs;
     const requiresExplicitConsent = requiresAccessConsent || requiresMovementConsent;
     const selectedCodes = cleanSelected.map((x) => x.serviceCode);
@@ -253,13 +256,21 @@
     return {
       quoteId: `Q-ADD-${quoteVersion}-${facility ? facility.slug : 'fac'}`,
       quoteVersion: quoteVersion,
-      fingerprint: buildInputFingerprint(facility ? facility.id : '', vehicleType, stayDurationMinutes, selectedCodes),
+      fingerprint: buildInputFingerprint(
+        facility ? facility.id : '',
+        vehicleType,
+        stayDurationMinutes,
+        selectedCodes.concat(evEstimate ? [`ev:${evEstimate.chargerId}`] : [])
+      ),
       currency: 'ARS',
       parkingSubtotalArs: parkingSubtotalArs,
+      cleaningAddonsSubtotalArs: cleaningAddonsSubtotalArs,
+      evChargingSubtotalArs: evChargingSubtotalArs,
       addonsSubtotalArs: addonsSubtotalArs,
       grandTotalArs: grandTotalArs,
       selectedItems: cleanSelected,
       selectedCodes: selectedCodes,
+      evEstimate: evEstimate,
       droppedReasons: droppedReasons,
       totalServiceDurationMin: totalServiceDurationMin,
       requiresExplicitConsent: requiresExplicitConsent,
