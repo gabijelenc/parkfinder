@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="urban-minimal.css" />
 <script>
 (function () {
   try {
@@ -209,6 +210,8 @@
 
         <!-- Vehicle Segment -->
         <div class="sf-seg sf-vehicle">
+          <label class="sf-label" for="profileVehicleSel" id="profileVehicleLabel">Mi vehículo / My vehicle</label>
+          <select id="profileVehicleSel" hidden></select>
           <div class="sf-label"><label for="vehicleSel" data-i18n="search.vehicle">Vehículo</label></div>
           <select id="vehicleSel">
             <option value="motorcycle" data-i18n="vehicle.option.motorcycle">Moto · hasta 1,30 m</option>
@@ -4925,5 +4928,6 @@ if (document.readyState === 'loading') {
   init();
 }
 </script>
+<script src="urban-minimal.js"></script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+/* Urban Minimal v0.2, approved reference refined onto the functional V2 shell. */
+:root,[data-theme="light"] {
+  --bg:#f8fafc; --surface:#fff; --surface-elevated:#fff; --ink:#182635;
+  --ink-muted:#526277; --border:#dce5eb; --accent-text:#006b52;
+  --radius-lg:14px; --shadow-sm:0 2px 12px rgba(11,18,32,.035);
+}
+[data-theme="dark"] { --bg:#0b1220; --surface:#172435; --surface-elevated:#172435; --accent-text:#75e1b5; }
+.search-meta-bar { padding-bottom:8px; }
+.search-heading .muted,.sf-presets-col,.filter-divider { display:none; }
+.search-card { border-radius:14px; box-shadow:var(--shadow-sm); }
+.filter-bar { padding-block:8px; }
+.filter-chips .chip,.filter-selects > select { display:none; }
+.filter-selects { margin-left:auto; }
+#resultsList .card { border-radius:14px; box-shadow:var(--shadow-sm); overflow:visible; }
+#resultsList .card-media { height:44px; min-height:44px; background:transparent; overflow:visible; }
+#resultsList .card-media img,#resultsList .card-media-overlay,
+#resultsList .illustrative-badge,#resultsList .card-photo-count,
+#resultsList .card-rec-badges { display:none; }
+#resultsList .card-media-actions { top:4px; right:12px; }
+#resultsList .card-icon-pill { background:var(--surface); color:var(--ink); border:1px solid var(--border); width:40px; height:40px; }
+#resultsList .card-body { padding:8px 16px 16px; }
+#resultsList .price-avg,#resultsList .rating-row,#resultsList .tags { display:none; }
+#resultsList .card-top { gap:12px; }
+#resultsList .card-identity h3 { font-size:16px; }
+#resultsList .price strong { font-size:20px; }
+#resultsList .card-foot { margin-top:12px; }
+#resultsList .card-links .btn-directions { display:none; }
+#profileVehicleSel { max-width:100%; }
+#profileVehicleLabel { font-size:11px; color:var(--ink-muted); }
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; }
+@media (min-width:901px) {
+  .search-form { gap:8px; }
+  .layout { min-height:530px; }
+}
+@media (max-width:900px) {
+  .search-meta-bar { display:none; }
+  .filter-bar-wrap { position:relative; z-index:20; }
+  .filter-bar { flex-wrap:wrap; gap:8px; }
+  .quick-sort-group { flex-wrap:wrap; }
+  .filter-left { min-width:0; flex-wrap:wrap; }
+  .filter-chips { display:flex; }
+  .brand-tagline { display:none; }
+  #resultsList .card-top { flex-wrap:wrap; }
+  #resultsList .card-top .price { text-align:left; }
+}

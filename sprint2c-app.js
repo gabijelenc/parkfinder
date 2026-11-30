@@ -507,7 +507,7 @@
 
       var defVeh = host.state.vehicles.find(function (v) { return v.is_default; }) || host.state.vehicles[0];
       if (defVeh) {
-        host.state.selectedVehicleId = defVeh.id;
+        host.state.selectedVehicleId = host.state.vehicles.length === 1 ? defVeh.id : null;
       }
 
       if (bundle.profile) {
@@ -527,6 +527,7 @@
       host.updateFavoritesCount();
     }
 
+    if (window.ParkFinderUrban) window.ParkFinderUrban.syncVehicles();
     await refreshServerBookings();
     updateBackendModeUi();
   }
@@ -1312,11 +1313,8 @@
   function pickBestVehicleForCheckout() {
     var vehicles = host.state.vehicles || [];
     if (vehicles.length === 0) return null;
-    var exactDefault = vehicles.find(function (v) { return v.is_default && v.vehicle_type === host.state.vehicleType; });
-    if (exactDefault) return exactDefault;
-    var exactAny = vehicles.find(function (v) { return v.vehicle_type === host.state.vehicleType; });
-    if (exactAny) return exactAny;
-    return vehicles.find(function (v) { return v.is_default; }) || vehicles[0];
+    if (vehicles.length === 1) return vehicles[0];
+    return vehicles.find(function (v) { return v.id === host.state.selectedVehicleId; }) || null;
   }
 
   async function createHoldForCurrentCheckout(garage, vehicleId) {
@@ -1453,6 +1451,7 @@
         '<div class="form-field" style="margin-bottom:10px">' +
           '<label for="checkoutVehicleSel">' + host.escapeHtml(ts('checkout.selectVehicle')) + '</label>' +
           '<select id="checkoutVehicleSel">' +
+            (!host.state.selectedVehicleId ? '<option value="" selected disabled>' + host.escapeHtml(host.state.lang === 'en' ? 'Choose your vehicle' : 'Elegí tu vehículo') + '</option>' : '') +
             vehicles.map(function (v) {
               var sel = v.id === host.state.selectedVehicleId ? ' selected' : '';
               return '<option value="' + host.escapeHtml(v.id) + '"' + sel + '>' +
@@ -1551,6 +1550,12 @@
           await Sb().cancelBooking(host.state.activeHold.id, 'vehicle_changed_in_checkout');
         }
         host.state.selectedVehicleId = vehSel.value;
+        var vehicle = host.state.vehicles.find(function (v) { return v.id === vehSel.value; });
+        if (vehicle) {
+          host.q('#vehicleSel').value = vehicle.vehicle_type;
+          host.readForm();
+        }
+        if (window.ParkFinderUrban) window.ParkFinderUrban.syncVehicles();
         host.state.checkoutIdempotencyKey = Sb().generateUuidV4();
         createHoldForCurrentCheckout(garage, vehSel.value);
       });
