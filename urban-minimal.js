@@ -1,5 +1,10 @@
 (function () {
   'use strict';
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('.lang-btn,[data-prof-lang],#themeToggleBtn,#profileThemeBtn')) {
+      window.ParkFinderApp.state.preferencesChosenThisPage = true;
+    }
+  }, true);
   var select = document.getElementById('profileVehicleSel');
   var label = document.getElementById('profileVehicleLabel');
   function syncVehicles() {

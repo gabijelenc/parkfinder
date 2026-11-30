@@ -511,7 +511,7 @@
         host.state.selectedVehicleId = host.state.vehicles.length === 1 ? defVeh.id : (host.state.vehicleChoiceExplicit && host.state.vehicles.some(function (v) { return v.id === host.state.selectedVehicleId; }) ? host.state.selectedVehicleId : null);
       }
 
-      if (bundle.profile) {
+      if (bundle.profile && !host.state.preferencesChosenThisPage) {
         if (bundle.profile.preferred_theme && bundle.profile.preferred_theme !== host.state.theme) {
           host.applyTheme(bundle.profile.preferred_theme, true);
         }

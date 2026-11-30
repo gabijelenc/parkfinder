@@ -14,7 +14,7 @@ sql(){ docker exec -i "$pg" psql -XqAt -U postgres -d parkfinder -v ON_ERROR_STO
 sql < "$pfbase/platform.sql"
 for file in supabase/migrations/*.sql supabase/sprint_02c/{01_,02_,04_,05_,06_,08_,09_}*.sql; do sql < "$file" > /dev/null; echo "OK $file"; done
 docker run -d --name "$rest" --network "$net" -e "PGRST_DB_URI=postgres://authenticator@$pg:5432/parkfinder" -e PGRST_DB_ANON_ROLE=anon -e PGRST_JWT_SECRET="$PF_LOCAL_JWT_SECRET" postgrest/postgrest:v14.1 >/dev/null
-docker run -d --name "$http" --network "$net" --entrypoint sleep curlimages/curl:8.17.0 3000 >/dev/null
+docker run -d --name "$http" --network "$net" --entrypoint sleep curlimages/curl:8.17.0 2147483647 >/dev/null
 for c in "$pg" "$rest" "$http"; do test "$(docker inspect "$c" --format '{{len .HostConfig.PortBindings}}')" = 0; echo "$c ports=0"; done
 sleep 2
 sql < tools/academic/operator.sql

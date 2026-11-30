@@ -176,7 +176,8 @@ with sync_playwright() as pw:
                         p.wait_for_selector("#app .app-header")
                     if name == "driver":
                         p.locator('.lang-btn[data-lang="' + lang + '"]').click()
-                        p.evaluate("(t)=>ParkFinderApp.setTheme(t)", theme)
+                        if p.evaluate("document.documentElement.dataset.theme") != theme:
+                            p.click("#themeToggleBtn")
                     else:
                         if p.evaluate("document.documentElement.lang") != lang:
                             p.locator('[data-action="toggle-lang"]').first.click()
