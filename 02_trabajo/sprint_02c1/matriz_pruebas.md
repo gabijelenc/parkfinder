@@ -39,3 +39,8 @@ Pruebas SQL remotas y prueba paralela MCP: ejecutadas según DB-T/H. Preview Clo
 | AUTH-QA01 | Login, aislamiento de dos usuarios y persistencia posterior al diagnóstico | Preview real + Supabase | PENDIENTE en esta continuación; requiere credencial de una cuenta sintética auto-confirmada y verificación en Backend. |
 
 Acción Dashboard si se requiere nueva cuenta: Authentication → Users → Add user → Create new user (no Invite); email sintético, contraseña introducida privadamente y Auto Confirm User activado. La migración localiza un trigger que crea perfil/rol driver; confirmar ambos después del alta. No desactivar confirmación global ni ampliar límites de correo.
+
+
+## QA autenticado del 29/11/2026
+
+Pasaron persistencia, cambio entre dos cuentas driver sin exposición de vehículos ni reservas, extensión aceptada y recuperación del cupo 149→150 al cancelar. Cero errores o advertencias de consola observados. Conciliación directa del backend pendiente por falta de MCP Supabase. Ver [resultados](qa_final/resultados.md).
