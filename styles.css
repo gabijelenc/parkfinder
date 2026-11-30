@@ -4352,3 +4352,52 @@ main {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* A visible status gets its own row above the dialog. */
+body:has(.modal.show) .toast {
+  top: max(8px, env(safe-area-inset-top));
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  width: max-content;
+  max-width: min(32rem, calc(100% - 24px));
+  transform: translateX(-50%);
+  transition: none;
+}
+body:has(#toast.show) .modal.show {
+  padding-top: calc(max(8px, env(safe-area-inset-top)) + var(--toast-height, 4rem) + 8px);
+}
+.modal.show > .modal-card { max-height: 100%; }
+
+.action-dialog {
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+}
+.action-dialog > .modal-head,
+.action-dialog > .modal-actions {
+  flex: none;
+  padding: 12px clamp(12px, 3vw, 24px);
+}
+.action-dialog .dialog-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px clamp(12px, 3vw, 24px) 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.action-dialog .modal-actions button,
+.action-dialog .modal-head button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.action-dialog button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .modal:has(.action-dialog) { padding-inline: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .action-dialog .modal-actions { gap: 6px; }
+}

@@ -1437,7 +1437,6 @@
       holdHtml =
         '<div id="holdBanner" class="hold-banner is-expired">' +
           '<span>' + host.escapeHtml(ts('checkout.holdExpired')) + '</span>' +
-          '<button type="button" class="btn btn-secondary btn-sm" id="reholdBtn">' + host.escapeHtml(ts('checkout.reholdBtn')) + '</button>' +
         '</div>';
     } else if (hold) {
       var rem = formatRemainingMMSS(Date.parse(hold.holdExpiresAt) - Date.now());
@@ -1501,7 +1500,7 @@
     var canConfirm = !!(hold && !holdExpired && !options.errorMessage);
 
     container.innerHTML =
-      '<div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">' +
+      '<div class="action-dialog modal-card wide" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">' +
         '<div class="modal-head">' +
           '<div>' +
             '<h3 id="reserveTitle">' + host.escapeHtml(host.t('reserve.title')) + '</h3>' +
@@ -1510,6 +1509,7 @@
           '<button class="icon-btn" type="button" data-close="reserveModal" aria-label="' + host.escapeHtml(host.t('common.close')) + '">×</button>' +
         '</div>' +
 
+        '<div class="dialog-scroll">' +
         holdHtml +
 
         '<div class="summary-grid">' +
@@ -1533,8 +1533,10 @@
           '<span>' + host.escapeHtml(ts('checkout.serverScopeNote')) + '</span>' +
         '</div>' +
 
+        '</div>' +
         '<div class="modal-actions">' +
           '<button class="btn btn-ghost" type="button" data-close="reserveModal">' + host.escapeHtml(host.t('common.cancel')) + '</button>' +
+          (holdExpired ? '<button type="button" class="btn btn-secondary btn-sm" id="reholdBtn">' + host.escapeHtml(ts('checkout.reholdBtn')) + '</button>' : '') +
           '<button id="reserveConfirmBtn" class="btn btn-primary" type="button"' + (!canConfirm ? ' disabled' : '') + '>' +
             host.escapeHtml(host.t('reserve.confirm')) +
           '</button>' +
@@ -1778,12 +1780,13 @@
     }
 
     container.innerHTML =
-      '<div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="bookingsTitle">' +
+      '<div class="action-dialog modal-card wide" role="dialog" aria-modal="true" aria-labelledby="bookingsTitle">' +
         '<div class="modal-head">' +
           '<div><h3 id="bookingsTitle">' + host.escapeHtml(host.t('bookings.title')) + '</h3><p class="modal-sub">' + host.escapeHtml(isServerMode() ? ts('mode.supabase') : host.t('bookings.subtitle')) + '</p></div>' +
           '<button class="icon-btn" type="button" data-close="bookingsModal" aria-label="' + host.escapeHtml(host.t('common.close')) + '">×</button>' +
         '</div>' +
 
+        '<div class="dialog-scroll">' +
         '<div class="booking-tabs" role="tablist">' +
           '<button type="button" class="booking-tab" role="tab" data-b-tab="all" aria-selected="' + (tab === 'all') + '">' + host.escapeHtml(ts('bookings2c.tabAll', { n: counts.all })) + '</button>' +
           '<button type="button" class="booking-tab" role="tab" data-b-tab="active" aria-selected="' + (tab === 'active') + '">' + host.escapeHtml(ts('bookings2c.tabActive', { n: counts.active })) + '</button>' +
@@ -1795,6 +1798,7 @@
         spotlightHtml +
         bodyHtml +
 
+        '</div>' +
         '<div class="modal-actions">' +
           '<button class="btn btn-secondary" type="button" data-close="bookingsModal">' + host.escapeHtml(host.t('common.close')) + '</button>' +
         '</div>' +
@@ -2003,7 +2007,7 @@
     var p = extendState.preview;
 
     container.innerHTML =
-      '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="extendTitle">' +
+      '<div class="action-dialog modal-card" role="dialog" aria-modal="true" aria-labelledby="extendTitle">' +
         '<div class="modal-head">' +
           '<div>' +
             '<h3 id="extendTitle">' + host.escapeHtml(ts('extend.title')) + '</h3>' +
@@ -2012,6 +2016,7 @@
           '<button class="icon-btn" type="button" data-close="extendModal" aria-label="' + host.escapeHtml(host.t('common.close')) + '">×</button>' +
         '</div>' +
 
+        '<div class="dialog-scroll">' +
         '<div class="summary-grid" style="margin-bottom:12px">' +
           '<div><span>' + host.escapeHtml(ts('extend.currentEnd')) + '</span><strong>' + host.escapeHtml((b.departureDate || b.date) + ' · ' + b.departure) + '</strong></div>' +
           '<div><span>' + host.escapeHtml(host.t('bookings.total')) + '</span><strong>' + host.formatArs(b.cost) + '</strong></div>' +
@@ -2041,6 +2046,7 @@
             '</div>'
           : '') +
 
+        '</div>' +
         '<div class="modal-actions">' +
           '<button type="button" class="btn btn-ghost" data-close="extendModal">' + host.escapeHtml(host.t('common.cancel')) + '</button>' +
           '<button type="button" class="btn btn-secondary" id="extPreviewBtn">' + host.escapeHtml(ts('extend.previewBtn')) + '</button>' +

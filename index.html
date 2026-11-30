@@ -1588,6 +1588,12 @@ function escapeHtml(value) {
   });
 }
 
+// Reserve the rendered status height, including translated lines on narrow screens.
+new ResizeObserver(function () {
+  const height = document.getElementById('toast').offsetHeight;
+  document.documentElement.style.setProperty('--toast-height', height + 'px');
+}).observe(document.getElementById('toast'));
+
 function toast(message, type) {
   const node = q('#toast');
   if (!node) return;
