@@ -33,6 +33,7 @@ New runs are recorded in the accompanying logs/matrices:
 - Eight integrated workflow checks, including local SQL parking, linked services, operator propagation, cross-module wash guard and optional EV.
 - 48 surface observations across three surfaces, four viewports, two themes and ES/EN. The matrix groups these into 16 rows. Effective locale/theme and horizontal overflow are asserted.
 - Four vehicle/checkout checks, including zero/two vehicles, SQL hold replacement, keyboard UUID acceptance at 320 px, cancellation and expiry.
+- Four preserved UI checks for favorites, comparison, filters and signout.
 - Four local operator SQL checks, including foreign facility rejection, invalid transition, two-request races, event/audit uniqueness and QR revocation.
 
 The selection is justified by the changes to navigation, rendering, shared state, vehicle choice and local operation transitions. Historical clean seed/financial/concurrency evidence remains separate. The current laboratory startup logs demonstrate baseline, full synthetic seed and 09 application from an empty local database.

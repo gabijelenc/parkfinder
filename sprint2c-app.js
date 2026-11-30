@@ -489,6 +489,7 @@
     host.state.vehicles = [];
     host.state.selectedVehicleId = null;
     host.state.vehicleChoiceExplicit = false;
+    if (window.ParkFinderUrban) window.ParkFinderUrban.syncVehicles();
     host.state.notifications = [];
     host.state.serverBookings = [];
     host.state.analytics = null;
