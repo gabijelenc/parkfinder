@@ -186,7 +186,7 @@
 
       // No-Show Dialog
       noShowDialogTitle: 'Registrar no-show verificado (simulado)',
-      noShowDialogDesc: 'Solo tras cumplirse la tolerancia de 15 minutos y verificar ausencia física. Política propuesta (R06): sin cobros ni sanciones reales.',
+      noShowDialogDesc: 'Solo tras cumplirse la tolerancia de 15 minutos y verificar ausencia física. Política propuesta (R06): sin cobros ni sanciones reales. No-show no se persiste en SQL; solo ingreso y egreso se escriben en SQL local.',
       noShowReasonLabel: 'Constancia de verificación',
       noShowReasonPlaceholder: 'Ej. Verificado en acceso y playa tras 20 min de tolerancia sin contacto del conductor.',
       confirmNoShowBtn: 'Confirmar no-show verificado (simulado)',
@@ -474,7 +474,7 @@
 
       // No-Show Dialog
       noShowDialogTitle: 'Record verified no-show (simulated)',
-      noShowDialogDesc: 'Only after the 15-minute grace period has elapsed and physical absence is verified. Proposed policy (R06): no real penalties or charges.',
+      noShowDialogDesc: 'Only after the 15-minute grace period has elapsed and physical absence is verified. Proposed policy (R06): no real penalties or charges. No-show is not persisted in SQL; only admission and exit are written to local SQL.',
       noShowReasonLabel: 'Verification record',
       noShowReasonPlaceholder: 'e.g. Checked entrance and bay after 20 min grace with no driver contact.',
       confirmNoShowBtn: 'Confirm verified no-show (simulated)',

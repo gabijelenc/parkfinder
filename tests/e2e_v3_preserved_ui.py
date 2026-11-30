@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     p = b.new_page(viewport={"width": 1280, "height": 720}, bypass_csp=True)
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
-    p.goto("http://127.0.0.1:3187")
+    p.goto(os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207"))
     p.click("#academicEnter")
     p.wait_for_function(
         "ParkFinderApp.state.user!==null && ParkFinderApp.state.vehicles.length===1"

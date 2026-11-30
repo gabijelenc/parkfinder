@@ -107,9 +107,39 @@
     else ui.vehicleProfileKey = 'ice_car';
   }
 
+  function showActionFailure(result) {
+    const en=ui.lang==='en';
+    const active=result && ['ACTIVE_EV_SESSION_IN_PROGRESS','ACTIVE_WASH_SERVICE_IN_PROGRESS'].includes(result.code);
+    showToast(active
+      ? (en?'Finish or safely interrupt the active wash/EV session before cancelling. Parking is unchanged.':'Finalizá o interrumpí de forma segura el lavado o la carga EV antes de cancelar. El estacionamiento no cambió.')
+      : (en?'Action not confirmed. Check the local laboratory and retry after reviewing the state.':'Acción no confirmada. Revisá el laboratorio local y reintentá tras comprobar el estado.'));
+  }
+
   async function refreshAll(options) {
+    try {
+      await refreshAllImpl(options);
+      document.getElementById('local-recovery')?.remove();
+    } catch (error) {
+      let panel=document.getElementById('local-recovery');
+      if (!panel) {
+        panel=document.createElement('section');panel.id='local-recovery';panel.className='banner banner-danger';panel.setAttribute('role','alert');
+        document.getElementById('app').prepend(panel);
+      }
+      const en=ui.lang==='en';
+      panel.replaceChildren();
+      const title=document.createElement(document.querySelector('#app h1')?'h2':'h1');title.textContent=en?'Services temporarily unavailable':'Servicios temporalmente no disponibles';
+      const text=document.createElement('p');text.textContent=error.code==='OPERATIONAL_STATE_CONFLICT'
+        ? (en?'Parking and operational state disagree. Stop and review local data.':'El estacionamiento y el estado operativo no coinciden. Detené el flujo y revisá los datos locales.')
+        : (en?'Check the local laboratory, then retry. No confirmation was sent automatically.':'Revisá el laboratorio local y reintentá. No se envió una confirmación automática.');
+      const retry=document.createElement('button');retry.type='button';retry.className='btn-primary';retry.textContent=en?'Retry':'Reintentar';retry.onclick=async()=>{retry.disabled=true;await refreshAll({recalculateQuote:true});retry.disabled=false;};
+      panel.append(title,text,retry);
+    }
+  }
+
+  async function refreshAllImpl(options) {
     const opts = options || {};
     ui.context = await adapter.getContext();
+    if (!ui.context.ok) throw Object.assign(new Error(ui.context.code),{code:ui.context.code});
     if (ui.context.linkedParking) {
       const b = ui.context.linkedParking;
       ui.facilityId = b.facilitySlug.replace('garage-', 'fac-');
@@ -128,6 +158,7 @@
     }
 
     ui.catalogData = await adapter.listFacilityCatalog(ui.facilityId, ui.vehicleType, ui.stayDurationMinutes);
+    if (!ui.catalogData.ok) throw Object.assign(new Error(ui.catalogData.code),{code:ui.catalogData.code});
     ui.chargersData = await adapter.listFacilityChargers(ui.facilityId, {
       vehicleProfileKey: ui.vehicleProfileKey,
       startsAtIso: ui.startsAtIso,
@@ -658,7 +689,7 @@
                   ` : ''}
                 </div>
                 ${b.bookingStatus === 'cancelled' ? `<p class="micro" style="color:var(--danger-ink)">${esc(t('bookingCancelledNote'))}</p>` : ''}
-                ${b.evSessions && b.evSessions.length ? b.evSessions.map((s) => `
+                ${ui.context.evPilotEnabled && b.evSessions && b.evSessions.length ? b.evSessions.map((s) => `
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;background:var(--panel-subtle);border-radius:8px;margin-top:6px" data-ev-session-row="${esc(s.id)}">
                     <div class="small">
                       <strong class="mono">${esc(s.sessionCode)}</strong> · ⚡ ${esc(s.chargerId)} (${esc(s.linkedBayLabel)} · ${s.connectorType.toUpperCase()} ${s.nominalKw} kW · ${s.deliveredKwh != null ? s.deliveredKwh : s.estimatedKwh} kWh est. · ${esc(I18n.formatArs(s.lockedEstimatedCostArs, ui.lang))}) ${evStatusBadge(s.status)}
@@ -1422,19 +1453,19 @@
       if (res.ok) {
         showToast(t('serviceCancelledKeepParkingNote'));
         await refreshAll({ recalculateQuote: true });
-      }
+      } else { showActionFailure(res); }
     } else if (action === 'cancel-ev-only') {
       const res = await adapter.cancelEvSessionOnly(btn.getAttribute('data-id'));
       if (res.ok) {
         showToast(t('evPartialCancelledToast'));
         await refreshAll({ recalculateQuote: true });
-      }
+      } else { showActionFailure(res); }
     } else if (action === 'cancel-booking') {
       const res = await adapter.cancelFullBooking(btn.getAttribute('data-id'));
       if (res.ok) {
         showToast(t('bookingCancelledNote'));
         await refreshAll({ recalculateQuote: true });
-      }
+      } else { showActionFailure(res); }
     } else if (action === 'op-filter') {
       ui.opFilter = btn.getAttribute('data-val');
       render();

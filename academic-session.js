@@ -79,12 +79,16 @@ document.addEventListener('DOMContentLoaded', function () {
     from: makeQuery,
     rpc(fn, args) {
       if (fn === 'pf_cancel_booking') {
-        var services = JSON.parse(localStorage.getItem('parkfinder_v3_addons_antigravity_v1') || '{"evSessions":[]}');
-        if ((services.evSessions || []).some(function (s) { return s.bookingId === args.p_booking_id && s.status === 'charging'; })) {
-          return Promise.resolve({data:{ok:false,code:'EV_ACTIVE_REQUIRES_INTERRUPT'},error:null});
-        }
+        if (!window.ParkFinderAcademic) return Promise.resolve({data:{ok:false,code:'SERVICE_STATE_UNAVAILABLE'},error:null});
+        return window.ParkFinderAcademic.cancelParking(args.p_booking_id,async function () {
+          const result=await post('rpc',{fn,args:args || {}});
+          return result.error ? {ok:false,code:result.error.code || 'LOCAL_BACKEND_UNAVAILABLE'} : result.data;
+        }).then(data => ({data,error:null}));
       }
-      return post('rpc', { fn, args: args || {} });
+      return post('rpc', { fn, args: args || {} }).then(function (result) {
+        if (result.data && result.data.ok && !['pf_get_my_bookings','pf_get_catalog_availability'].includes(fn) && window.ParkFinderAcademic) window.ParkFinderAcademic.invalidateParking();
+        return result;
+      });
     }
   };
   return window.ParkFinderApp.setSupabaseClientOverride(mockClient, 'supabase');

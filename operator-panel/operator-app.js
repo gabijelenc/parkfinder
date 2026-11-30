@@ -1010,6 +1010,7 @@
 
     openDialog(t('checkOutDialogTitle'), `
       <p class="small muted">${esc(t('checkOutDialogDesc'))}</p>
+      <p class="small muted" id="checkout-clock-hint">${ui.lang==='en'?'Simulated clock: advance +30 min before checkout if it has not passed check-in. No real payment is recorded.':'Reloj simulado: avanzá +30 min antes del egreso si aún no superó el ingreso. No se registra un pago real.'}</p>
       <div class="panel" style="margin-top:12px;padding:12px;background:var(--panel-subtle)">
         <strong class="mono">${esc(b.bookingCode)}</strong> · ${esc(b.driverName)} (${esc(b.vehicle.plate)})<br>
         <span class="small muted">Check-in: ${I18n.formatDateTimeBA(b.checkedInAt, ui.lang)} · ${esc(t('plannedLabel'))}: ${I18n.formatTimeBA(b.startsAt, ui.lang)}–${I18n.formatTimeBA(b.endsAt, ui.lang)}</span>

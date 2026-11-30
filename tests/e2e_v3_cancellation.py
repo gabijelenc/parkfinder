@@ -28,14 +28,14 @@ with sync_playwright() as pw:
         "**/*",
         lambda r: (
             r.continue_()
-            if r.request.url.startswith("http://127.0.0.1:3187/")
+            if r.request.url.startswith((os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")+"/"))
             else (external.append(r.request.url), r.abort())[1]
         ),
     )
     p = ctx.new_page()
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.set_default_timeout(12000)
-    p.goto("http://127.0.0.1:3187")
+    p.goto(os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207"))
     p.click("#academicEnter")
     p.wait_for_function("ParkFinderApp.state.vehicles.length===1")
     record("V3-E01", "Synthetic sign-in and real local PostgreSQL profile/vehicle load")

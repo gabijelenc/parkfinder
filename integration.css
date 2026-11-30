@@ -12,3 +12,10 @@
   .academic-nav a,.academic-nav button { min-height:36px; padding:6px 9px; font-size:11px; }
 }
 .academic-nav a,.academic-nav button { min-height:44px; }
+
+.academic-nav a,.academic-nav button { display:inline-flex;align-items:center;justify-content:center; }
+.academic-breakdown { font-size:12px;line-height:1.5;padding:8px 0;overflow-wrap:anywhere; }
+@media(max-width:768px) {
+  .lang-btn,.theme-toggle,.quick-sort-btn,.quick-code-btn,.brand,.btn-sm,.icon-btn { min-width:40px;min-height:40px; }
+  .academic-nav a,.academic-nav button { min-height:44px; }
+}

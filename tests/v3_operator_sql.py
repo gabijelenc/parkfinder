@@ -1,7 +1,8 @@
+import os
 import httpx, subprocess, concurrent.futures, uuid, json
 from datetime import datetime, timezone, timedelta
 
-base = "http://127.0.0.1:3187"
+base = os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")
 
 
 def post(path, data):
@@ -15,7 +16,7 @@ def sql(q):
         [
             "docker",
             "exec",
-            "pf-v3-academic-pg",
+            (os.environ.get("PF_LOCAL_PREFIX", "pf-v3-uat")+"-pg"),
             "psql",
             "-XAtq",
             "-U",

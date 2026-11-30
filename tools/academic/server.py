@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 sys.path.insert(0, str(Path(__file__).parent))
-from local_db import psql, rpc, token
+from local_db import psql, rpc, token, request, BackendUnavailable
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
@@ -73,41 +73,10 @@ def rest(table, body, uid):
         "delete": "DELETE",
     }[body["op"]]
     row = body.get("row") or body.get("patch")
-    cmd = [
-        "docker",
-        "exec",
-        "-i",
-        "pf-v3-academic-http",
-        "curl",
-        "--noproxy",
-        "*",
-        "-sS",
-        "--max-time",
-        "12",
-        "-X",
-        method,
-        "-H",
-        "Authorization: Bearer " + token(uid),
-        "-H",
-        "Content-Type: application/json",
-        "-H",
-        "Prefer: return=representation,resolution=merge-duplicates",
-        "-w",
-        "\n%{http_code}",
-    ]
-    if method in ("POST", "PATCH"):
-        cmd += ["--data-binary", "@-"]
-    proc = subprocess.run(
-        cmd + ["http://pf-v3-academic-rest:3000/" + table + query],
-        input=json.dumps(row),
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    raw, code = proc.stdout.rsplit("\n", 1)
-    if int(code) >= 300:
-        return {"data": None, "error": json.loads(raw)}
-    data = json.loads(raw) if raw else None
+    code, data = request(table+query,method=method,payload=row if method in ("POST","PATCH") else None,owner=uid,prefer="return=representation,resolution=merge-duplicates")
+    if code >= 300:
+        return {"data": None, "error": data}
+
     if table == "profiles" or method in ("POST", "PATCH"):
         data = data[0] if isinstance(data, list) and data else data
     return {"data": data, "error": None}
@@ -121,8 +90,10 @@ class Handler(suite.TestHttpHandler):
         )
         super().end_headers()
 
-    def do_GET(self):
+    def _get(self):
         path = unquote(self.path.split("?")[0])
+        if path == "/favicon.ico":
+            self.send_response(204);self.end_headers();return
         if path == "/demo/bookings":
             code, data = rpc("pf_get_my_bookings", {}, driver["id"])
             self._send_json(code, data)
@@ -159,7 +130,7 @@ class Handler(suite.TestHttpHandler):
             return
         return super().do_GET()
 
-    def do_POST(self):
+    def _post(self):
         length = int(self.headers.get("Content-Length", "0"))
         body = json.loads(self.rfile.read(length) or b"{}")
         uid = body.get("uid")
@@ -225,6 +196,25 @@ class Handler(suite.TestHttpHandler):
             return
         self.send_error(404)
 
+    def _dispatch(self, handler):
+        try:
+            handler()
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # Browser navigation aborted an otherwise valid local response.
+        except BackendUnavailable:
+            error={"ok":False,"code":"LOCAL_BACKEND_UNAVAILABLE","retryable":True,"message":"Local backend unavailable; retry explicitly."}
+            if self.path.startswith("/__mock_sb__/"):
+                error={"data":None,"error":error}
+            self._send_json(503,error)
+        except (ValueError,KeyError):
+            self._send_json(400,{"ok":False,"code":"INVALID_LOCAL_REQUEST"})
+
+    def do_GET(self):
+        self._dispatch(self._get)
+
+    def do_POST(self):
+        self._dispatch(self._post)
+
     def __init__(self, *a, **kw):
         http.server.SimpleHTTPRequestHandler.__init__(
             self, *a, directory=str(ROOT), **kw
@@ -233,7 +223,7 @@ class Handler(suite.TestHttpHandler):
 
 if __name__ == "__main__":
     server = http.server.ThreadingHTTPServer(
-        ("127.0.0.1", int(os.getenv("PF_V3_PORT", "3187"))), Handler
+        ("127.0.0.1", int(os.getenv("PF_V3_PORT", "3207"))), Handler
     )
     print(
         "Academic demo at http://127.0.0.1:"

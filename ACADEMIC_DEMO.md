@@ -1,3 +1,9 @@
+# Stabilization candidate — revalidation required
+
+This worktree supersedes 9c0cd8e/d974696 only as a candidate for independent UAT revalidation. It does not declare academic acceptance. Read `02_trabajo/sprint_03_stabilization/REPORT.md` for fixes, test selection and residual limits. The CABA dataset remains on its separate data branch and is not loaded here.
+
+Default lab: **http://127.0.0.1:3207**, internal network/container prefix **pf-v3-uat**. The original candidate's pf-v3-academic lab is not reset or removed. To override the local port/prefix, set PF_V3_PORT/PF_LOCAL_PREFIX when starting, and use the same prefix when stopping; tests use PF_V3_BASE/PF_LOCAL_PREFIX. No remote URL is accepted by the lab launcher.
+
 # ParkFinder V3 academic laboratory
 
 This candidate is based on V2 f03355a. The V2 worktree and rollback b1b2653 are preserved. All runtime data is synthetic. The owner reports successful encrypted export, SHA256 integrity (3/3) and age decryption (3/3); complete remote backup recovery remains an explicitly accepted residual risk (see `02_trabajo/sprint_03_integration/BACKUP_STATUS.md`); the remote database must remain unchanged.
@@ -14,7 +20,7 @@ Requirements: Python 3.10+, Bash, OpenSSL, Docker and Node for domain tests. Ins
     docker pull curlimages/curl:8.17.0
     bash tools/academic/start.sh
 
-Open http://127.0.0.1:3187 and select **Demo** to enter the academic driver account. The public synthetic credentials are driver@example.invalid / academic. They are fixture values with no real service access. Registration, password entry and actor switching are simulated identities. No GoTrue, SMTP, OAuth or external payment service runs here.
+Open http://127.0.0.1:3207 and select **Demo** to enter the academic driver account. The public synthetic credentials are driver@example.invalid / academic. They are fixture values with no real service access. Registration, password entry and actor switching are simulated identities. No GoTrue, SMTP, OAuth or external payment service runs here.
 
 The script creates a new PostgreSQL database from the versioned baseline, seed, 04/05/06/08/09 and the local-only operator transition. Docker uses an internal network and publishes no container ports. A loopback Python server proxies the controlled requests to PostgREST. It serves an explicit static allowlist. Remote backend URL/key configuration is empty, Leaflet is vendored, the schematic map uses no external tiles, and CSP restricts connections to the local origin.
 
@@ -43,3 +49,20 @@ Stop the server with Ctrl+C. To remove only the disposable containers/network:
     bash tools/academic/stop.sh
 
 Stopping removes SQL fixture data. Module reset buttons reset their browser simulations, not parking rows in PostgreSQL. The demo is not a deployment artifact and this work does not authorize any remote migration, push, merge or deployment.
+
+## Stabilization checks
+
+Run from the candidate root, with its local lab running. Browser suites share the synthetic driver and must run sequentially.
+
+    python tests/v3_local_transport_tests.py
+    python tests/e2e_v3_uat_stabilization.py
+    python tests/e2e_v3_uat_rejections.py
+    python tests/e2e_v3_uat_polish.py
+
+The ten direct loads run with default browser contexts, no request interception, no CSP bypass, no browser retry and no serialized request helper. A separate deliberate 503 injection tests visible recovery; it is not used to hide a cold-load failure. Product transport resolves only the internal PostgREST container and retries once only for pre-connection errors 6/7. Timeouts and invalid responses are never replayed automatically.
+
+Cancellation from My bookings and Services uses the same browser simulation policy before SQL. Active wash/EV blocks both; native adapter rejections propagate. A backend rejection restores the pre-cancel browser snapshot. These are prototype guards within one origin/browser, not a commercial cross-database transaction or protection against direct SQL or another independent browser bypassing local simulation state. On an uncertain transport result, review/reload local state before retrying; SQL cancellation remains idempotent.
+
+Operator totalAmount is the canonical demo gross total: local SQL parking plus any attached simulated services in this browser. My bookings/QR keep SQL parking distinct from simulated services with a visible combined total. After a SQL extension, the linked projection refreshes the parking amount while retaining acceptedParkingSubtotalArs. Simulated cash collection is labelled and is not a SQL payment posting. No-show and incidents remain panel-local simulations; only check-in/out are persisted in SQL. Advance the simulated clock before checkout if it has not passed check-in.
+
+Completed/cancelled/expired/no-show bookings cannot open the admission QR. A QR click refreshes SQL status first; completed SQL tokens are revoked by the unchanged operator transition. The QR image is a demo representation, not a physical barrier integration.

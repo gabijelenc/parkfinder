@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     p = b.new_page(viewport={"width": 390, "height": 844}, bypass_csp=True)
     errs = []
     p.on("pageerror", lambda e: errs.append(str(e)))
-    p.goto("http://127.0.0.1:3187")
+    p.goto(os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207"))
     p.wait_for_timeout(500)
     # New account has no cars. Its identity is explicitly synthetic.
     email = str(uuid.uuid4()) + "@example.invalid"
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
         [
             "docker",
             "exec",
-            "pf-v3-academic-pg",
+            (os.environ.get("PF_LOCAL_PREFIX", "pf-v3-uat")+"-pg"),
             "psql",
             "-XAtq",
             "-U",
@@ -101,7 +101,7 @@ with sync_playwright() as pw:
         [
             "docker",
             "exec",
-            "pf-v3-academic-pg",
+            (os.environ.get("PF_LOCAL_PREFIX", "pf-v3-uat")+"-pg"),
             "psql",
             "-XAtq",
             "-U",
@@ -126,7 +126,7 @@ with sync_playwright() as pw:
         [
             "docker",
             "exec",
-            "pf-v3-academic-pg",
+            (os.environ.get("PF_LOCAL_PREFIX", "pf-v3-uat")+"-pg"),
             "psql",
             "-Xq",
             "-U",

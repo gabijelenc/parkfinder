@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "focused": {
+    "pass": 41,
+    "fail": 0,
+    "direct_services_loads": 10,
+    "direct_loads_harness": "default contexts; no routing, CSP bypass, browser retry or serialized request shim"
+  },
+  "regression": {
+    "node_checks": 94,
+    "integrated_workflows": 8,
+    "layout_groups": 16,
+    "surface_observations": 48,
+    "vehicle_cases": 4,
+    "preserved_ui_cases": 4,
+    "cancellation_checkpoints": 6,
+    "operator_sql_checks": 4,
+    "fail": 0
+  },
+  "decision": "GO_FOR_INDEPENDENT_REVALIDATION_ONLY",
+  "academic_acceptance": "PENDING_ANTIGRAVITY_AND_OWNER",
+  "remote": "NO_GO",
+  "mercado_pago": "DEFERRED_DISABLED",
+  "caba_dataset": "SEPARATE_NOT_LOADED"
+}

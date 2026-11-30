@@ -2,10 +2,13 @@ set -eu
 pfbase=$(cd "$(dirname "$0")" && pwd)
 cd "$pfbase/../.."
 export PF_LOCAL_JWT_SECRET=$(openssl rand -hex 32)
-net=pf-v3-academic
-pg=pf-v3-academic-pg
-rest=pf-v3-academic-rest
-http=pf-v3-academic-http
+export PF_V3_PORT=${PF_V3_PORT:-3207}
+export PF_LOCAL_PREFIX=${PF_LOCAL_PREFIX:-pf-v3-uat}
+case "$PF_LOCAL_PREFIX" in pf-*[!a-z0-9-]*|*[!a-z0-9-]*|"") echo "Invalid local prefix" >&2; exit 1;; esac
+net=$PF_LOCAL_PREFIX
+pg=$net-pg
+rest=$net-rest
+http=$net-http
 docker network create --internal "$net" >/dev/null
 test "$(docker network inspect "$net" -f '{{.Internal}}')" = true
 docker run -d --name "$pg" --network "$net" -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=parkfinder postgres:17.12-bookworm >/dev/null

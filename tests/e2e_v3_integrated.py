@@ -28,14 +28,14 @@ with sync_playwright() as pw:
         "**/*",
         lambda r: (
             r.continue_()
-            if r.request.url.startswith("http://127.0.0.1:3187/")
+            if r.request.url.startswith((os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")+"/"))
             else (external.append(r.request.url), r.abort())[1]
         ),
     )
     p = ctx.new_page()
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.set_default_timeout(12000)
-    p.goto("http://127.0.0.1:3187")
+    p.goto(os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207"))
     p.click("#academicEnter")
     p.wait_for_function("ParkFinderApp.state.vehicles.length===1")
     record("V3-E01", "Synthetic sign-in and real local PostgreSQL profile/vehicle load")
@@ -104,7 +104,7 @@ with sync_playwright() as pw:
         "V3-E04", "Operator entry propagated through scoped SQL RPC to parking booking"
     )
     # Cross-module checkout hazard uses actual service state from shared simulated store.
-    p.goto("http://127.0.0.1:3187/addons-module/?booking=" + bid)
+    p.goto((os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")+'/addons-module/?booking=') + bid)
     p.wait_for_selector("#btn-confirm-booking")
     adapter = "ParkFinderCustomAddonsAdapter"
     for status in ["assigned", "in_progress"]:
@@ -113,7 +113,7 @@ with sync_playwright() as pw:
             [order["id"], status],
         )
         assert res["ok"], res
-    p.goto("http://127.0.0.1:3187/operator-panel/")
+    p.goto((os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")+'/operator-panel/'))
     p.wait_for_selector("#app .app-header")
     res = p.evaluate(
         "async(id)=>await ParkFinderCustomOperatorAdapter.performCheckOut('fac-obelisco',id,{})",
@@ -121,14 +121,14 @@ with sync_playwright() as pw:
     )
     assert res["code"] == "CHECKOUT_BLOCKED_ACTIVE_WASH_SERVICE", res
     record("V3-E05", "Checkout blocked while the linked wash is in progress")
-    p.goto("http://127.0.0.1:3187/addons-module/?booking=" + bid)
+    p.goto((os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")+'/addons-module/?booking=') + bid)
     p.wait_for_selector("#btn-confirm-booking")
     res = p.evaluate(
         "async(id)=>await ParkFinderCustomAddonsAdapter.transitionServiceOrderStatus('fac-obelisco',id,'completed','QA')",
         order["id"],
     )
     assert res["ok"], res
-    p.goto("http://127.0.0.1:3187/operator-panel/")
+    p.goto((os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")+'/operator-panel/'))
     p.wait_for_selector("#app .app-header")
     p.locator('[data-action="open-checkout"][data-id="' + bid + '"]').first.click()
     if p.locator("#co-garage-paid").count():
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
         "Service completed; operator checkout persisted and parking history becomes completed",
     )
     # Optional EV remains OFF on fresh navigation and can be explicitly enabled.
-    p.goto("http://127.0.0.1:3187/addons-module/")
+    p.goto((os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207")+'/addons-module/'))
     p.wait_for_selector("#chk-ev-pilot-toggle")
     assert not p.locator("#chk-ev-pilot-toggle").is_checked()
     p.check("#chk-ev-pilot-toggle")
@@ -170,7 +170,7 @@ with sync_playwright() as pw:
                     ("/operator-panel/", "operator"),
                     ("/addons-module/", "services"),
                 ]:
-                    p.goto("http://127.0.0.1:3187" + path)
+                    p.goto(os.environ.get("PF_V3_BASE", "http://127.0.0.1:3207") + path)
                     p.wait_for_timeout(450)
                     if name != "driver":
                         p.wait_for_selector("#app .app-header")

@@ -350,7 +350,7 @@
         </div>
 
         <!-- Smart Recommendations Strip -->
-        <details class="urban-recommendations"><summary>Recomendaciones / Recommendations</summary><div id="recommendationsStrip" class="recs-strip" aria-label="Recomendaciones inteligentes" hidden></div></details>
+        <details class="urban-recommendations"><summary data-i18n="recommendations.title">Recomendaciones</summary><div id="recommendationsStrip" class="recs-strip" aria-label="Recomendaciones inteligentes" hidden></div></details>
 
         <!-- Commercial Results Cards -->
         <div id="resultsList" class="results"></div>
@@ -853,6 +853,7 @@ const I18N = {
       sheetCount: '{count} estacionamientos · deslizá o tocá para ajustar'
     },
     recommendations: {
+      title: 'Recomendaciones',
       best_value: 'Mejor relación precio-distancia',
       lowest_total: 'Menor precio total',
       closest: 'Más cercano',
@@ -1270,6 +1271,7 @@ const I18N = {
       sheetCount: '{count} parking options · drag or tap to resize'
     },
     recommendations: {
+      title: 'Recommendations',
       best_value: 'Best price-distance value',
       lowest_total: 'Lowest total price',
       closest: 'Closest',
@@ -4227,6 +4229,12 @@ function cancelBooking(id) {
 function openBookingQr(booking) {
   const container = q('#qrModal');
   if (!container) return;
+  booking = getBookings().find(b => b.id===booking.id || (b.uuid && b.uuid===booking.uuid)) || booking;
+  if (!['confirmed','checked_in'].includes(booking.status)) {
+    state.qrBooking=null;closeModal('qrModal');
+    toast(state.lang==='en'?'QR unavailable: this reservation is no longer active.':'QR no disponible: esta reserva ya no está activa.','err');
+    return;
+  }
   state.qrBooking = booking;
 
   container.innerHTML =
@@ -4242,6 +4250,7 @@ function openBookingQr(booking) {
         '<div><span>' + escapeHtml(t('bookings.vehicle')) + '</span><strong>' + escapeHtml(t('vehicle.' + booking.vehicleType)) + ' · ' + escapeHtml(booking.plate) + '</strong></div>' +
         '<div><span>' + escapeHtml(t('bookings.total')) + '</span><strong>' + formatArs(booking.cost) + '</strong></div>' +
       '</div>' +
+      (window.ParkFinderAcademic ? window.ParkFinderAcademic.breakdownHtml(booking) : '') +
       '<div class="modal-actions">' +
         '<button class="btn btn-ghost" type="button" data-close="qrModal">' + escapeHtml(t('common.close')) + '</button>' +
         '<button class="btn btn-primary" type="button" id="qrBackBtn">' + escapeHtml(t('bookings.back')) + '</button>' +
@@ -4935,6 +4944,10 @@ if (document.readyState === 'loading') {
 </script>
 <script src="urban-minimal.js"></script>
 <script src="academic-session.js"></script>
+<script src="addons-module/addons-catalog.js"></script>
+<script src="addons-module/addons-domain.js"></script>
+<script src="addons-module/addons-ev-domain.js"></script>
+<script src="addons-module/addons-adapter.js"></script>
 <script src="integration-bridge.js"></script>
 </body>
 </html>

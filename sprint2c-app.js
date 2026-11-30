@@ -329,6 +329,7 @@
 
   function ts(key, vars) {
     var lang = (host && host.state && host.state.lang === 'en') ? 'en' : 'es';
+    if (key==='mode.supabase' && root.ParkFinderAcademic) return lang==='en' ? 'Local SQL (demo)' : 'SQL local (demo)';
     var parts = key.split('.');
     var node = S2C_I18N[lang];
     for (var i = 0; i < parts.length; i++) {
@@ -367,7 +368,7 @@
       pill.classList.remove('is-supabase', 'is-offline', 'is-pending');
       if (mode === 'supabase') {
         pill.classList.add('is-supabase');
-        pill.innerHTML = '<i class="mode-pill-dot" aria-hidden="true"></i><span>' + host.escapeHtml(ts('mode.supabase')) + '</span>';
+        pill.innerHTML = '<i class="mode-pill-dot" aria-hidden="true"></i><span>' + host.escapeHtml(window.ParkFinderAcademic ? (host.state.lang==='en' ? 'Local SQL (demo)' : 'SQL local (demo)') : ts('mode.supabase')) + '</span>';
       } else if (mode === 'schema_pending') {
         pill.classList.add('is-pending');
         pill.innerHTML = '<i class="mode-pill-dot" aria-hidden="true"></i><span>' + host.escapeHtml(ts('mode.pending')) + '</span>';
@@ -546,6 +547,7 @@
       host.state.backendNetError = res.message || 'Network error';
     }
     updateBackendModeUi();
+    return res;
   }
 
   async function refreshCatalogFromServer() {
@@ -1398,6 +1400,8 @@
   function mapServerError(res) {
     if (!res) return 'Error';
     var code = res.code;
+    if (code === 'ACTIVE_EV_SESSION_IN_PROGRESS' || code === 'ACTIVE_WASH_SERVICE_IN_PROGRESS' || code === 'EV_ACTIVE_REQUIRES_INTERRUPT') return host.state.lang === 'en' ? 'Finish or safely interrupt the active wash/EV session in Services before cancelling. The booking is unchanged.' : 'Finalizá o interrumpí de forma segura el lavado o la carga EV en Servicios antes de cancelar. La reserva no cambió.';
+    if (code === 'SERVICE_STATE_UNAVAILABLE' || code === 'LOCAL_BACKEND_UNAVAILABLE') return host.state.lang === 'en' ? 'Local services could not be verified. Retry after checking the laboratory; no cancellation was confirmed.' : 'No se pudo verificar el estado local de servicios. Revisá el laboratorio y reintentá; no se confirmó la cancelación.';
     if (code === 'NETWORK_ERROR') return ts('mode.netErrorText');
     if (code === 'HOLD_EXPIRED') return ts('checkout.holdExpired');
     if (code === 'QUOTE_EXPIRED' || code === 'QUOTE_STALE' || code === 'QUOTE_CHANGED') return host.state.lang === 'en' ? 'The extension quote changed or expired. Request a new quote and accept the updated amount.' : 'La cotización de extensión cambió o venció. Solicitá una nueva y aceptá el importe actualizado.';
@@ -1728,7 +1732,7 @@
                   : '<span class="badge badge-func">' + host.escapeHtml(host.t('bookings.statusConfirmed')) + '</span>'));
 
         var scopeBadge = b.persistenceScope === 'supabase_centralized'
-          ? '<span class="badge badge-func">Supabase</span>'
+          ? '<span class="badge badge-func">' + (window.ParkFinderAcademic ? (host.state.lang === 'en' ? 'Local SQL (demo)' : 'SQL local (demo)') : 'Supabase') + '</span>'
           : '<span class="badge badge-simulado">Local Demo</span>';
 
         var quoteLine = b.quote
@@ -1763,7 +1767,7 @@
             '<button class="btn btn-ghost btn-sm" type="button" data-ics-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.icsBtn')) + '</button>' +
             '<button class="btn btn-ghost btn-sm" type="button" data-share-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.shareBtn')) + '</button>' +
             (canMutate && !isPending && b.paymentMethod !== 'mercado_pago' && b.paymentMethod !== 'demo_simulated' && b.paymentStatus !== 'approved' ? '<button class="btn btn-secondary btn-sm" type="button" data-extend-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.extendBtn')) + '</button>' : '') +
-            '<button class="btn btn-secondary btn-sm" type="button" data-view-qr="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(host.t('bookings.viewQr')) + '</button>' +
+            (!isCompleted ? '<button class="btn btn-secondary btn-sm" type="button" data-view-qr="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(host.t('bookings.viewQr')) + '</button>' : '') +
             (canMutate ? '<button class="btn btn-danger-ghost btn-sm" type="button" data-cancel-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(host.t('bookings.cancel')) + '</button>' : '');
 
         return '' +
@@ -1779,6 +1783,7 @@
               '<div><span>' + host.escapeHtml(host.t('bookings.total')) + '</span><strong class="booking-locked-total">' + host.formatArs(b.cost) + '</strong></div>' +
             '</div>' +
             quoteLine +
+            (window.ParkFinderAcademic ? window.ParkFinderAcademic.breakdownHtml(b) : '') +
             awaitingNote +
             (demoCancellationNote(b) ? '<div class="muted small">' + host.escapeHtml(demoCancellationNote(b)) + '</div>' : '') +
             eventsHtml +
@@ -1820,10 +1825,21 @@
     });
 
     Array.prototype.forEach.call(container.querySelectorAll('[data-view-qr]'), function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', async function () {
         var id = btn.getAttribute('data-view-qr');
+        btn.disabled=true;
+        if (isServerMode()) {
+          var refreshed=await refreshServerBookings();
+          if (!refreshed || !refreshed.ok) {
+            btn.disabled=false;host.toast(host.state.lang==='en'?'Could not verify QR status. Retry.':'No se pudo verificar el estado del QR. Reintentá.','err');return;
+          }
+        }
         var booking = host.getBookings().find(function (b) { return b.id === id; });
-        if (booking) host.openBookingQr(booking);
+        btn.disabled=false;
+        if (booking) {
+          if (!['confirmed','checked_in'].includes(booking.status)) renderBookingsModal2C();
+          host.openBookingQr(booking);
+        }
       });
     });
 

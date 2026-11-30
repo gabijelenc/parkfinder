@@ -9,8 +9,54 @@ import os
 import subprocess
 import time
 import uuid
+import threading
+import re
 
-db = "pf-v3-academic-pg"
+prefix = os.environ.get("PF_LOCAL_PREFIX", "pf-v3-uat")
+if not re.fullmatch(r"pf-[a-z0-9-]+", prefix):
+    raise ValueError("Invalid isolated lab prefix")
+db = prefix + "-pg"
+rest_host = prefix + "-rest"
+_ip_cache = None
+_ip_lock = threading.Lock()
+
+class BackendUnavailable(RuntimeError):
+    pass
+
+def backend_ip(refresh=False):
+    global _ip_cache
+    with _ip_lock:
+        if refresh or _ip_cache is None or time.monotonic()-_ip_cache[1]>30:
+            try:
+                info=json.loads(subprocess.run(["docker","inspect",rest_host],capture_output=True,text=True,check=True).stdout)[0]
+                ip=info["NetworkSettings"]["Networks"][prefix]["IPAddress"]
+                if not ip: raise ValueError("No internal address")
+                _ip_cache=(ip,time.monotonic())
+            except (subprocess.SubprocessError,ValueError,KeyError):
+                raise BackendUnavailable("Local backend not ready") from None
+        return _ip_cache[0]
+
+
+def request(path, method="POST", payload=None, owner=None, prefer=None):
+    # Resolve the known internal container without depending on Docker DNS per RPC.
+    # Retry only pre-connection failures (6/7): a timed-out write is never replayed.
+    for attempt in range(2):
+        headers=["-H","Content-Type: application/json"]
+        if owner: headers += ["-H","Authorization: Bearer "+token(owner)]
+        if prefer: headers += ["-H","Prefer: "+prefer]
+        cmd=["docker","exec","-i",prefix+"-http","curl","--noproxy","*","-sS",
+             "--connect-timeout","3","--max-time","12","--resolve",rest_host+":3000:"+backend_ip(attempt>0),
+             "-X",method,"-w","\n%{http_code}",*headers]
+        if payload is not None: cmd += ["--data-binary","@-"]
+        result=subprocess.run(cmd+["http://"+rest_host+":3000/"+path],input=json.dumps(payload) if payload is not None else None,capture_output=True,text=True)
+        if result.returncode in (6,7) and attempt==0: continue
+        if result.returncode: raise BackendUnavailable("Local backend transport unavailable; request was not replayed")
+        try:
+            raw,code=result.stdout.rsplit("\n",1)
+            return int(code),json.loads(raw) if raw else None
+        except (ValueError,TypeError):
+            raise BackendUnavailable("Invalid local backend response") from None
+    raise BackendUnavailable("Local backend unavailable")
 
 
 def psql(sql):
@@ -61,33 +107,7 @@ def token(owner):
 
 
 def rpc(fn, args=None, owner=None):
-    headers = ["-H", "Authorization: Bearer " + token(owner)] if owner else []
-    out = subprocess.run(
-        [
-            "docker",
-            "exec",
-            "pf-v3-academic-http",
-            "curl",
-            "--noproxy",
-            "*",
-            "-sS",
-            "--max-time",
-            "12",
-            "-w",
-            "\n%{http_code}",
-            "-H",
-            "Content-Type: application/json",
-            *headers,
-            "--data-binary",
-            json.dumps(args or {}),
-            "http://pf-v3-academic-rest:3000/rpc/" + fn,
-        ],
-        text=True,
-        capture_output=True,
-        check=True,
-    ).stdout
-    raw, code = out.rsplit("\n", 1)
-    return int(code), json.loads(raw)
+    return request("rpc/"+fn,payload=args or {},owner=owner)
 
 
 def success(fn, args=None, owner=None):

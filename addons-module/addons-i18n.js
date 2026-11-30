@@ -557,7 +557,7 @@
       kpiEvKwh: 'Estimated energy (synthetic)',
       kpiEvSuccess: 'Sessions completed cleanly',
       cond_ev_charging: 'Optional EV Pilot (demo only). Requires compatible BEV/PHEV vehicle and free charger in the time interval.',
-      footerNote: 'ParkFinder EV + V3 Add-ons (PF-D29) · Antigravity module integrated locally · V2 base f03355a · Synthetic data · Mercado Pago disabled · Pending Codex integration.'
+      footerNote: 'ParkFinder EV + V3 Add-ons (PF-D29) · Antigravity module integrated locally · V2 base f03355a · Synthetic data · Mercado Pago disabled · Academic local integration; services and EV are simulated.'
     }
   };
 
