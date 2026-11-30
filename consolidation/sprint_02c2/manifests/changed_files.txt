@@ -49,6 +49,7 @@ A	consolidation/sprint_02c2/evidence/X28.json
 A	consolidation/sprint_02c2/evidence/X29.json
 A	consolidation/sprint_02c2/evidence/baseline-counts.json
 A	consolidation/sprint_02c2/evidence/baseline-validation-counts.json
+A	consolidation/sprint_02c2/evidence/delivery-scope.json
 A	consolidation/sprint_02c2/evidence/final-counts.json
 A	consolidation/sprint_02c2/evidence/final-fingerprints.json
 A	consolidation/sprint_02c2/evidence/fresh-rebuild-driver.py

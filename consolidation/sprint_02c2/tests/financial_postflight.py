@@ -8,6 +8,9 @@ def financial():
  r=json.loads(lab.sql("SELECT jsonb_build_object('booking_id',b.id,'quote_id',q.id,'original_amount',q.current_total_amount,'incremental_amount',q.incremental_amount,'accepted_new_total',q.new_total_amount,'historical_booking_total',b.total_amount,'payment_amount',p.amount,'status',b.status,'payment_status',p.status,'currency',b.currency,'quote_applied',q.applied_at IS NOT NULL,'original_end',q.current_ends_at,'extended_end',b.ends_at,'expected_extended_end',q.proposed_ends_at) FROM bookings b JOIN payments p ON p.booking_id=b.id JOIN booking_extension_quotes q ON q.booking_id=b.id WHERE b.id='"+bid+"' AND q.id='"+qid+"';").stdout)
  assert r['quote_applied'] and r['original_amount']+r['incremental_amount']==r['accepted_new_total']==r['historical_booking_total']==r['payment_amount']
  assert r['status']=='cancelled' and r['extended_end']==r['expected_extended_end']
+ qr=lab.sql("SELECT count(*),count(*) FILTER(WHERE revoked_at IS NOT NULL),count(*) FILTER(WHERE revoked_at IS NULL) FROM booking_access_tokens WHERE booking_id='"+bid+"';").stdout.strip().split('|')
+ assert qr==['1','1','0'],qr
+ r['qr_created']=1;r['qr_revoked']=1;r['qr_active']=0
  original=json.loads((lab.HERE/'manifests/baseline_fingerprints.json').read_text())
  from snapshot import snapshot
  now=snapshot()
