@@ -97,20 +97,21 @@
     },
     {
       code: 'ev_charging',
-      decisionRef: 'PF-D29 / V31-C02',
+      decisionRef: 'PF-D29 / V31-C02 (EV Pilot)',
       releaseStage: 'v31_planned',
       implemented: false,
+      pilotFlag: 'ev_pilot_demo', // Disabled by default outside explicit demo environment
       category: 'energy',
       components: ['ev_energy_session'],
       resourcePoolType: 'ev_charger',
       defaultDurationMin: 60,
       bufferMin: 5,
       defaultPriceArs: null,
-      supportedVehicles: ['car', 'suv'],
+      supportedVehicles: ['car', 'suv', 'van'],
       vehiclePriceFactors: {},
       requiresVehicleAccessConsent: false,
       requiresVehicleMovementConsent: false,
-      conditionsKey: 'cond_planned_v31',
+      conditionsKey: 'cond_ev_charging',
       futureCapabilities: ['connector_type_compatibility', 'charger_capacity_allocation', 'kwh_or_time_metering', 'electrical_safety_protocol']
     },
     {
@@ -151,6 +152,95 @@
     }
   ];
 
+  // Connector compatibility matrix (vehicle port -> compatible charger connectors)
+  const EV_CONNECTOR_COMPATIBILITY = {
+    type2: ['type2'],
+    ccs2: ['ccs2', 'type2'], // CCS2 combo port accepts both DC CCS2 and AC Type 2
+    chademo: ['chademo']
+  };
+
+  // Synthetic driver vehicle profiles distinguishing BEV, PHEV, and ICE
+  const VEHICLE_PROFILES = {
+    ev_compact: {
+      key: 'ev_compact',
+      vehicleType: 'car',
+      powertrain: 'bev',
+      connectorType: 'type2',
+      batteryKwh: 60,
+      maxAcKw: 11,
+      maxDcKw: 0,
+      currentSocPct: 35,
+      targetSocPct: 80,
+      heightM: 1.48,
+      plate: 'AE740EV'
+    },
+    ev_suv_ccs2: {
+      key: 'ev_suv_ccs2',
+      vehicleType: 'suv',
+      powertrain: 'bev',
+      connectorType: 'ccs2',
+      batteryKwh: 77,
+      maxAcKw: 22,
+      maxDcKw: 50,
+      currentSocPct: 25,
+      targetSocPct: 80,
+      heightM: 1.72,
+      plate: 'AG510EV'
+    },
+    phev_suv: {
+      key: 'phev_suv',
+      vehicleType: 'suv',
+      powertrain: 'phev',
+      connectorType: 'type2',
+      batteryKwh: 14,
+      maxAcKw: 7.4,
+      maxDcKw: 0,
+      currentSocPct: 20,
+      targetSocPct: 100,
+      heightM: 1.74,
+      plate: 'AF820PH'
+    },
+    ev_chademo: {
+      key: 'ev_chademo',
+      vehicleType: 'car',
+      powertrain: 'bev',
+      connectorType: 'chademo',
+      batteryKwh: 40,
+      maxAcKw: 6.6,
+      maxDcKw: 40,
+      currentSocPct: 30,
+      targetSocPct: 80,
+      heightM: 1.54,
+      plate: 'AD315CH'
+    },
+    ice_car: {
+      key: 'ice_car',
+      vehicleType: 'car',
+      powertrain: 'ice',
+      connectorType: null,
+      batteryKwh: 0,
+      maxAcKw: 0,
+      maxDcKw: 0,
+      currentSocPct: null,
+      targetSocPct: null,
+      heightM: 1.45,
+      plate: 'AF412KP'
+    },
+    ice_motorcycle: {
+      key: 'ice_motorcycle',
+      vehicleType: 'motorcycle',
+      powertrain: 'ice',
+      connectorType: null,
+      batteryKwh: 0,
+      maxAcKw: 0,
+      maxDcKw: 0,
+      currentSocPct: null,
+      targetSocPct: null,
+      heightM: 1.15,
+      plate: 'A184JKL'
+    }
+  };
+
   const BLUEPRINTS_BY_CODE = SERVICE_BLUEPRINTS.reduce(function (acc, item) {
     acc[item.code] = item;
     return acc;
@@ -158,6 +248,12 @@
 
   function getBlueprint(code) {
     return BLUEPRINTS_BY_CODE[code] || null;
+  }
+
+  function isBlueprintActive(bp, featureFlags) {
+    if (!bp) return false;
+    if (bp.implemented === true) return true;
+    return Boolean(bp.pilotFlag === 'ev_pilot_demo' && featureFlags && featureFlags.evPilotEnabled === true);
   }
 
   function listImplementedBlueprints() {
@@ -168,11 +264,19 @@
     return SERVICE_BLUEPRINTS.filter((b) => b.implemented === false);
   }
 
+  function getVehicleProfile(key) {
+    return VEHICLE_PROFILES[key] || null;
+  }
+
   return {
     SERVICE_BLUEPRINTS: SERVICE_BLUEPRINTS,
     BLUEPRINTS_BY_CODE: BLUEPRINTS_BY_CODE,
+    EV_CONNECTOR_COMPATIBILITY: EV_CONNECTOR_COMPATIBILITY,
+    VEHICLE_PROFILES: VEHICLE_PROFILES,
     getBlueprint: getBlueprint,
+    isBlueprintActive: isBlueprintActive,
     listImplementedBlueprints: listImplementedBlueprints,
-    listPlannedV31Blueprints: listPlannedV31Blueprints
+    listPlannedV31Blueprints: listPlannedV31Blueprints,
+    getVehicleProfile: getVehicleProfile
   };
 }));

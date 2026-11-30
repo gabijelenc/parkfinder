@@ -997,3 +997,129 @@ details.roadmap-box[open] summary::after {
     font-size: 18px;
   }
 }
+
+/* =============================================================================
+ * ParkFinder EV — Electric Vehicle Charging Extension (Urban Minimal v0.2)
+ * ============================================================================= */
+
+.ev-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.toggle-inline input {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.ev-scenario-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.charger-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.charger-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  background: var(--panel);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.charger-card.selected {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.charger-card.disabled {
+  background: var(--panel-subtle);
+  opacity: 0.78;
+}
+
+.ev-estimator {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel-subtle);
+}
+
+.ev-estimator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.ev-metric-pill {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 10px;
+}
+
+.ev-metric-pill .label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ev-metric-pill strong {
+  font-size: 15px;
+  display: block;
+  margin-top: 2px;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .ev-scenario-row,
+  .fleet-grid {
+    grid-template-columns: 1fr;
+  }
+  .ev-estimator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .charger-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
