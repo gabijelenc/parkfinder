@@ -1,6 +1,6 @@
 # ParkFinder V3 academic laboratory
 
-This candidate is based on V2 f03355a. The V2 worktree and rollback b1b2653 are preserved. All runtime data is synthetic. Remote backup recovery remains an explicitly accepted residual risk; the remote database must remain unchanged.
+This candidate is based on V2 f03355a. The V2 worktree and rollback b1b2653 are preserved. All runtime data is synthetic. The owner reports successful encrypted export, SHA256 integrity (3/3) and age decryption (3/3); complete remote backup recovery remains an explicitly accepted residual risk (see `02_trabajo/sprint_03_integration/BACKUP_STATUS.md`); the remote database must remain unchanged.
 
 ## Run locally
 
