@@ -1,0 +1,61 @@
+﻿id,slug,name,barrio,comuna,profile,latitude,longitude,capacity,occupied,available,occupancy_case,rate,max_height,hours,services,ev_charging
+9277bbf9-ff44-55d9-90cd-d0f05e6c51ad,caba-demo-01-agronomia,Demo Ámbar 01 · Agronomia,Agronomia,15,economic,-34.5902081,-58.4866317,24,0,24,empty,1800,1.85,24h,[],False
+b307cb52-3d67-5263-b54a-45f45d34d521,caba-demo-02-almagro,Demo Brisa 02 · Almagro,Almagro,5,standard,-34.613781,-58.4267332,60,30,30,medium,3700,1.85,24h,"['exterior_wash', 'interior_vacuum']",False
+6b517c71-911b-503f-ab9e-8cc61261267a,caba-demo-03-balvanera,Demo Cobalto 03 · Balvanera,Balvanera,3,premium,-34.6110597,-58.4071591,120,119,1,near_full,6900,1.85,24h,[],False
+d7e73e22-c786-570a-8e0b-28ff18fcb737,caba-demo-04-barracas,Demo Dársena 04 · Barracas,Barracas,4,economic,-34.6440233,-58.387498,48,4,44,low,2000,2.25,06-22,[],False
+98ca5cd7-b4a8-5861-8b4d-d732296ce13a,caba-demo-05-belgrano,Demo Estela 05 · Belgrano,Belgrano,13,standard,-34.5525408,-58.4396318,96,76,20,high,3900,2.25,06-22,[],False
+639bd482-5dc6-5246-87a7-7fd272bd9ff8,caba-demo-06-boedo,Demo Faro 06 · Boedo,Boedo,5,premium,-34.62647,-58.4139283,36,36,0,full,7100,2.25,06-22,[],False
+42a3d79a-5159-589d-9d6d-3a4b08c56181,caba-demo-07-caballito,Demo Glicina 07 · Caballito,Caballito,6,economic,-34.6166762,-58.4502154,72,36,36,medium,2200,2.8,08-20,[],False
+a29793f0-4600-5c0d-84e0-5ce20d57d729,caba-demo-08-chacarita,Demo Horizonte 08 · Chacarita,Chacarita,15,standard,-34.5829629,-58.4577747,24,23,1,near_full,4100,2.8,08-20,"['exterior_wash', 'interior_vacuum']",False
+8698bef3-5438-5c80-8852-2e610bd7f679,caba-demo-09-coghlan,Demo Índigo 09 · Coghlan,Coghlan,12,premium,-34.5586435,-58.4754848,60,0,60,empty,7300,2.8,08-20,[],False
+f03bba48-bdd0-5d99-8f60-dc0de10cca6e,caba-demo-10-colegiales,Demo Jade 10 · Colegiales,Colegiales,13,economic,-34.5716058,-58.4464162,120,96,24,high,2400,1.85,24h,[],False
+eec28d73-22ce-5120-ad2f-b35647c0e566,caba-demo-11-constitucion,Demo Lumbre 11 · Constitucion,Constitucion,1,standard,-34.6283058,-58.3800574,48,48,0,full,4300,1.85,24h,[],False
+8480a186-312b-57ea-963b-c37da44295fc,caba-demo-12-flores,Demo Mosaico 12 · Flores,Flores,7,premium,-34.6204306,-58.4650128,96,9,87,low,7500,1.85,24h,[],False
+abe2306b-4065-5747-8376-6fa42854f69d,caba-demo-13-floresta,Demo Ámbar 13 · Floresta,Floresta,10,economic,-34.6264704,-58.4847364,36,35,1,near_full,2600,2.25,06-22,[],False
+df6cc324-1231-53cb-a155-2afdd7de83d6,caba-demo-14-la-boca,Demo Brisa 14 · La Boca,La Boca,4,standard,-34.6369262,-58.358509,72,0,72,empty,4500,2.25,06-22,[],False
+6626d05e-6170-56c1-be0a-3b809416e0db,caba-demo-15-liniers,Demo Cobalto 15 · Liniers,Liniers,9,premium,-34.6391249,-58.513514,24,12,12,medium,7700,2.25,06-22,"['exterior_wash', 'interior_vacuum', 'full_wash']",False
+407ff6ea-313f-52c8-9987-e301e5ae6705,caba-demo-16-mataderos,Demo Dársena 16 · Mataderos,Mataderos,9,economic,-34.6525892,-58.5120989,60,60,0,full,1800,2.8,08-20,[],False
+301b749a-7dcc-580c-a6df-fda755e531f6,caba-demo-17-monserrat,Demo Estela 17 · Monserrat,Monserrat,1,standard,-34.6089799,-58.3712116,120,12,108,low,3700,2.8,08-20,[],False
+43683d45-f787-5b47-b064-9337c8cc1c99,caba-demo-18-monte-castro,Demo Faro 18 · Monte Castro,Monte Castro,10,premium,-34.6178045,-58.5101551,48,38,10,high,6900,2.8,08-20,"['exterior_wash', 'interior_vacuum', 'full_wash']",False
+6097ffc8-331c-59c7-8be4-c6bf464023b5,caba-demo-19-nueva-pompeya,Demo Glicina 19 · Nueva Pompeya,Nueva Pompeya,4,economic,-34.6521854,-58.4147011,96,0,96,empty,2000,1.85,24h,['exterior_wash'],False
+777dfe8d-b531-5158-b05b-07f1097458f0,caba-demo-20-nunez,Demo Horizonte 20 · Nuñez,Nuñez,13,standard,-34.541656,-58.4575823,36,18,18,medium,3900,1.85,24h,[],False
+81acb494-453e-51e1-b7e8-274032f9bd30,caba-demo-21-palermo,Demo Índigo 21 · Palermo,Palermo,14,premium,-34.5879668,-58.4273641,72,71,1,near_full,7100,1.85,24h,[],False
+ebdcef6c-5c5a-5cf8-a488-6bcebb1eb985,caba-demo-22-parque-avellaneda,Demo Jade 22 · Parque Avellaneda,Parque Avellaneda,9,economic,-34.6533761,-58.4788253,24,2,22,low,2200,2.25,06-22,[],False
+0fe28a4a-05e5-5f88-b42b-f3ed9bccda23,caba-demo-23-parque-chacabuco,Demo Lumbre 23 · Parque Chacabuco,Parque Chacabuco,7,standard,-34.6364149,-58.4336692,60,48,12,high,4100,2.25,06-22,"['exterior_wash', 'interior_vacuum']",True
+2f373ce1-f174-5a91-b848-5a8b99d8bfb3,caba-demo-24-parque-chas,Demo Mosaico 24 · Parque Chas,Parque Chas,15,premium,-34.5854752,-58.480803,120,120,0,full,7300,2.25,06-22,[],False
+ce825061-2f26-5425-a8dc-a01d8b1bdffe,caba-demo-25-parque-patricios,Demo Ámbar 25 · Parque Patricios,Parque Patricios,4,economic,-34.6414882,-58.3986164,48,24,24,medium,2400,2.8,08-20,[],False
+f1f442e8-bc6b-5ff0-a78e-189fa2d4b214,caba-demo-26-paternal,Demo Brisa 26 · Paternal,Paternal,15,standard,-34.5968578,-58.4698981,96,95,1,near_full,4300,2.8,08-20,[],False
+e284d10b-70c6-5f92-ad10-bfe774c7ed69,caba-demo-27-puerto-madero,Demo Cobalto 27 · Puerto Madero,Puerto Madero,1,premium,-34.6125314,-58.3555597,36,0,36,empty,7500,2.8,08-20,[],False
+06639180-39ae-58dd-8588-38ec529d85d9,caba-demo-28-recoleta,Demo Dársena 28 · Recoleta,Recoleta,2,economic,-34.5950444,-58.402184,72,57,15,high,2600,1.85,24h,['exterior_wash'],False
+7e233e7f-9d66-5a04-9b91-6a10c083be90,caba-demo-29-retiro,Demo Estela 29 · Retiro,Retiro,1,standard,-34.5935613,-58.377181,24,24,0,full,4500,1.85,24h,[],False
+2cf89e74-e1d7-5162-9c62-8b153b769add,caba-demo-30-saavedra,Demo Faro 30 · Saavedra,Saavedra,12,premium,-34.5557669,-58.499746,60,6,54,low,7700,1.85,24h,"['exterior_wash', 'interior_vacuum', 'full_wash']",False
+05bd2c1a-c395-5d8b-bdde-e053b2fc0217,caba-demo-31-san-cristobal,Demo Glicina 31 · San Cristobal,San Cristobal,3,economic,-34.6243943,-58.4051419,120,119,1,near_full,1800,2.25,06-22,['exterior_wash'],True
+0496b65a-888b-5e9e-8a63-9b142373fb8b,caba-demo-32-san-nicolas,Demo Horizonte 32 · San Nicolas,San Nicolas,1,standard,-34.6053092,-58.3735664,48,0,48,empty,3700,2.25,06-22,"['exterior_wash', 'interior_vacuum']",True
+cc5eb757-1685-5452-b2fc-ea05ef458419,caba-demo-33-san-telmo,Demo Índigo 33 · San Telmo,San Telmo,1,premium,-34.6239272,-58.368249,96,48,48,medium,6900,2.25,06-22,[],False
+02e80d06-b2f7-51cb-bce1-4768b9dc91dd,caba-demo-34-velez-sarsfield,Demo Jade 34 · Velez Sarsfield,Velez Sarsfield,10,economic,-34.6294512,-58.4961005,36,36,0,full,2000,2.8,08-20,[],False
+c0c89c0a-784c-58e3-848d-e8c41191d298,caba-demo-35-versalles,Demo Lumbre 35 · Versalles,Versalles,10,standard,-34.6309721,-58.5214729,72,7,65,low,3900,2.8,08-20,[],False
+0245a86d-7a0b-52f0-8e8c-7e82691edc6c,caba-demo-36-villa-crespo,Demo Mosaico 36 · Villa Crespo,Villa Crespo,15,premium,-34.5968043,-58.4451675,24,19,5,high,7100,2.8,08-20,[],False
+372e8e76-84a7-5f91-9602-798d9dc7f617,caba-demo-37-villa-del-parque,Demo Ámbar 37 · Villa Del Parque,Villa Del Parque,11,economic,-34.6038016,-58.4769061,60,0,60,empty,2200,1.85,24h,[],False
+b1eb80e4-6e09-599f-a937-5bc3e6c64e1f,caba-demo-38-villa-devoto,Demo Brisa 38 · Villa Devoto,Villa Devoto,11,standard,-34.5957908,-58.5084786,120,60,60,medium,4100,1.85,24h,[],False
+06c21264-9ff6-5c8f-a750-f4a8930413b4,caba-demo-39-villa-gral-mitre,Demo Cobalto 39 · Villa Gral. Mitre,Villa Gral. Mitre,11,premium,-34.6148639,-58.4677005,48,47,1,near_full,7300,1.85,24h,"['exterior_wash', 'interior_vacuum', 'full_wash']",False
+37c97ca5-3d83-52d5-9175-14360833d0d5,caba-demo-40-villa-lugano,Demo Dársena 40 · Villa Lugano,Villa Lugano,8,economic,-34.6757413,-58.4983224,96,9,87,low,2400,2.25,06-22,['exterior_wash'],True
+9c12fc38-56ce-5566-970e-d53a1e8cecde,caba-demo-41-villa-luro,Demo Estela 41 · Villa Luro,Villa Luro,10,standard,-34.6336724,-58.5051538,36,28,8,high,4300,2.25,06-22,[],False
+9e2ebbfc-d19c-55e5-9b03-c12f1fb126db,caba-demo-42-villa-ortuzar,Demo Faro 42 · Villa Ortuzar,Villa Ortuzar,15,premium,-34.5824557,-58.4646225,72,72,0,full,7500,2.25,06-22,[],False
+a8a04b97-b79a-56e1-8f30-a41df1c79b92,caba-demo-43-villa-pueyrredon,Demo Glicina 43 · Villa Pueyrredon,Villa Pueyrredon,12,economic,-34.586341,-58.5031542,24,12,12,medium,2600,2.8,08-20,[],False
+6b404538-0f87-5958-b8d2-9741db41558c,caba-demo-44-villa-real,Demo Horizonte 44 · Villa Real,Villa Real,10,standard,-34.621852,-58.5269067,60,59,1,near_full,4500,2.8,08-20,[],False
+940d4330-6437-529a-8916-eba9bb6de8a7,caba-demo-45-villa-riachuelo,Demo Índigo 45 · Villa Riachuelo,Villa Riachuelo,8,premium,-34.6913945,-58.4707116,120,0,120,empty,7700,2.8,08-20,[],False
+66f5518e-d017-56c2-ada0-5c04c4d5cdf3,caba-demo-46-villa-santa-rita,Demo Jade 46 · Villa Santa Rita,Villa Santa Rita,11,economic,-34.6145909,-58.4788681,48,38,10,high,1800,1.85,24h,[],False
+716158b0-8424-50ff-8869-7576c57cb61a,caba-demo-47-villa-soldati,Demo Lumbre 47 · Villa Soldati,Villa Soldati,8,standard,-34.6590192,-58.4447896,96,96,0,full,3700,1.85,24h,[],False
+407c1697-cebe-507a-a1d1-e2e6c9548e23,caba-demo-48-villa-urquiza,Demo Mosaico 48 · Villa Urquiza,Villa Urquiza,12,premium,-34.5665141,-58.4797783,36,3,33,low,6900,1.85,24h,[],False
+d1f5ab71-081b-5bc2-ab96-9c6ebac3998b,caba-demo-49-palermo,Demo Ámbar 49 · Palermo,Palermo,14,economic,-34.5760483,-58.4155151,72,71,1,near_full,2000,2.25,06-22,['exterior_wash'],False
+22476e14-a686-597d-acd7-9d775dc15500,caba-demo-50-belgrano,Demo Brisa 50 · Belgrano,Belgrano,13,standard,-34.5487111,-58.4388972,24,0,24,empty,3900,2.25,06-22,"['exterior_wash', 'interior_vacuum']",False
+37b5b653-0247-5e04-8892-47b3c910e27d,caba-demo-51-caballito,Demo Cobalto 51 · Caballito,Caballito,6,premium,-34.6193221,-58.4431397,60,30,30,medium,7100,2.25,06-22,"['exterior_wash', 'interior_vacuum', 'full_wash']",True
+eff70e1d-3cad-5667-80ce-28b2989dd9d9,caba-demo-52-flores,Demo Dársena 52 · Flores,Flores,7,economic,-34.6246746,-58.4673841,120,120,0,full,2200,2.8,08-20,[],False
+49b3b450-f96f-5002-8d69-3c0f87e3c73e,caba-demo-53-villa-urquiza,Demo Estela 53 · Villa Urquiza,Villa Urquiza,12,standard,-34.5688632,-58.4762804,48,4,44,low,4100,2.8,08-20,[],False
+974d4fdf-3570-534e-86ff-009c84327d68,caba-demo-54-villa-devoto,Demo Faro 54 · Villa Devoto,Villa Devoto,11,premium,-34.6002939,-58.5142247,96,76,20,high,7300,2.8,08-20,[],False
+f1457b96-5ad2-5e56-bc88-1dec49d50e0f,caba-demo-55-barracas,Demo Glicina 55 · Barracas,Barracas,4,economic,-34.6417986,-58.3785457,36,0,36,empty,2400,1.85,24h,[],False
+3b6c8653-b8cd-5da0-94df-d97e3611222e,caba-demo-56-villa-lugano,Demo Horizonte 56 · Villa Lugano,Villa Lugano,8,standard,-34.6625081,-58.4835893,72,36,36,medium,4300,1.85,24h,[],False
+d4adb694-2dfa-5f89-8a4f-7d9ac3bdcbe8,caba-demo-57-balvanera,Demo Índigo 57 · Balvanera,Balvanera,3,premium,-34.601485,-58.3968888,24,23,1,near_full,7500,1.85,24h,[],False
+ee2f1adf-556e-5e4f-b34e-79acedfb8fad,caba-demo-58-retiro,Demo Jade 58 · Retiro,Retiro,1,economic,-34.5941978,-58.3744249,60,6,54,low,2600,2.25,06-22,[],False
+ea10efe6-5283-54ee-ad2f-bae4e576d84b,caba-demo-59-recoleta,Demo Lumbre 59 · Recoleta,Recoleta,2,standard,-34.5848724,-58.3985614,120,96,24,high,4500,2.25,06-22,[],False
+b5b8bae6-9371-554a-a6d1-66f3021e9f87,caba-demo-60-puerto-madero,Demo Mosaico 60 · Puerto Madero,Puerto Madero,1,premium,-34.6090638,-58.3563302,48,48,0,full,7700,2.25,06-22,[],False

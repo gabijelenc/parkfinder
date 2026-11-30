@@ -22,7 +22,7 @@ def sql(q):
             "-U",
             "postgres",
             "-d",
-            "parkfinder",
+            os.environ.get("PF_LOCAL_DB", "parkfinder"),
             "-c",
             q,
         ],

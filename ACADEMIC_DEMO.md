@@ -1,3 +1,21 @@
+# CABA integrated candidate — final catalog acceptance pending
+
+The application base 62c1c2d has Antigravity academic GO; it is preserved as fallback. This separate candidate adds the b91e1d0 catalog and local fixture bindings, without restoring earlier application code. Its own final focused acceptance remains pending.
+
+For the **integrated 71-facility / 4629-space lab**, use:
+
+    python datasets/caba_demo_60/lab.py init
+    PF_CABA_EVIDENCE=work/caba-evidence python datasets/caba_demo_60/validate.py
+    python datasets/caba_demo_60/lab.py serve
+
+Open **http://127.0.0.1:3217**. Prefix **pf-v3-caba-final**, DB **parkfinder_caba_demo**. Read `datasets/caba_demo_60/README.md` and `02_trabajo/sprint_03_caba_final/REPORT.md`. The catalog's reference occupancy is 2026-12-07 12:00–14:00 Buenos Aires. EV remains OFF by default, Mercado Pago disabled/deferred.
+
+Ctrl+C the integrated server; `python datasets/caba_demo_60/lab.py stop` removes only its labelled lab. Previous lab prefixes are protected. All data are synthetic; remote NO-GO remains. The 60 new operators are synthetic fixture assignments using the existing operation/permission model, not a new authentication feature.
+
+## Preserved base-lab instructions (without CABA)
+
+The following instructions originate from the 62c1c2d stabilization package. That exact candidate was subsequently independently approved; its earlier revalidation-pending language is historical. Running `tools/academic/start.sh` builds only its original 11-facility/729-space base lab on port 3207; use the dataset launcher above for the combined candidate.
+
 # Stabilization candidate — revalidation required
 
 This worktree supersedes 9c0cd8e/d974696 only as a candidate for independent UAT revalidation. It does not declare academic acceptance. Read `02_trabajo/sprint_03_stabilization/REPORT.md` for fixes, test selection and residual limits. The CABA dataset remains on its separate data branch and is not loaded here.

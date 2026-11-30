@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "status": "GO_LOCAL_ACADEMIC_REVIEW_ONLY",
+  "final_checks": {
+    "seed_and_post_use": 15,
+    "browser": 6,
+    "service_contracts_and_mobile": 18,
+    "pass": 39,
+    "fail": 0
+  },
+  "remote": "NO-GO",
+  "independent_uat": "Separate frozen candidate 9c0cd8e/d974696; not accepted by this dataset QA",
+  "evidence": "See delivery evidence/matrix.csv and logs"
+}

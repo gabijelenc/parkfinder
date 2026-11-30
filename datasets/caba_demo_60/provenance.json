@@ -1,0 +1,18 @@
+[
+  {
+    "dataset": "https://data.buenosaires.gob.ar/dataset/barrios",
+    "api": "https://data.buenosaires.gob.ar/api/3/action/package_show?id=barrios",
+    "resource": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/innovacion-transformacion-digital/barrios/barrios.geojson",
+    "license": "CC-BY-2.5-AR",
+    "retrieved": "2026-11-30",
+    "sha256": "c24fabd01c61b889388f0a8cfd9ca4757c1f57583c0ffd1b4ed3b96d768bb655"
+  },
+  {
+    "dataset": "https://data.buenosaires.gob.ar/dataset/comunas",
+    "api": "https://data.buenosaires.gob.ar/api/3/action/package_show?id=comunas",
+    "resource": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/innovacion-transformacion-digital/comunas/comunas.geojson",
+    "license": "CC-BY-2.5-AR",
+    "retrieved": "2026-11-30",
+    "sha256": "a4a7be8222a6a5c4a5a28c5e6e1b5ff5b0f6ba25f2788250f0ab3f9d6d59959f"
+  }
+]

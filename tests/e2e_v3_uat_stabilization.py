@@ -16,7 +16,7 @@ def record(id,scenario,observed):
     print('PASS',id,observed,flush=True)
 
 def sql(q):
-    return subprocess.run(['docker','exec','-i',PREFIX+'-pg','psql','-XAtq','-U','postgres','-d','parkfinder','-v','ON_ERROR_STOP=1'],input=q,capture_output=True,text=True,check=True).stdout.strip()
+    return subprocess.run(['docker','exec','-i',PREFIX+'-pg','psql','-XAtq','-U','postgres','-d',os.environ.get('PF_LOCAL_DB','parkfinder'),'-v','ON_ERROR_STOP=1'],input=q,capture_output=True,text=True,check=True).stdout.strip()
 
 def post(path,data):
     r=httpx.post(BASE+path,json=data,timeout=20);r.raise_for_status();return r.json()

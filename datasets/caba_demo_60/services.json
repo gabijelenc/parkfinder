@@ -1,0 +1,1081 @@
+{
+  "version": "caba-demo-60-v1",
+  "facilities": [
+    {
+      "id": "caba-demo-01-agronomia",
+      "parkingFacilityUuid": "9277bbf9-ff44-55d9-90cd-d0f05e6c51ad",
+      "slug": "caba-demo-01-agronomia",
+      "canonicalGarageId": "caba-demo-01-agronomia",
+      "name": "Demo Ámbar 01 · Agronomia",
+      "address": "Ubicación sintética CABA-01 · Agronomia · Comuna 15",
+      "baseHourlyRateArs": 1800,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-02-almagro",
+      "parkingFacilityUuid": "b307cb52-3d67-5263-b54a-45f45d34d521",
+      "slug": "caba-demo-02-almagro",
+      "canonicalGarageId": "caba-demo-02-almagro",
+      "name": "Demo Brisa 02 · Almagro",
+      "address": "Ubicación sintética CABA-02 · Almagro · Comuna 5",
+      "baseHourlyRateArs": 3700,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-03-balvanera",
+      "parkingFacilityUuid": "6b517c71-911b-503f-ab9e-8cc61261267a",
+      "slug": "caba-demo-03-balvanera",
+      "canonicalGarageId": "caba-demo-03-balvanera",
+      "name": "Demo Cobalto 03 · Balvanera",
+      "address": "Ubicación sintética CABA-03 · Balvanera · Comuna 3",
+      "baseHourlyRateArs": 6900,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-04-barracas",
+      "parkingFacilityUuid": "d7e73e22-c786-570a-8e0b-28ff18fcb737",
+      "slug": "caba-demo-04-barracas",
+      "canonicalGarageId": "caba-demo-04-barracas",
+      "name": "Demo Dársena 04 · Barracas",
+      "address": "Ubicación sintética CABA-04 · Barracas · Comuna 4",
+      "baseHourlyRateArs": 2000,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-05-belgrano",
+      "parkingFacilityUuid": "98ca5cd7-b4a8-5861-8b4d-d732296ce13a",
+      "slug": "caba-demo-05-belgrano",
+      "canonicalGarageId": "caba-demo-05-belgrano",
+      "name": "Demo Estela 05 · Belgrano",
+      "address": "Ubicación sintética CABA-05 · Belgrano · Comuna 13",
+      "baseHourlyRateArs": 3900,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-06-boedo",
+      "parkingFacilityUuid": "639bd482-5dc6-5246-87a7-7fd272bd9ff8",
+      "slug": "caba-demo-06-boedo",
+      "canonicalGarageId": "caba-demo-06-boedo",
+      "name": "Demo Faro 06 · Boedo",
+      "address": "Ubicación sintética CABA-06 · Boedo · Comuna 5",
+      "baseHourlyRateArs": 7100,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-07-caballito",
+      "parkingFacilityUuid": "42a3d79a-5159-589d-9d6d-3a4b08c56181",
+      "slug": "caba-demo-07-caballito",
+      "canonicalGarageId": "caba-demo-07-caballito",
+      "name": "Demo Glicina 07 · Caballito",
+      "address": "Ubicación sintética CABA-07 · Caballito · Comuna 6",
+      "baseHourlyRateArs": 2200,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-08-chacarita",
+      "parkingFacilityUuid": "a29793f0-4600-5c0d-84e0-5ce20d57d729",
+      "slug": "caba-demo-08-chacarita",
+      "canonicalGarageId": "caba-demo-08-chacarita",
+      "name": "Demo Horizonte 08 · Chacarita",
+      "address": "Ubicación sintética CABA-08 · Chacarita · Comuna 15",
+      "baseHourlyRateArs": 4100,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-09-coghlan",
+      "parkingFacilityUuid": "8698bef3-5438-5c80-8852-2e610bd7f679",
+      "slug": "caba-demo-09-coghlan",
+      "canonicalGarageId": "caba-demo-09-coghlan",
+      "name": "Demo Índigo 09 · Coghlan",
+      "address": "Ubicación sintética CABA-09 · Coghlan · Comuna 12",
+      "baseHourlyRateArs": 7300,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-10-colegiales",
+      "parkingFacilityUuid": "f03bba48-bdd0-5d99-8f60-dc0de10cca6e",
+      "slug": "caba-demo-10-colegiales",
+      "canonicalGarageId": "caba-demo-10-colegiales",
+      "name": "Demo Jade 10 · Colegiales",
+      "address": "Ubicación sintética CABA-10 · Colegiales · Comuna 13",
+      "baseHourlyRateArs": 2400,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-11-constitucion",
+      "parkingFacilityUuid": "eec28d73-22ce-5120-ad2f-b35647c0e566",
+      "slug": "caba-demo-11-constitucion",
+      "canonicalGarageId": "caba-demo-11-constitucion",
+      "name": "Demo Lumbre 11 · Constitucion",
+      "address": "Ubicación sintética CABA-11 · Constitucion · Comuna 1",
+      "baseHourlyRateArs": 4300,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-12-flores",
+      "parkingFacilityUuid": "8480a186-312b-57ea-963b-c37da44295fc",
+      "slug": "caba-demo-12-flores",
+      "canonicalGarageId": "caba-demo-12-flores",
+      "name": "Demo Mosaico 12 · Flores",
+      "address": "Ubicación sintética CABA-12 · Flores · Comuna 7",
+      "baseHourlyRateArs": 7500,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-13-floresta",
+      "parkingFacilityUuid": "abe2306b-4065-5747-8376-6fa42854f69d",
+      "slug": "caba-demo-13-floresta",
+      "canonicalGarageId": "caba-demo-13-floresta",
+      "name": "Demo Ámbar 13 · Floresta",
+      "address": "Ubicación sintética CABA-13 · Floresta · Comuna 10",
+      "baseHourlyRateArs": 2600,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-14-la-boca",
+      "parkingFacilityUuid": "df6cc324-1231-53cb-a155-2afdd7de83d6",
+      "slug": "caba-demo-14-la-boca",
+      "canonicalGarageId": "caba-demo-14-la-boca",
+      "name": "Demo Brisa 14 · La Boca",
+      "address": "Ubicación sintética CABA-14 · La Boca · Comuna 4",
+      "baseHourlyRateArs": 4500,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-15-liniers",
+      "parkingFacilityUuid": "6626d05e-6170-56c1-be0a-3b809416e0db",
+      "slug": "caba-demo-15-liniers",
+      "canonicalGarageId": "caba-demo-15-liniers",
+      "name": "Demo Cobalto 15 · Liniers",
+      "address": "Ubicación sintética CABA-15 · Liniers · Comuna 9",
+      "baseHourlyRateArs": 7700,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-16-mataderos",
+      "parkingFacilityUuid": "407ff6ea-313f-52c8-9987-e301e5ae6705",
+      "slug": "caba-demo-16-mataderos",
+      "canonicalGarageId": "caba-demo-16-mataderos",
+      "name": "Demo Dársena 16 · Mataderos",
+      "address": "Ubicación sintética CABA-16 · Mataderos · Comuna 9",
+      "baseHourlyRateArs": 1800,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-17-monserrat",
+      "parkingFacilityUuid": "301b749a-7dcc-580c-a6df-fda755e531f6",
+      "slug": "caba-demo-17-monserrat",
+      "canonicalGarageId": "caba-demo-17-monserrat",
+      "name": "Demo Estela 17 · Monserrat",
+      "address": "Ubicación sintética CABA-17 · Monserrat · Comuna 1",
+      "baseHourlyRateArs": 3700,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-18-monte-castro",
+      "parkingFacilityUuid": "43683d45-f787-5b47-b064-9337c8cc1c99",
+      "slug": "caba-demo-18-monte-castro",
+      "canonicalGarageId": "caba-demo-18-monte-castro",
+      "name": "Demo Faro 18 · Monte Castro",
+      "address": "Ubicación sintética CABA-18 · Monte Castro · Comuna 10",
+      "baseHourlyRateArs": 6900,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-19-nueva-pompeya",
+      "parkingFacilityUuid": "6097ffc8-331c-59c7-8be4-c6bf464023b5",
+      "slug": "caba-demo-19-nueva-pompeya",
+      "canonicalGarageId": "caba-demo-19-nueva-pompeya",
+      "name": "Demo Glicina 19 · Nueva Pompeya",
+      "address": "Ubicación sintética CABA-19 · Nueva Pompeya · Comuna 4",
+      "baseHourlyRateArs": 2000,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-20-nunez",
+      "parkingFacilityUuid": "777dfe8d-b531-5158-b05b-07f1097458f0",
+      "slug": "caba-demo-20-nunez",
+      "canonicalGarageId": "caba-demo-20-nunez",
+      "name": "Demo Horizonte 20 · Nuñez",
+      "address": "Ubicación sintética CABA-20 · Nuñez · Comuna 13",
+      "baseHourlyRateArs": 3900,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-21-palermo",
+      "parkingFacilityUuid": "81acb494-453e-51e1-b7e8-274032f9bd30",
+      "slug": "caba-demo-21-palermo",
+      "canonicalGarageId": "caba-demo-21-palermo",
+      "name": "Demo Índigo 21 · Palermo",
+      "address": "Ubicación sintética CABA-21 · Palermo · Comuna 14",
+      "baseHourlyRateArs": 7100,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-22-parque-avellaneda",
+      "parkingFacilityUuid": "ebdcef6c-5c5a-5cf8-a488-6bcebb1eb985",
+      "slug": "caba-demo-22-parque-avellaneda",
+      "canonicalGarageId": "caba-demo-22-parque-avellaneda",
+      "name": "Demo Jade 22 · Parque Avellaneda",
+      "address": "Ubicación sintética CABA-22 · Parque Avellaneda · Comuna 9",
+      "baseHourlyRateArs": 2200,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-23-parque-chacabuco",
+      "parkingFacilityUuid": "0fe28a4a-05e5-5f88-b42b-f3ed9bccda23",
+      "slug": "caba-demo-23-parque-chacabuco",
+      "canonicalGarageId": "caba-demo-23-parque-chacabuco",
+      "name": "Demo Lumbre 23 · Parque Chacabuco",
+      "address": "Ubicación sintética CABA-23 · Parque Chacabuco · Comuna 7",
+      "baseHourlyRateArs": 4100,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-24-parque-chas",
+      "parkingFacilityUuid": "2f373ce1-f174-5a91-b848-5a8b99d8bfb3",
+      "slug": "caba-demo-24-parque-chas",
+      "canonicalGarageId": "caba-demo-24-parque-chas",
+      "name": "Demo Mosaico 24 · Parque Chas",
+      "address": "Ubicación sintética CABA-24 · Parque Chas · Comuna 15",
+      "baseHourlyRateArs": 7300,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-25-parque-patricios",
+      "parkingFacilityUuid": "ce825061-2f26-5425-a8dc-a01d8b1bdffe",
+      "slug": "caba-demo-25-parque-patricios",
+      "canonicalGarageId": "caba-demo-25-parque-patricios",
+      "name": "Demo Ámbar 25 · Parque Patricios",
+      "address": "Ubicación sintética CABA-25 · Parque Patricios · Comuna 4",
+      "baseHourlyRateArs": 2400,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-26-paternal",
+      "parkingFacilityUuid": "f1f442e8-bc6b-5ff0-a78e-189fa2d4b214",
+      "slug": "caba-demo-26-paternal",
+      "canonicalGarageId": "caba-demo-26-paternal",
+      "name": "Demo Brisa 26 · Paternal",
+      "address": "Ubicación sintética CABA-26 · Paternal · Comuna 15",
+      "baseHourlyRateArs": 4300,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-27-puerto-madero",
+      "parkingFacilityUuid": "e284d10b-70c6-5f92-ad10-bfe774c7ed69",
+      "slug": "caba-demo-27-puerto-madero",
+      "canonicalGarageId": "caba-demo-27-puerto-madero",
+      "name": "Demo Cobalto 27 · Puerto Madero",
+      "address": "Ubicación sintética CABA-27 · Puerto Madero · Comuna 1",
+      "baseHourlyRateArs": 7500,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-28-recoleta",
+      "parkingFacilityUuid": "06639180-39ae-58dd-8588-38ec529d85d9",
+      "slug": "caba-demo-28-recoleta",
+      "canonicalGarageId": "caba-demo-28-recoleta",
+      "name": "Demo Dársena 28 · Recoleta",
+      "address": "Ubicación sintética CABA-28 · Recoleta · Comuna 2",
+      "baseHourlyRateArs": 2600,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-29-retiro",
+      "parkingFacilityUuid": "7e233e7f-9d66-5a04-9b91-6a10c083be90",
+      "slug": "caba-demo-29-retiro",
+      "canonicalGarageId": "caba-demo-29-retiro",
+      "name": "Demo Estela 29 · Retiro",
+      "address": "Ubicación sintética CABA-29 · Retiro · Comuna 1",
+      "baseHourlyRateArs": 4500,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-30-saavedra",
+      "parkingFacilityUuid": "2cf89e74-e1d7-5162-9c62-8b153b769add",
+      "slug": "caba-demo-30-saavedra",
+      "canonicalGarageId": "caba-demo-30-saavedra",
+      "name": "Demo Faro 30 · Saavedra",
+      "address": "Ubicación sintética CABA-30 · Saavedra · Comuna 12",
+      "baseHourlyRateArs": 7700,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-31-san-cristobal",
+      "parkingFacilityUuid": "05bd2c1a-c395-5d8b-bdde-e053b2fc0217",
+      "slug": "caba-demo-31-san-cristobal",
+      "canonicalGarageId": "caba-demo-31-san-cristobal",
+      "name": "Demo Glicina 31 · San Cristobal",
+      "address": "Ubicación sintética CABA-31 · San Cristobal · Comuna 3",
+      "baseHourlyRateArs": 1800,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-32-san-nicolas",
+      "parkingFacilityUuid": "0496b65a-888b-5e9e-8a63-9b142373fb8b",
+      "slug": "caba-demo-32-san-nicolas",
+      "canonicalGarageId": "caba-demo-32-san-nicolas",
+      "name": "Demo Horizonte 32 · San Nicolas",
+      "address": "Ubicación sintética CABA-32 · San Nicolas · Comuna 1",
+      "baseHourlyRateArs": 3700,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-33-san-telmo",
+      "parkingFacilityUuid": "cc5eb757-1685-5452-b2fc-ea05ef458419",
+      "slug": "caba-demo-33-san-telmo",
+      "canonicalGarageId": "caba-demo-33-san-telmo",
+      "name": "Demo Índigo 33 · San Telmo",
+      "address": "Ubicación sintética CABA-33 · San Telmo · Comuna 1",
+      "baseHourlyRateArs": 6900,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-34-velez-sarsfield",
+      "parkingFacilityUuid": "02e80d06-b2f7-51cb-bce1-4768b9dc91dd",
+      "slug": "caba-demo-34-velez-sarsfield",
+      "canonicalGarageId": "caba-demo-34-velez-sarsfield",
+      "name": "Demo Jade 34 · Velez Sarsfield",
+      "address": "Ubicación sintética CABA-34 · Velez Sarsfield · Comuna 10",
+      "baseHourlyRateArs": 2000,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-35-versalles",
+      "parkingFacilityUuid": "c0c89c0a-784c-58e3-848d-e8c41191d298",
+      "slug": "caba-demo-35-versalles",
+      "canonicalGarageId": "caba-demo-35-versalles",
+      "name": "Demo Lumbre 35 · Versalles",
+      "address": "Ubicación sintética CABA-35 · Versalles · Comuna 10",
+      "baseHourlyRateArs": 3900,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-36-villa-crespo",
+      "parkingFacilityUuid": "0245a86d-7a0b-52f0-8e8c-7e82691edc6c",
+      "slug": "caba-demo-36-villa-crespo",
+      "canonicalGarageId": "caba-demo-36-villa-crespo",
+      "name": "Demo Mosaico 36 · Villa Crespo",
+      "address": "Ubicación sintética CABA-36 · Villa Crespo · Comuna 15",
+      "baseHourlyRateArs": 7100,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-37-villa-del-parque",
+      "parkingFacilityUuid": "372e8e76-84a7-5f91-9602-798d9dc7f617",
+      "slug": "caba-demo-37-villa-del-parque",
+      "canonicalGarageId": "caba-demo-37-villa-del-parque",
+      "name": "Demo Ámbar 37 · Villa Del Parque",
+      "address": "Ubicación sintética CABA-37 · Villa Del Parque · Comuna 11",
+      "baseHourlyRateArs": 2200,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-38-villa-devoto",
+      "parkingFacilityUuid": "b1eb80e4-6e09-599f-a937-5bc3e6c64e1f",
+      "slug": "caba-demo-38-villa-devoto",
+      "canonicalGarageId": "caba-demo-38-villa-devoto",
+      "name": "Demo Brisa 38 · Villa Devoto",
+      "address": "Ubicación sintética CABA-38 · Villa Devoto · Comuna 11",
+      "baseHourlyRateArs": 4100,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-39-villa-gral-mitre",
+      "parkingFacilityUuid": "06c21264-9ff6-5c8f-a750-f4a8930413b4",
+      "slug": "caba-demo-39-villa-gral-mitre",
+      "canonicalGarageId": "caba-demo-39-villa-gral-mitre",
+      "name": "Demo Cobalto 39 · Villa Gral. Mitre",
+      "address": "Ubicación sintética CABA-39 · Villa Gral. Mitre · Comuna 11",
+      "baseHourlyRateArs": 7300,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-40-villa-lugano",
+      "parkingFacilityUuid": "37c97ca5-3d83-52d5-9175-14360833d0d5",
+      "slug": "caba-demo-40-villa-lugano",
+      "canonicalGarageId": "caba-demo-40-villa-lugano",
+      "name": "Demo Dársena 40 · Villa Lugano",
+      "address": "Ubicación sintética CABA-40 · Villa Lugano · Comuna 8",
+      "baseHourlyRateArs": 2400,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-41-villa-luro",
+      "parkingFacilityUuid": "9c12fc38-56ce-5566-970e-d53a1e8cecde",
+      "slug": "caba-demo-41-villa-luro",
+      "canonicalGarageId": "caba-demo-41-villa-luro",
+      "name": "Demo Estela 41 · Villa Luro",
+      "address": "Ubicación sintética CABA-41 · Villa Luro · Comuna 10",
+      "baseHourlyRateArs": 4300,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-42-villa-ortuzar",
+      "parkingFacilityUuid": "9e2ebbfc-d19c-55e5-9b03-c12f1fb126db",
+      "slug": "caba-demo-42-villa-ortuzar",
+      "canonicalGarageId": "caba-demo-42-villa-ortuzar",
+      "name": "Demo Faro 42 · Villa Ortuzar",
+      "address": "Ubicación sintética CABA-42 · Villa Ortuzar · Comuna 15",
+      "baseHourlyRateArs": 7500,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-43-villa-pueyrredon",
+      "parkingFacilityUuid": "a8a04b97-b79a-56e1-8f30-a41df1c79b92",
+      "slug": "caba-demo-43-villa-pueyrredon",
+      "canonicalGarageId": "caba-demo-43-villa-pueyrredon",
+      "name": "Demo Glicina 43 · Villa Pueyrredon",
+      "address": "Ubicación sintética CABA-43 · Villa Pueyrredon · Comuna 12",
+      "baseHourlyRateArs": 2600,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-44-villa-real",
+      "parkingFacilityUuid": "6b404538-0f87-5958-b8d2-9741db41558c",
+      "slug": "caba-demo-44-villa-real",
+      "canonicalGarageId": "caba-demo-44-villa-real",
+      "name": "Demo Horizonte 44 · Villa Real",
+      "address": "Ubicación sintética CABA-44 · Villa Real · Comuna 10",
+      "baseHourlyRateArs": 4500,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-45-villa-riachuelo",
+      "parkingFacilityUuid": "940d4330-6437-529a-8916-eba9bb6de8a7",
+      "slug": "caba-demo-45-villa-riachuelo",
+      "canonicalGarageId": "caba-demo-45-villa-riachuelo",
+      "name": "Demo Índigo 45 · Villa Riachuelo",
+      "address": "Ubicación sintética CABA-45 · Villa Riachuelo · Comuna 8",
+      "baseHourlyRateArs": 7700,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-46-villa-santa-rita",
+      "parkingFacilityUuid": "66f5518e-d017-56c2-ada0-5c04c4d5cdf3",
+      "slug": "caba-demo-46-villa-santa-rita",
+      "canonicalGarageId": "caba-demo-46-villa-santa-rita",
+      "name": "Demo Jade 46 · Villa Santa Rita",
+      "address": "Ubicación sintética CABA-46 · Villa Santa Rita · Comuna 11",
+      "baseHourlyRateArs": 1800,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-47-villa-soldati",
+      "parkingFacilityUuid": "716158b0-8424-50ff-8869-7576c57cb61a",
+      "slug": "caba-demo-47-villa-soldati",
+      "canonicalGarageId": "caba-demo-47-villa-soldati",
+      "name": "Demo Lumbre 47 · Villa Soldati",
+      "address": "Ubicación sintética CABA-47 · Villa Soldati · Comuna 8",
+      "baseHourlyRateArs": 3700,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-48-villa-urquiza",
+      "parkingFacilityUuid": "407c1697-cebe-507a-a1d1-e2e6c9548e23",
+      "slug": "caba-demo-48-villa-urquiza",
+      "canonicalGarageId": "caba-demo-48-villa-urquiza",
+      "name": "Demo Mosaico 48 · Villa Urquiza",
+      "address": "Ubicación sintética CABA-48 · Villa Urquiza · Comuna 12",
+      "baseHourlyRateArs": 6900,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-49-palermo",
+      "parkingFacilityUuid": "d1f5ab71-081b-5bc2-ab96-9c6ebac3998b",
+      "slug": "caba-demo-49-palermo",
+      "canonicalGarageId": "caba-demo-49-palermo",
+      "name": "Demo Ámbar 49 · Palermo",
+      "address": "Ubicación sintética CABA-49 · Palermo · Comuna 14",
+      "baseHourlyRateArs": 2000,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-50-belgrano",
+      "parkingFacilityUuid": "22476e14-a686-597d-acd7-9d775dc15500",
+      "slug": "caba-demo-50-belgrano",
+      "canonicalGarageId": "caba-demo-50-belgrano",
+      "name": "Demo Brisa 50 · Belgrano",
+      "address": "Ubicación sintética CABA-50 · Belgrano · Comuna 13",
+      "baseHourlyRateArs": 3900,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-51-caballito",
+      "parkingFacilityUuid": "37b5b653-0247-5e04-8892-47b3c910e27d",
+      "slug": "caba-demo-51-caballito",
+      "canonicalGarageId": "caba-demo-51-caballito",
+      "name": "Demo Cobalto 51 · Caballito",
+      "address": "Ubicación sintética CABA-51 · Caballito · Comuna 6",
+      "baseHourlyRateArs": 7100,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-52-flores",
+      "parkingFacilityUuid": "eff70e1d-3cad-5667-80ce-28b2989dd9d9",
+      "slug": "caba-demo-52-flores",
+      "canonicalGarageId": "caba-demo-52-flores",
+      "name": "Demo Dársena 52 · Flores",
+      "address": "Ubicación sintética CABA-52 · Flores · Comuna 7",
+      "baseHourlyRateArs": 2200,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-53-villa-urquiza",
+      "parkingFacilityUuid": "49b3b450-f96f-5002-8d69-3c0f87e3c73e",
+      "slug": "caba-demo-53-villa-urquiza",
+      "canonicalGarageId": "caba-demo-53-villa-urquiza",
+      "name": "Demo Estela 53 · Villa Urquiza",
+      "address": "Ubicación sintética CABA-53 · Villa Urquiza · Comuna 12",
+      "baseHourlyRateArs": 4100,
+      "totalParkingSpaces": 48
+    },
+    {
+      "id": "caba-demo-54-villa-devoto",
+      "parkingFacilityUuid": "974d4fdf-3570-534e-86ff-009c84327d68",
+      "slug": "caba-demo-54-villa-devoto",
+      "canonicalGarageId": "caba-demo-54-villa-devoto",
+      "name": "Demo Faro 54 · Villa Devoto",
+      "address": "Ubicación sintética CABA-54 · Villa Devoto · Comuna 11",
+      "baseHourlyRateArs": 7300,
+      "totalParkingSpaces": 96
+    },
+    {
+      "id": "caba-demo-55-barracas",
+      "parkingFacilityUuid": "f1457b96-5ad2-5e56-bc88-1dec49d50e0f",
+      "slug": "caba-demo-55-barracas",
+      "canonicalGarageId": "caba-demo-55-barracas",
+      "name": "Demo Glicina 55 · Barracas",
+      "address": "Ubicación sintética CABA-55 · Barracas · Comuna 4",
+      "baseHourlyRateArs": 2400,
+      "totalParkingSpaces": 36
+    },
+    {
+      "id": "caba-demo-56-villa-lugano",
+      "parkingFacilityUuid": "3b6c8653-b8cd-5da0-94df-d97e3611222e",
+      "slug": "caba-demo-56-villa-lugano",
+      "canonicalGarageId": "caba-demo-56-villa-lugano",
+      "name": "Demo Horizonte 56 · Villa Lugano",
+      "address": "Ubicación sintética CABA-56 · Villa Lugano · Comuna 8",
+      "baseHourlyRateArs": 4300,
+      "totalParkingSpaces": 72
+    },
+    {
+      "id": "caba-demo-57-balvanera",
+      "parkingFacilityUuid": "d4adb694-2dfa-5f89-8a4f-7d9ac3bdcbe8",
+      "slug": "caba-demo-57-balvanera",
+      "canonicalGarageId": "caba-demo-57-balvanera",
+      "name": "Demo Índigo 57 · Balvanera",
+      "address": "Ubicación sintética CABA-57 · Balvanera · Comuna 3",
+      "baseHourlyRateArs": 7500,
+      "totalParkingSpaces": 24
+    },
+    {
+      "id": "caba-demo-58-retiro",
+      "parkingFacilityUuid": "ee2f1adf-556e-5e4f-b34e-79acedfb8fad",
+      "slug": "caba-demo-58-retiro",
+      "canonicalGarageId": "caba-demo-58-retiro",
+      "name": "Demo Jade 58 · Retiro",
+      "address": "Ubicación sintética CABA-58 · Retiro · Comuna 1",
+      "baseHourlyRateArs": 2600,
+      "totalParkingSpaces": 60
+    },
+    {
+      "id": "caba-demo-59-recoleta",
+      "parkingFacilityUuid": "ea10efe6-5283-54ee-ad2f-bae4e576d84b",
+      "slug": "caba-demo-59-recoleta",
+      "canonicalGarageId": "caba-demo-59-recoleta",
+      "name": "Demo Lumbre 59 · Recoleta",
+      "address": "Ubicación sintética CABA-59 · Recoleta · Comuna 2",
+      "baseHourlyRateArs": 4500,
+      "totalParkingSpaces": 120
+    },
+    {
+      "id": "caba-demo-60-puerto-madero",
+      "parkingFacilityUuid": "b5b8bae6-9371-554a-a6d1-66f3021e9f87",
+      "slug": "caba-demo-60-puerto-madero",
+      "canonicalGarageId": "caba-demo-60-puerto-madero",
+      "name": "Demo Mosaico 60 · Puerto Madero",
+      "address": "Ubicación sintética CABA-60 · Puerto Madero · Comuna 1",
+      "baseHourlyRateArs": 7700,
+      "totalParkingSpaces": 48
+    }
+  ],
+  "facilityOfferings": {
+    "caba-demo-32-san-nicolas": [
+      {
+        "id": "85bdf98d-50d9-5237-9e6d-944876a2abc1",
+        "facilityUuid": "0496b65a-888b-5e9e-8a63-9b142373fb8b",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 7400,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "52a8154e-82e5-55bc-8af3-fde24b0d2e7d",
+        "facilityUuid": "0496b65a-888b-5e9e-8a63-9b142373fb8b",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 6400,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-28-recoleta": [
+      {
+        "id": "1f052901-d7f6-5756-9a98-64d2172641ed",
+        "facilityUuid": "06639180-39ae-58dd-8588-38ec529d85d9",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 6500,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-31-san-cristobal": [
+      {
+        "id": "70428145-80c5-5134-952e-8ee8c5d38d40",
+        "facilityUuid": "05bd2c1a-c395-5d8b-bdde-e053b2fc0217",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 6500,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-19-nueva-pompeya": [
+      {
+        "id": "29c882e8-5b7a-5116-9dc7-77057a76075a",
+        "facilityUuid": "6097ffc8-331c-59c7-8be4-c6bf464023b5",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 6500,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-02-almagro": [
+      {
+        "id": "151f633e-fcb4-5988-bb91-925cf9d6388e",
+        "facilityUuid": "b307cb52-3d67-5263-b54a-45f45d34d521",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 7400,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "7013383f-4cfb-5003-b843-35080efff69d",
+        "facilityUuid": "b307cb52-3d67-5263-b54a-45f45d34d521",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 6400,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-51-caballito": [
+      {
+        "id": "d9dbe074-363f-587d-be49-7efc435ea258",
+        "facilityUuid": "37b5b653-0247-5e04-8892-47b3c910e27d",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 8300,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "7534f6da-b8d1-59df-9428-04b85b4232c7",
+        "facilityUuid": "37b5b653-0247-5e04-8892-47b3c910e27d",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 7300,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "22742193-ee44-5c98-9817-7f65b14c120a",
+        "facilityUuid": "37b5b653-0247-5e04-8892-47b3c910e27d",
+        "serviceCode": "full_wash",
+        "enabled": true,
+        "priceArs": 12800,
+        "durationMin": 70,
+        "bufferMin": 15,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-23-parque-chacabuco": [
+      {
+        "id": "e10255b4-e0c7-5487-bbce-15c011cb3caa",
+        "facilityUuid": "0fe28a4a-05e5-5f88-b42b-f3ed9bccda23",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 7400,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "c81d5b1d-8035-5cec-b18b-2ea46d22ee7b",
+        "facilityUuid": "0fe28a4a-05e5-5f88-b42b-f3ed9bccda23",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 6400,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-40-villa-lugano": [
+      {
+        "id": "e89e1bf6-c102-590b-bb7d-e3eda77e9f4d",
+        "facilityUuid": "37c97ca5-3d83-52d5-9175-14360833d0d5",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 6500,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-15-liniers": [
+      {
+        "id": "a01c585e-5361-520d-bbfe-45990024867c",
+        "facilityUuid": "6626d05e-6170-56c1-be0a-3b809416e0db",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 8300,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "7803342f-b13a-50ee-8652-8ebe31430b98",
+        "facilityUuid": "6626d05e-6170-56c1-be0a-3b809416e0db",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 7300,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "4a7123e4-21a8-5965-abd2-33ab73d379c5",
+        "facilityUuid": "6626d05e-6170-56c1-be0a-3b809416e0db",
+        "serviceCode": "full_wash",
+        "enabled": true,
+        "priceArs": 12800,
+        "durationMin": 70,
+        "bufferMin": 15,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-18-monte-castro": [
+      {
+        "id": "c40b0ffa-5257-53d4-a1fa-91d86600bcf0",
+        "facilityUuid": "43683d45-f787-5b47-b064-9337c8cc1c99",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 8300,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "84c9288b-d196-5f4e-beda-4e47d97540ed",
+        "facilityUuid": "43683d45-f787-5b47-b064-9337c8cc1c99",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 7300,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "ee672cfc-5c4e-5270-a2d4-e4668426517a",
+        "facilityUuid": "43683d45-f787-5b47-b064-9337c8cc1c99",
+        "serviceCode": "full_wash",
+        "enabled": true,
+        "priceArs": 12800,
+        "durationMin": 70,
+        "bufferMin": 15,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-39-villa-gral-mitre": [
+      {
+        "id": "6c532914-574b-53db-8a8e-781142dff19e",
+        "facilityUuid": "06c21264-9ff6-5c8f-a750-f4a8930413b4",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 8300,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "5589a923-af40-5125-991d-37e86ce790c5",
+        "facilityUuid": "06c21264-9ff6-5c8f-a750-f4a8930413b4",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 7300,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "77269016-6434-58d0-9d02-a184a413e301",
+        "facilityUuid": "06c21264-9ff6-5c8f-a750-f4a8930413b4",
+        "serviceCode": "full_wash",
+        "enabled": true,
+        "priceArs": 12800,
+        "durationMin": 70,
+        "bufferMin": 15,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-30-saavedra": [
+      {
+        "id": "0475d5d0-be5f-519b-a4c4-c0c9b8d4b155",
+        "facilityUuid": "2cf89e74-e1d7-5162-9c62-8b153b769add",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 8300,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "171877d1-707e-593a-88ee-aa6fd5c9c33c",
+        "facilityUuid": "2cf89e74-e1d7-5162-9c62-8b153b769add",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 7300,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "abea92f7-d0a6-56a4-b4b8-26ba3ee7d9b8",
+        "facilityUuid": "2cf89e74-e1d7-5162-9c62-8b153b769add",
+        "serviceCode": "full_wash",
+        "enabled": true,
+        "priceArs": 12800,
+        "durationMin": 70,
+        "bufferMin": 15,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-50-belgrano": [
+      {
+        "id": "f24dee4f-40fa-5c67-aaa8-fcbdf84047f9",
+        "facilityUuid": "22476e14-a686-597d-acd7-9d775dc15500",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 7400,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "919661e9-e645-5cfe-8513-e038f8e9db84",
+        "facilityUuid": "22476e14-a686-597d-acd7-9d775dc15500",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 6400,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-49-palermo": [
+      {
+        "id": "27ff3c38-ce32-5b47-bd2a-5309ee66f0f6",
+        "facilityUuid": "d1f5ab71-081b-5bc2-ab96-9c6ebac3998b",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 6500,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ],
+    "caba-demo-08-chacarita": [
+      {
+        "id": "ea0b33c5-1686-5016-9e8d-a7598971178a",
+        "facilityUuid": "a29793f0-4600-5c0d-84e0-5ce20d57d729",
+        "serviceCode": "exterior_wash",
+        "enabled": true,
+        "priceArs": 7400,
+        "durationMin": 35,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      },
+      {
+        "id": "e9362845-2e84-5fa1-83c4-45cfed2650d4",
+        "facilityUuid": "a29793f0-4600-5c0d-84e0-5ce20d57d729",
+        "serviceCode": "interior_vacuum",
+        "enabled": true,
+        "priceArs": 6400,
+        "durationMin": 30,
+        "bufferMin": 10,
+        "totalSlots": 2,
+        "usedSlots": 0
+      }
+    ]
+  },
+  "chargers": [
+    {
+      "id": "5688c30f-3120-5363-985b-aaebea0f2469",
+      "facilityId": "caba-demo-32-san-nicolas",
+      "facilityUuid": "0496b65a-888b-5e9e-8a63-9b142373fb8b",
+      "spaceUuid": "154ab7a6-fcf4-50fe-8827-00d71d4dac93",
+      "linkedBayLabel": "CABA-001",
+      "connectorType": "type2",
+      "currentType": "AC",
+      "nominalKw": 7.4,
+      "pricePerKwhArs": 420,
+      "sessionFeeArs": 500,
+      "maxHeightM": 2.25,
+      "supportedVehicleTypes": [
+        "car",
+        "suv"
+      ],
+      "operationalStatus": "available",
+      "outOfServiceReason": null
+    },
+    {
+      "id": "744b01bb-2b27-5564-8e7d-7e458d164a81",
+      "facilityId": "caba-demo-31-san-cristobal",
+      "facilityUuid": "05bd2c1a-c395-5d8b-bdde-e053b2fc0217",
+      "spaceUuid": "3afeb2ba-4aa3-546c-b13d-602afe602729",
+      "linkedBayLabel": "CABA-001",
+      "connectorType": "type2",
+      "currentType": "AC",
+      "nominalKw": 7.4,
+      "pricePerKwhArs": 420,
+      "sessionFeeArs": 500,
+      "maxHeightM": 2.25,
+      "supportedVehicleTypes": [
+        "car",
+        "suv"
+      ],
+      "operationalStatus": "available",
+      "outOfServiceReason": null
+    },
+    {
+      "id": "014603e2-9d81-59f0-9ccd-f6c8629c4c50",
+      "facilityId": "caba-demo-51-caballito",
+      "facilityUuid": "37b5b653-0247-5e04-8892-47b3c910e27d",
+      "spaceUuid": "060e07d3-b86e-58dc-8cce-937c779bd8c7",
+      "linkedBayLabel": "CABA-001",
+      "connectorType": "type2",
+      "currentType": "AC",
+      "nominalKw": 7.4,
+      "pricePerKwhArs": 420,
+      "sessionFeeArs": 500,
+      "maxHeightM": 2.25,
+      "supportedVehicleTypes": [
+        "car",
+        "suv"
+      ],
+      "operationalStatus": "available",
+      "outOfServiceReason": null
+    },
+    {
+      "id": "79118cc7-f678-5905-b9a8-5cfaae56e1c9",
+      "facilityId": "caba-demo-23-parque-chacabuco",
+      "facilityUuid": "0fe28a4a-05e5-5f88-b42b-f3ed9bccda23",
+      "spaceUuid": "229ce853-8748-5efc-9227-1e095de9b503",
+      "linkedBayLabel": "CABA-001",
+      "connectorType": "type2",
+      "currentType": "AC",
+      "nominalKw": 7.4,
+      "pricePerKwhArs": 420,
+      "sessionFeeArs": 500,
+      "maxHeightM": 2.25,
+      "supportedVehicleTypes": [
+        "car",
+        "suv"
+      ],
+      "operationalStatus": "available",
+      "outOfServiceReason": null
+    },
+    {
+      "id": "422dc929-de49-5d6e-8540-461a76935fc3",
+      "facilityId": "caba-demo-40-villa-lugano",
+      "facilityUuid": "37c97ca5-3d83-52d5-9175-14360833d0d5",
+      "spaceUuid": "d351dbfb-295e-51b0-b154-ec234b86d4fe",
+      "linkedBayLabel": "CABA-001",
+      "connectorType": "type2",
+      "currentType": "AC",
+      "nominalKw": 7.4,
+      "pricePerKwhArs": 420,
+      "sessionFeeArs": 500,
+      "maxHeightM": 2.25,
+      "supportedVehicleTypes": [
+        "car",
+        "suv"
+      ],
+      "operationalStatus": "available",
+      "outOfServiceReason": null
+    }
+  ],
+  "linkedServiceSlugs": [
+    "caba-demo-32-san-nicolas",
+    "caba-demo-28-recoleta",
+    "caba-demo-31-san-cristobal",
+    "caba-demo-19-nueva-pompeya",
+    "caba-demo-02-almagro",
+    "caba-demo-51-caballito",
+    "caba-demo-23-parque-chacabuco",
+    "caba-demo-40-villa-lugano",
+    "caba-demo-15-liniers",
+    "caba-demo-18-monte-castro",
+    "caba-demo-39-villa-gral-mitre",
+    "caba-demo-30-saavedra",
+    "caba-demo-50-belgrano",
+    "caba-demo-49-palermo",
+    "caba-demo-08-chacarita"
+  ]
+}

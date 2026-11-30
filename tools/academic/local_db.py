@@ -16,6 +16,9 @@ prefix = os.environ.get("PF_LOCAL_PREFIX", "pf-v3-uat")
 if not re.fullmatch(r"pf-[a-z0-9-]+", prefix):
     raise ValueError("Invalid isolated lab prefix")
 db = prefix + "-pg"
+database = os.environ.get("PF_LOCAL_DB", "parkfinder")
+if not re.fullmatch(r"parkfinder(?:_[a-z0-9_]+)?", database):
+    raise ValueError("Invalid isolated lab database")
 rest_host = prefix + "-rest"
 _ip_cache = None
 _ip_lock = threading.Lock()
@@ -73,7 +76,7 @@ def psql(sql):
             "-U",
             "postgres",
             "-d",
-            "parkfinder",
+            database,
             "-v",
             "ON_ERROR_STOP=1",
         ],
