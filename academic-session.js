@@ -37,7 +37,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   const mockClient = {
     auth: {
-      async getSession() { return { data: { session: currentSession }, error: null }; },
+      async getSession() {
+        if (currentSession && currentSession.user) {
+          var checked = await post('table',{table:'profiles',op:'select',id:currentSession.user.id});
+          if (checked.error || !checked.data) {
+            currentSession = null;
+            sessionStorage.removeItem('parkfinder.academic.session');
+          }
+        }
+        return {data:{session:currentSession},error:null};
+      },
       onAuthStateChange(cb) { listeners.push(cb); return { data: { subscription: { unsubscribe() {} } } }; },
       async signUp({ email, password, options }) {
         const r = await post('signup', { email, password, fullName: options && options.data ? options.data.full_name : '' });
@@ -68,7 +77,15 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     },
     from: makeQuery,
-    rpc(fn, args) { return post('rpc', { fn, args: args || {} }); }
+    rpc(fn, args) {
+      if (fn === 'pf_cancel_booking') {
+        var services = JSON.parse(localStorage.getItem('parkfinder_v3_addons_antigravity_v1') || '{"evSessions":[]}');
+        if ((services.evSessions || []).some(function (s) { return s.bookingId === args.p_booking_id && s.status === 'charging'; })) {
+          return Promise.resolve({data:{ok:false,code:'EV_ACTIVE_REQUIRES_INTERRUPT'},error:null});
+        }
+      }
+      return post('rpc', { fn, args: args || {} });
+    }
   };
   return window.ParkFinderApp.setSupabaseClientOverride(mockClient, 'supabase');
 })();

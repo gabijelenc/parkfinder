@@ -54,7 +54,12 @@
       }
       const previous=state.bookings.find(x => x.id===b.id);
       const current=operatorBooking(b);
-      if (previous) current.events=previous.events || [];
+      if (previous) {
+        current.events=previous.events || [];
+        current.checkedInAt=previous.checkedInAt || current.checkedInAt;
+        current.checkedOutAt=previous.checkedOutAt || current.checkedOutAt;
+        current.actualDurationMinutes=previous.actualDurationMinutes;
+      }
       state.bookings=state.bookings.filter(x => x.id!==b.id);
       state.bookings.push(current);
     });
@@ -134,12 +139,19 @@
           args[0]=linkedParams(args[0]);
         }
         if (method==='confirmBookingWithAddons') {
+          const state=read(ADDKEY,factory.createSeedState);
+          if (b && state.bookings.some(x => x.linkedParkingId===b.id) && !state.idempotencyKeys['confirm:'+args[0].idempotencyKey]) return {ok:false,code:'SERVICES_ALREADY_ATTACHED'};
           const offered=offeredQuotes.get(args[0].acceptedQuoteId);
           if (!offered || offered.key!==quoteKey(args[0]) || Date.now()>offered.expires) {
             return {ok:false,code:'REVALIDATION_REQUIRED'};
           }
         }
         const adapter=factory.createSyntheticAddonsAdapter({evPilotEnabled:evEnabled});
+        const stateBefore=read(ADDKEY,factory.createSeedState);
+        for (const prior of stateBefore.bookings.filter(x => x.linkedParkingId)) {
+          const parking=driverBookings.find(x => x.id===prior.linkedParkingId);
+          if (parking && parking.status==='cancelled' && prior.bookingStatus!=='cancelled') await adapter.cancelFullBooking(prior.id);
+        }
         const result=await adapter[method](...args);
         if (method==='getContext') result.linkedParking=b || null;
         if (method==='quoteBookingWithAddons' && result.ok) {
@@ -157,6 +169,11 @@
           state.evSessions.forEach(o => {if(o.bookingId===generatedId){o.bookingId=b.id;o.bookingCode=b.bookingCode;}});
           Object.keys(state.idempotencyKeys).forEach(k => {if(state.idempotencyKeys[k]===generatedId) state.idempotencyKeys[k]=b.id;});
           write(ADDKEY,state); result.booking=booking;
+        }
+        if (method==='cancelFullBooking' && result.ok && driverBookings.some(x => x.id===args[0])) {
+          const response=await fetch('/demo/parking-cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bookingId:args[0]})});
+          const actual=await response.json();
+          if (!actual.ok && actual.code!=='ALREADY_CANCELLED') {write(ADDKEY,stateBefore);return actual;}
         }
         return result;
       };
@@ -178,7 +195,7 @@
       nav.append(a);
     });
     if (!isOperator && !isAddons) {
-      const enter=document.createElement('button');enter.id='academicEnter';enter.textContent=text[4];
+      const enter=document.createElement('button');enter.id='academicEnter';enter.textContent='Demo';enter.setAttribute('aria-label',text[4]);enter.title=text[4];
       enter.onclick=async () => {
         const result=await window.ParkFinderSupabase.signIn({email:'driver@example.invalid',password:'academic'});
         if (!result.ok) enter.textContent=english?'Start the local laboratory':'Iniciá el laboratorio local';
@@ -205,7 +222,7 @@
     const observer=new MutationObserver(function () {
       document.querySelectorAll('[data-extend-booking]').forEach(button => {
         const b=window.ParkFinderApp.getBookings().find(x => (x.bookingCode || x.id)===button.dataset.extendBooking);
-        if (!b || button.parentElement.querySelector('.academic-services-link')) return;
+        if (!b || !['garage-obelisco','garage-recoleta','garage-chacarita'].includes(b.garageId) || button.parentElement.querySelector('.academic-services-link')) return;
         const a=document.createElement('a');a.className='academic-services-link';a.href='/addons-module/?booking='+encodeURIComponent(b.uuid || b.id);
         a.textContent=window.ParkFinderApp.state.lang==='en'?'Optional services (simulated)':'Servicios opcionales (simulados)';
         button.parentElement.append(a);

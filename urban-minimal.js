@@ -25,6 +25,7 @@
     var vehicle = (state.vehicles || []).find(function (v) { return v.id === select.value; });
     if (!vehicle) return;
     state.selectedVehicleId = vehicle.id;
+    state.vehicleChoiceExplicit = true;
     var type = document.getElementById('vehicleSel');
     type.value = vehicle.vehicle_type;
     type.dispatchEvent(new Event('change', { bubbles:true }));
@@ -34,5 +35,7 @@
   document.querySelectorAll('.lang-btn').forEach(function (button) {
     button.addEventListener('click', syncVehicles);
   });
+  var toggle=document.getElementById('mobileViewToggle');
+  document.querySelector('.filter-selects').prepend(toggle);
   syncVehicles();
 })();

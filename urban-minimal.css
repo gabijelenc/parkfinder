@@ -50,3 +50,32 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { 
 .has-profile #vehicleSel,.has-profile .sf-label:has(label[for=vehicleSel]) { display:none; }
 .academic-map-notice { position:absolute; z-index:500; bottom:12px; left:12px; padding:6px 10px; border-radius:8px; background:var(--surface); color:var(--ink-muted); font-size:11px; }
 @media(min-width:960px) { .search-card { padding:12px 20px; } .sf-seg { border:none; background:transparent; } .sf-submit .btn { height:100%; } }
+@media(max-width:959px) {
+  .layout[data-mobile-view="list"] { height:auto; min-height:0; overflow:visible; }
+  .layout[data-mobile-view="list"] .panel { position:relative; height:auto; transform:none; overflow:visible; border-radius:0; padding-bottom:96px; }
+  .layout[data-mobile-view="list"] .map-card { display:none; }
+  .layout[data-mobile-view="map"] { height:calc(100dvh - 300px); min-height:280px; }
+  .layout[data-mobile-view="map"] .panel { display:none; }
+  .sheet-handle-wrap { display:none; }
+  .mobile-view-toggle { position:static; transform:none; padding:6px 10px; min-height:44px; font-size:12px; box-shadow:none; }
+  .filter-selects { display:flex; flex-wrap:wrap; gap:6px; }
+}
+@media(max-width:360px) {
+  .brand-title { font-size:15px; }
+  .topbar-inner { padding-inline:8px; gap:4px; }
+  .header-actions { gap:4px; }
+  .lang-btn { padding:4px 6px; }
+  #statusBtn { padding:4px; font-size:10px; min-width:44px; white-space:normal; }
+}
+[data-theme="dark"] {
+  --ink:#f8fafc; --ink-secondary:#cbd5e1; --ink-muted:#a8b9ca;
+  --border:#334155; --border-strong:#475569; --surface-subtle:#213250;
+}
+@media(max-width:959px) {
+  .filter-bar { overflow:visible; }
+  .filter-left { flex:1 1 100%; width:100%; flex-wrap:wrap; }
+  .quick-sort-group { max-width:100%; flex-wrap:wrap; }
+  .filter-chips { flex:1 1 100%; }
+}
+.sf-label[hidden],#profileVehicleSel[hidden] { display:none !important; }
+#resultsList .card-icon-pill { min-width:44px; min-height:44px; }

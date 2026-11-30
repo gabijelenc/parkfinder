@@ -157,6 +157,7 @@
         selectedCodes: ui.selectedCodes,
         chargerId: ui.selectedChargerId
       });
+      ui.integrationError = qRes.ok ? null : qRes.code;
       if (qRes.ok) {
         ui.quote = qRes.quote;
         ui.selectedCodes = qRes.quote.selectedCodes.slice();
@@ -351,6 +352,8 @@
   }
 
   function renderDriverView() {
+    if (ui.integrationError) return '<section class="panel"><h1>' + esc(ui.lang === 'en' ? 'Services unavailable for this booking' : 'Servicios no disponibles para esta reserva') + '</h1><p>' + esc(ui.integrationError) + '</p></section>';
+
     const cat = ui.catalogData;
     const quote = ui.quote;
     const hasCleaning = quote && quote.selectedItems.length > 0;

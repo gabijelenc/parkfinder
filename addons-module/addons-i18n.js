@@ -17,7 +17,7 @@
     es: {
       appTitle: 'parkFinder · Servicios Complementarios V3 (Add-ons)',
       conceptLeft: 'URBAN MINIMAL · V0.2 · ADD-ONS V3 (PF-D29)',
-      conceptRight: 'Módulo independiente Antigravity · datos sintéticos · sin cobros ni integración backend',
+      conceptRight: 'Servicios simulados vinculables a reservas SQL locales · Sin cobros',
       moduleTag: 'Add-ons V3',
       navDriver: 'Checkout opcional',
       navOperator: 'Prestación operador',
@@ -284,13 +284,13 @@
       kpiEvKwh: 'Energía estimada (sintética)',
       kpiEvSuccess: 'Cargas completadas sin interrupción',
       cond_ev_charging: 'Piloto EV opcional (solo demo). Requiere vehículo BEV/PHEV compatible y cargador disponible en el intervalo.',
-      footerNote: 'ParkFinder EV + Add-ons V3 (PF-D29) · Módulo independiente Antigravity · Base e87880b · Datos sintéticos · Mercado Pago deshabilitado · Pendiente de integración con Codex.'
+      footerNote: 'ParkFinder EV + Add-ons V3 (PF-D29) · Módulo independiente Antigravity · Base e87880b · Datos sintéticos · Mercado Pago deshabilitado · Integración académica local; servicios y EV simulados.'
     },
 
     en: {
       appTitle: 'parkFinder · V3 Complementary Services (Add-ons)',
       conceptLeft: 'URBAN MINIMAL · V0.2 · V3 ADD-ONS (PF-D29)',
-      conceptRight: 'Antigravity standalone module · synthetic data · no charges or backend integration',
+      conceptRight: 'Simulated services linked to local SQL bookings · No charges',
       moduleTag: 'V3 Add-ons',
       navDriver: 'Optional checkout',
       navOperator: 'Operator fulfillment',
@@ -557,7 +557,7 @@
       kpiEvKwh: 'Estimated energy (synthetic)',
       kpiEvSuccess: 'Sessions completed cleanly',
       cond_ev_charging: 'Optional EV Pilot (demo only). Requires compatible BEV/PHEV vehicle and free charger in the time interval.',
-      footerNote: 'ParkFinder EV + V3 Add-ons (PF-D29) · Antigravity standalone module · Base e87880b · Synthetic data · Mercado Pago disabled · Pending Codex integration.'
+      footerNote: 'ParkFinder EV + V3 Add-ons (PF-D29) · Antigravity module integrated locally · V2 base f03355a · Synthetic data · Mercado Pago disabled · Pending Codex integration.'
     }
   };
 

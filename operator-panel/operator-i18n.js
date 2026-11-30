@@ -17,7 +17,7 @@
     es: {
       appTitle: 'parkFinder · Panel de Operador (Sprint 3B)',
       conceptLeft: 'URBAN MINIMAL · V0.2 · PANEL DE OPERADOR (SPRINT 3B)',
-      conceptRight: 'Módulo independiente Antigravity · datos sintéticos · validación y permisos simulados',
+      conceptRight: 'Operación académica · reservas SQL locales e identidad simulada',
       operatorTag: 'Operador',
       navOperations: 'Operación',
       navIncidents: 'Incidencias',
@@ -299,13 +299,13 @@
       hoursUnit: 'h',
       minutesUnit: 'min',
       spacesUnit: 'plazas',
-      footerNote: 'Sprint 3B · Módulo independiente Antigravity · SHA base 5738e03 · Datos sintéticos · Mercado Pago deshabilitado · Pendiente de revisión conjunta con Codex.'
+      footerNote: 'Sprint 3B · Módulo Antigravity integrado localmente · Base V2 f03355a · Datos sintéticos · Mercado Pago deshabilitado · Pendiente de revisión conjunta con Codex.'
     },
 
     en: {
       appTitle: 'parkFinder · Operator Panel (Sprint 3B)',
       conceptLeft: 'URBAN MINIMAL · V0.2 · OPERATOR PANEL (SPRINT 3B)',
-      conceptRight: 'Antigravity standalone module · synthetic data · simulated validation & permissions',
+      conceptRight: 'Academic operations · local SQL bookings and simulated identity',
       operatorTag: 'Operator',
       navOperations: 'Operations',
       navIncidents: 'Incidents',

@@ -32,10 +32,10 @@ async function test(id, desc, fn) {
 
 async function main() {
   // S2C-D01: Public config contains ONLY URL + publishable key, zero secret/service_role keys
-  await test('S2C-D01', 'Public Supabase config exposes zero secret or service_role keys', async () => {
+  await test('S2C-D01', 'Academic config has no remote endpoint or embedded key', async () => {
     const src = fs.readFileSync(path.resolve(__dirname, '..', 'supabase-client.js'), 'utf8');
-    assert(Sb.CONFIG.url === 'https://qerrmfdpxbjwmeprwrbc.supabase.co', 'Unexpected project URL');
-    assert(Sb.CONFIG.publishableKey.startsWith('sb_publishable_'), 'Expected publishable key prefix');
+    assert(Sb.CONFIG.url === '', 'Academic worktree must not configure a remote project URL');
+    assert(Sb.CONFIG.publishableKey === '', 'Academic worktree must not embed a remote API key');
     assert(!src.includes('sb_secret_'), 'Secret key must never be present in frontend code');
     assert(!/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{30,}/.test(src), 'JWT service key must never be embedded');
     assert(!Object.keys(Sb.CONFIG).some((k) => /secret|service|password/i.test(k)), 'Sensitive config key found');

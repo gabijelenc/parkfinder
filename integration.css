@@ -6,3 +6,9 @@
 [data-theme=dark] .academic-nav a,[data-theme=dark] .academic-nav button { background:#213250; }
 .academic-services-link { display:inline-flex; margin:8px; padding:10px; border:1px solid currentColor; border-radius:8px; }
 @media(max-width:900px) { .academic-nav { position:relative; padding:8px; } .academic-nav strong { width:100%; } }
+@media(max-width:959px) {
+  .academic-nav { gap:4px; }
+  .academic-nav strong { font-size:10px; line-height:1.3; }
+  .academic-nav a,.academic-nav button { min-height:36px; padding:6px 9px; font-size:11px; }
+}
+.academic-nav a,.academic-nav button { min-height:44px; }

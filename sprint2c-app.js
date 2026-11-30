@@ -488,6 +488,7 @@
     host.state.roles = [];
     host.state.vehicles = [];
     host.state.selectedVehicleId = null;
+    host.state.vehicleChoiceExplicit = false;
     host.state.notifications = [];
     host.state.serverBookings = [];
     host.state.analytics = null;
@@ -507,7 +508,7 @@
 
       var defVeh = host.state.vehicles.find(function (v) { return v.is_default; }) || host.state.vehicles[0];
       if (defVeh) {
-        host.state.selectedVehicleId = host.state.vehicles.length === 1 ? defVeh.id : null;
+        host.state.selectedVehicleId = host.state.vehicles.length === 1 ? defVeh.id : (host.state.vehicleChoiceExplicit && host.state.vehicles.some(function (v) { return v.id === host.state.selectedVehicleId; }) ? host.state.selectedVehicleId : null);
       }
 
       if (bundle.profile) {
@@ -1550,6 +1551,7 @@
           await Sb().cancelBooking(host.state.activeHold.id, 'vehicle_changed_in_checkout');
         }
         host.state.selectedVehicleId = vehSel.value;
+        host.state.vehicleChoiceExplicit = true;
         var vehicle = host.state.vehicles.find(function (v) { return v.id === vehSel.value; });
         if (vehicle) {
           host.q('#vehicleSel').value = vehicle.vehicle_type;

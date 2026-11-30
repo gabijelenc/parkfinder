@@ -193,24 +193,25 @@ test('EV-UNIT-07', 'Simultaneous parking + EV booking links bay, breaks down tot
   assert.equal(second.code, 'CHARGER_INTERVAL_CONFLICT');
 });
 
-test('EV-UNIT-08', 'Simultaneous parking + EV charging + cleaning add-on (full_wash) works without conflict', async () => {
+test('EV-UNIT-08', 'Sequential parking + EV charging + cleaning add-on (full_wash) works without overlap conflict', async () => {
   const adapter = AdapterFactory.createSyntheticAddonsAdapter({ storage: createMemStorage(), evPilotEnabled: true });
   const res = await adapter.confirmBookingWithAddons({
     facilityId: 'fac-obelisco',
     vehicleType: 'car',
     vehicleProfileKey: 'ev_compact',
     startsAtIso: '2026-11-30T13:00:00-03:00',
-    stayDurationMinutes: 120,
+    stayDurationMinutes: 180,
     selectedCodes: ['full_wash'],
     chargerId: 'CHG-OB-01',
     consentGranted: true
   });
   assert.equal(res.ok, true);
+  assert.equal(res.booking.executionProtocol, 'sequential_no_simultaneous_wash_ev');
   assert.equal(res.serviceOrders.length, 1);
   assert.ok(res.evSession);
   assert.equal(res.booking.cleaningAddonsSubtotalArs, 13500);
   assert.ok(res.booking.evChargingSubtotalArs > 0);
-  assert.equal(res.booking.grandTotalArs, 12000 + 13500 + res.booking.evChargingSubtotalArs);
+  assert.equal(res.booking.grandTotalArs, 18000 + 13500 + res.booking.evChargingSubtotalArs);
 });
 
 test('EV-UNIT-09', 'Partial EV cancellation releases charger for rebooking while keeping parking confirmed (idempotent)', async () => {
