@@ -1,0 +1,17 @@
+{
+  "id": "X23",
+  "objective": "Incomplete financial ledger on replay",
+  "expected": "abort and preserve persistent ledger",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X23",
+  "timestamp": "2026-11-30T23:18:06.583832+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X23.json",
+  "observed": "Missing payment detected; no silent financial reconstruction; deliberate deletion rolled back with the failed transaction",
+  "result": "PASS"
+}

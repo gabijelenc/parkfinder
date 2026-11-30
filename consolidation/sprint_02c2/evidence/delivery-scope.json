@@ -1,0 +1,7 @@
+{
+  "new_versioned_files": 109,
+  "modified_original_files": 0,
+  "deleted_original_files": 0,
+  "raw_logs": "Preserved as evidence in external delivery package; existing root *.log ignore remains unchanged",
+  "source_manifest": "source-SHA256SUMS.txt covers every Git source file; outer SHA256SUMS covers all delivered evidence/logs"
+}

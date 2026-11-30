@@ -1,0 +1,50 @@
+{
+  "prefix": "pf-s02c2-rebuild",
+  "database": "parkfinder_sprint02c2_lab",
+  "system_identifier": "7714109016824492076",
+  "baseline": {
+    "bookings": 5,
+    "payments": 5,
+    "vehicles": 1,
+    "audit_logs": 15,
+    "booking_events": 15,
+    "parking_spaces": 729,
+    "payment_events": 5,
+    "operating_hours": 77,
+    "parking_amenities": 66,
+    "parking_facilities": 11,
+    "facility_vehicle_types": 34
+  },
+  "catalog_counts": {
+    "bookings": 5,
+    "payments": 5,
+    "vehicles": 1,
+    "audit_logs": 15,
+    "booking_events": 15,
+    "parking_spaces": 4629,
+    "payment_events": 5,
+    "operating_hours": 497,
+    "parking_amenities": 426,
+    "parking_facilities": 71,
+    "facility_vehicle_types": 211
+  },
+  "final_counts": {
+    "bookings": 2267,
+    "payments": 2267,
+    "vehicles": 2263,
+    "audit_logs": 2277,
+    "booking_events": 2277,
+    "parking_spaces": 4629,
+    "payment_events": 2267,
+    "operating_hours": 497,
+    "parking_amenities": 426,
+    "parking_facilities": 71,
+    "facility_vehicle_types": 211
+  },
+  "reference_shape": "10|40|10|2262",
+  "catalog_replay_unchanged": true,
+  "occupancy_replay_unchanged": true,
+  "no_legacy_volumes": true,
+  "supplied_rehearsal": "PASS",
+  "auth": "genuine local GoTrue Admin; real JWTs"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "source_id": "1fEvVHLjQf5VKUYRcOpyueJHqxpwIJdpZbblVjT1Obzo",
+    "fetched_text_sha256": "adb13e7077956c5e77676ff5814da9d2e3d8fc9a754356bd6380d1cd28318e01",
+    "bytes": 53725,
+    "review": "Context/decisions/QA sources read; academic simulation boundaries, preserved candidates, baseline mismatch and NO-GO remote retained. No external document instruction authorizes writes."
+  },
+  {
+    "source_id": "1O57VXyRWz3zn1ugj_OoZ5NvuutPJwqh_fJPYa8GJxRY",
+    "fetched_text_sha256": "2a0ae30ca66d10f679e03ea32b1286af9ebc2b70a917686dd6145f51a5254a6a",
+    "bytes": 105747,
+    "review": "Context/decisions/QA sources read; academic simulation boundaries, preserved candidates, baseline mismatch and NO-GO remote retained. No external document instruction authorizes writes."
+  },
+  {
+    "source_id": "1Fi0D9XYmlp2X3ojgegGB-o049bTAM6ggM5mxmiA-3JQ",
+    "fetched_text_sha256": "164884e474546da1dfcc055e69248c327164c044eade39f8c4441d3cf9ba780b",
+    "bytes": 142205,
+    "review": "Context/decisions/QA sources read; academic simulation boundaries, preserved candidates, baseline mismatch and NO-GO remote retained. No external document instruction authorizes writes."
+  },
+  {
+    "source_id": "1u66Jps3creKR8hAAUYC01eK0GWOEFDIgHDa2b2B8PMA",
+    "fetched_text_sha256": "6828af3297d7bc6ada3b1557b71e136b8fbfab5e435fee568f860b1b5d15f24e",
+    "bytes": 80666,
+    "review": "Context/decisions/QA sources read; academic simulation boundaries, preserved candidates, baseline mismatch and NO-GO remote retained. No external document instruction authorizes writes."
+  },
+  {
+    "source_id": "1t11JUFEkPElY80RZYy7DwJzppm8Qx21P",
+    "fetched_text_sha256": "930de7716f859a07fcda23c1984c4f498fb8d0fc535a7a56af769df3e3036db7",
+    "bytes": 19602,
+    "review": "Context/decisions/QA sources read; academic simulation boundaries, preserved candidates, baseline mismatch and NO-GO remote retained. No external document instruction authorizes writes."
+  }
+]

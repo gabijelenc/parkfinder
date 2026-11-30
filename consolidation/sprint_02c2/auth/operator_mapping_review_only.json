@@ -1,0 +1,13 @@
+{
+  "status": "NOT_APPLIED; operational operator acceptance BLOCKED",
+  "identity": {
+    "id": "9484d2f2-1625-534f-b7e4-9854c8f3e7a2",
+    "email": "s02c2-operator-review@example.invalid",
+    "proposed_role": "operator",
+    "allowed_facility_ids": [
+      "b307cb52-3d67-5263-b54a-45f45d34d521"
+    ],
+    "foreign_facility_probe": "6b517c71-911b-503f-ab9e-8cc61261267a"
+  },
+  "reason": "No operational transition RPC/policy contract in inspected remote; no automatic academic RPC, assignment, role or blanket grant copied; original zero assignments retained."
+}

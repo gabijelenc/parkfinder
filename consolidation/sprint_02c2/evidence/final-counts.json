@@ -1,0 +1,13 @@
+{
+  "bookings": 2269,
+  "payments": 2269,
+  "vehicles": 2265,
+  "audit_logs": 2285,
+  "booking_events": 2285,
+  "parking_spaces": 4629,
+  "payment_events": 2269,
+  "operating_hours": 497,
+  "parking_amenities": 426,
+  "parking_facilities": 71,
+  "facility_vehicle_types": 211
+}

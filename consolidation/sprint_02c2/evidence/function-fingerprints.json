@@ -1,0 +1,53 @@
+[
+  {
+    "acl": [
+      "postgres=X/postgres"
+    ],
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "md5_lf": "287d6ec598227e72979c34eb5d73ec98",
+    "md5_raw": "287d6ec598227e72979c34eb5d73ec98",
+    "signature": "pf_calculate_quote_internal(uuid,timestamp with time zone,timestamp with time zone,text,uuid)",
+    "security_definer": true,
+    "expected_observed_md5": "c3d38b1b2fcae4a00bd905b69469496b",
+    "matches": false,
+    "sha256_raw": "371d1bd08e4a6e3aef28f0e9c493c5d2b01f2c02b3cb68c1a43d4e09a1e4adcb",
+    "sha256_lf": "371d1bd08e4a6e3aef28f0e9c493c5d2b01f2c02b3cb68c1a43d4e09a1e4adcb"
+  },
+  {
+    "acl": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "md5_lf": "e1c9f9eecb46c6cfa7d01209c2828898",
+    "md5_raw": "a9e67195de106ebb485e5ce313010d76",
+    "signature": "pf_cancel_booking(uuid,text)",
+    "security_definer": true,
+    "expected_observed_md5": "a9e67195de106ebb485e5ce313010d76",
+    "matches": true,
+    "sha256_raw": "210658354c53a6e9c74bc3b463dc32dda6780fbc281e7029b084538289f80243",
+    "sha256_lf": "e96668e9b3870ba773a703d28f41c334e854438c32a1b4db14af097d00781b28"
+  },
+  {
+    "acl": [
+      "postgres=X/postgres",
+      "anon=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "md5_lf": "12527597ad618d5ac57e804a44f3ca1a",
+    "md5_raw": "12527597ad618d5ac57e804a44f3ca1a",
+    "signature": "pf_get_catalog_availability(timestamp with time zone,timestamp with time zone,text,numeric,boolean)",
+    "security_definer": true,
+    "expected_observed_md5": "5e8da26f2d2caad588afca21be889af5",
+    "matches": false,
+    "sha256_raw": "ab67ad6ce8a11ce2b554e956751042180ad198fea92f23db225cde3b5ffdae52",
+    "sha256_lf": "ab67ad6ce8a11ce2b554e956751042180ad198fea92f23db225cde3b5ffdae52"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "X03",
+  "objective": "First committed catalog import",
+  "expected": "60/3900/420/360/177",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X03",
+  "timestamp": "2026-11-30T23:11:44.012760+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X03.json",
+  "observed": {
+    "parking_facilities": 60,
+    "parking_spaces": 3900,
+    "operating_hours": 420,
+    "parking_amenities": 360,
+    "facility_vehicle_types": 177
+  },
+  "result": "PASS"
+}

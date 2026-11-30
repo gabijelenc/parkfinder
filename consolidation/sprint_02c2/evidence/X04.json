@@ -1,0 +1,26 @@
+{
+  "id": "X04",
+  "objective": "Committed catalog replay",
+  "expected": "zero inserts; unchanged full snapshots",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X04",
+  "timestamp": "2026-11-30T23:11:44.768369+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X04.json",
+  "observed": {
+    "inserted": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "all_row_hashes_schema_acl_equal": true
+  },
+  "result": "PASS"
+}

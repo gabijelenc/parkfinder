@@ -1,0 +1,29 @@
+{
+  "id": "X25",
+  "objective": "Persisted fixture cancellation, idempotence and guarded inverse",
+  "expected": "no resurrection; modified fixture blocks deletion",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X25",
+  "timestamp": "2026-11-30T23:20:11.671524+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X25.json",
+  "observed": {
+    "fixture_booking": "fe86160b-a83d-5e58-911f-e131e0c4fda6",
+    "state": "cancelled",
+    "payment": "cancelled",
+    "cancellation_rpc_replay": {
+      "ok": false,
+      "code": "ALREADY_CANCELLED",
+      "mutations": 0
+    },
+    "seed_replay": "zero writes; no resurrection",
+    "inverse_after_legitimate_change": "rejected",
+    "reference_window_note": "Two partial-fixture cancellations remain from test iterations; clean 2262/10/40/10 measured in X14. No seed reset; initial FAIL arose from expecting migration09 success replay against the exact pre09 ALREADY_CANCELLED contract."
+  },
+  "result": "PASS"
+}

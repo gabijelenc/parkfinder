@@ -1,0 +1,12 @@
+BEGIN READ ONLY;
+SELECT count(*) AS facilities, sum(total_capacity) AS capacity, count(*) FILTER (WHERE is_qa) AS qa FROM public.parking_facilities;
+SELECT count(*) AS spaces FROM public.parking_spaces;
+SELECT count(*) AS bookings FROM public.bookings;
+SELECT count(*) AS payments FROM public.payments;
+SELECT count(*) AS assignments FROM public.operator_assignments;
+SELECT slug, total_capacity, total_spaces, is_demo, is_qa, data_provenance FROM public.parking_facilities ORDER BY slug;
+SELECT f.slug,f.total_capacity,f.total_spaces,count(s.id) FILTER (WHERE s.is_active) AS active_spaces FROM public.parking_facilities f LEFT JOIN public.parking_spaces s ON s.facility_id=f.id GROUP BY f.id ORDER BY f.slug;
+SELECT p.oid::regprocedure::text,md5(pg_get_functiondef(p.oid)),p.prosecdef,p.proacl FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.prokind='f' ORDER BY 1;
+SELECT * FROM pg_policies WHERE schemaname='public' ORDER BY tablename,policyname;
+SELECT event_object_table,trigger_name,action_timing,event_manipulation,action_statement FROM information_schema.triggers WHERE event_object_schema='public' ORDER BY 1,2,4;
+ROLLBACK;

@@ -1,0 +1,719 @@
+[
+  {
+    "id": "X01",
+    "objective": "Fail closed before any writes",
+    "expected": "wrong DB and missing session rejected",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X01",
+    "timestamp": "2026-11-30T23:11:21.125031+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X01.json",
+    "observed": {
+      "missing_session": "rejected",
+      "wrong_database": "rejected",
+      "rows_schema_acl": "unchanged"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X02",
+    "objective": "G1 failure after inserts",
+    "expected": "baseline equality after failed transaction",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X02",
+    "timestamp": "2026-11-30T23:11:32.372124+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X02.json",
+    "observed": "All catalog inserts rolled back; exact public/Auth rows and schema/ACL preserved",
+    "result": "PASS"
+  },
+  {
+    "id": "X03",
+    "objective": "First committed catalog import",
+    "expected": "60/3900/420/360/177",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X03",
+    "timestamp": "2026-11-30T23:11:44.012760+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X03.json",
+    "observed": {
+      "parking_facilities": 60,
+      "parking_spaces": 3900,
+      "operating_hours": 420,
+      "parking_amenities": 360,
+      "facility_vehicle_types": 177
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X04",
+    "objective": "Committed catalog replay",
+    "expected": "zero inserts; unchanged full snapshots",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X04",
+    "timestamp": "2026-11-30T23:11:44.768369+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X04.json",
+    "observed": {
+      "inserted": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_row_hashes_schema_acl_equal": true
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X05",
+    "objective": "Original history, Auth, ACL and pricing preservation",
+    "expected": "all original canonical row hashes retained",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X05",
+    "timestamp": "2026-11-30T23:11:59.956656+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X05.json",
+    "observed": {
+      "original_tables": 43,
+      "original_bookings": 5,
+      "original_payments": 5,
+      "preserved": true
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X06",
+    "objective": "Incompatible UUID collision",
+    "expected": "explicit refusal and transaction atomicity",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X06",
+    "timestamp": "2026-11-30T23:12:05.843777+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X06.json",
+    "observed": "Full-field UUID collision in controlled staged input explicitly rejected; all persistent rows unchanged",
+    "result": "PASS"
+  },
+  {
+    "id": "X07",
+    "objective": "G2 exact manifest inverse",
+    "expected": "only unchanged owned rows removed; baseline equality",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X07",
+    "timestamp": "2026-11-30T23:12:17.409454+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X07.json",
+    "observed": {
+      "baseline_equal": true,
+      "owned_manifest_rows": "0"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X08",
+    "objective": "Catalog reconstruction after inverse",
+    "expected": "same first delta",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X08",
+    "timestamp": "2026-11-30T23:12:24.052605+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X08.json",
+    "observed": {
+      "parking_facilities": 60,
+      "parking_spaces": 3900,
+      "operating_hours": 420,
+      "parking_amenities": 360,
+      "facility_vehicle_types": 177
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X09",
+    "objective": "G3 subsequent legitimate dependency",
+    "expected": "refuse destructive inverse",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X09",
+    "timestamp": "2026-11-30T23:12:25.685083+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X09.json",
+    "observed": "Favorite from authenticated customer blocks inverse; no row loss; exact dependency reported; forward repair required",
+    "result": "PASS"
+  },
+  {
+    "id": "X10",
+    "objective": "Real Auth Admin, profiles and least privilege",
+    "expected": "supported API, JWT isolation, no metadata escalation",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X10",
+    "timestamp": "2026-11-30T23:12:37.992241+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X10.json",
+    "observed": {
+      "admin_provisioned": 3,
+      "own_profiles_only": true,
+      "invalid_jwt": 401,
+      "metadata_admin_ignored": true,
+      "direct_role_escalation": "denied"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X11",
+    "objective": "First separate fixed-date occupancy import",
+    "expected": "2262 each; no direct Auth writes",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X11",
+    "timestamp": "2026-11-30T23:12:38.346099+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X11.json",
+    "observed": {
+      "vehicles": 2262,
+      "bookings": 2262,
+      "payments": 2262,
+      "booking_events": 2262,
+      "payment_events": 2262,
+      "audit_logs": 2262
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X12",
+    "objective": "Occupancy inverse and rebuild",
+    "expected": "originals retained; deterministic restored fixture rows",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X12",
+    "timestamp": "2026-11-30T23:12:39.613433+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X12-iteration-01-FAIL.json",
+    "observed": "occupancy inverse/rebuild did not reproduce exact rows",
+    "result": "FAIL"
+  },
+  {
+    "id": "X12",
+    "objective": "Occupancy inverse and rebuild",
+    "expected": "only manifest-owned rows removed; every original preserved; new import allowed new quote timestamp",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X12",
+    "timestamp": "2026-11-30T23:15:15.297364+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X12.json",
+    "observed": "Only 13572 exact manifest-owned rows removed; every other public/Auth row and schema/ACL preserved; fresh import recalculates quotedAt and default vehicle updated_at (not replay). Original FAIL retained and expectation corrected with this measured scope.",
+    "result": "PASS"
+  },
+  {
+    "id": "X13",
+    "objective": "Occupancy replay",
+    "expected": "zero mutations",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X13",
+    "timestamp": "2026-11-30T23:15:30.794345+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X13.json",
+    "observed": "Zero writes; all public/Auth snapshots and schema/ACL equal",
+    "result": "PASS"
+  },
+  {
+    "id": "X14",
+    "objective": "Reference window occupancy shape",
+    "expected": "10 full/40 partial/10 empty, 2262",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X14",
+    "timestamp": "2026-11-30T23:15:42.667806+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X14.json",
+    "observed": {
+      "full": 10,
+      "empty": 10,
+      "partial": 40,
+      "occupied": 2262
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X15",
+    "objective": "Financial and interval reconciliation",
+    "expected": "matching totals, synthetic pending payments, no external refs",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X15",
+    "timestamp": "2026-11-30T23:15:42.787751+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X15.json",
+    "observed": {
+      "ledger_mismatches": 0,
+      "fixtures_on_original_facilities": 0,
+      "payment_method": "pending test pay_at_garage",
+      "external_ids": 0
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X16",
+    "objective": "Real SQL/API booking, UUID extension, cancel and QR",
+    "expected": "full lifecycle and replay preservation",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X16",
+    "timestamp": "2026-11-30T23:15:42.910604+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X16.json",
+    "observed": {
+      "booking_id": "90b57cfb-f6cf-4067-a372-29d23ad2b94e",
+      "quote_id": "d26e6974-fcd1-4aa6-bbb4-156a1531f15e",
+      "status": "cancelled",
+      "active_qr": 0,
+      "foreign_cancel": "denied",
+      "seed_replay_after_extension_cancel": "zero changes"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X17",
+    "objective": "Concurrent holds on one physical bay",
+    "expected": "exactly one winner",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X17",
+    "timestamp": "2026-11-30T23:15:56.006939+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X17.json",
+    "observed": {
+      "requests": 2,
+      "successful_holds": 1,
+      "loser_codes": [
+        "NO_AVAILABILITY"
+      ]
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X18",
+    "objective": "Availability and RLS negative cases",
+    "expected": "no full/anonymous/foreign writes",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X18",
+    "timestamp": "2026-11-30T23:15:56.356917+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X18.json",
+    "observed": {
+      "full_facility_hold": "NO_AVAILABILITY",
+      "anonymous_write": "denied",
+      "foreign_vehicle_write": "denied",
+      "foreign_bookings": 0
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X19",
+    "objective": "Physical capacity and overlap invariants",
+    "expected": "zero mismatches/active overlaps",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X19",
+    "timestamp": "2026-11-30T23:15:56.958337+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X19.json",
+    "observed": {
+      "capacity_mismatches": 0,
+      "active_overlaps": 0,
+      "unvalidated_constraints": 0,
+      "foreign_keys": "enforced throughout"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X20",
+    "objective": "Public API catalog excludes three QA facilities",
+    "expected": "68 visible",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X20",
+    "timestamp": "2026-11-30T23:15:57.088498+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X20.json",
+    "observed": {
+      "public_catalog_count": 68,
+      "qa_exposed": 0
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X21",
+    "objective": "Equivalent public/available filter in reference window",
+    "expected": "68 public; 58 bookable; ten full excluded",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X21",
+    "timestamp": "2026-11-30T23:17:30.044518+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X21.json",
+    "observed": {
+      "public": 68,
+      "bookable": 58,
+      "full_caba_excluded": 10,
+      "qa_exposed": 0,
+      "method": "real anonymous local PostgREST RPC; eligible flag from SQL, not hardcoded UI"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X22",
+    "objective": "Natural/composite keys and complete content checks",
+    "expected": "all collisions rejected atomically",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X22",
+    "timestamp": "2026-11-30T23:17:30.516099+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X22.json",
+    "observed": {
+      "slug": "refused without mutation",
+      "child_composite": "refused without mutation",
+      "amenity_value": "refused without mutation"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X23",
+    "objective": "Incomplete financial ledger on replay",
+    "expected": "abort and preserve persistent ledger",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X23",
+    "timestamp": "2026-11-30T23:18:06.583832+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X23.json",
+    "observed": "Missing payment detected; no silent financial reconstruction; deliberate deletion rolled back with the failed transaction",
+    "result": "PASS"
+  },
+  {
+    "id": "X24",
+    "objective": "Investigate initial reconstruction FAIL with measured row comparison",
+    "expected": "only two documented fresh-import clock fields differ",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X24",
+    "timestamp": "2026-11-30T23:18:18.523766+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X24.json",
+    "observed": {
+      "observed_fresh_import_differences": {
+        "bookings.quote_snapshot": 2262,
+        "vehicles.updated_at": 2262
+      },
+      "quote_snapshot_only_changed_field": "quotedAt",
+      "explanation": "Fresh imports calculate real SQL quote time/default vehicle timestamp. Same persisted batch replay remains byte/canonical identical. Initial X12 FAIL expectation reconciled by measured diff."
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X25",
+    "objective": "Persisted fixture cancellation, idempotence and guarded inverse",
+    "expected": "no resurrection; modified fixture blocks deletion",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X25",
+    "timestamp": "2026-11-30T23:18:23.461887+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X25-iteration-01-FAIL.json",
+    "observed": "",
+    "result": "FAIL"
+  },
+  {
+    "id": "X25",
+    "objective": "Persisted fixture cancellation, idempotence and guarded inverse",
+    "expected": "no resurrection; modified fixture blocks deletion",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X25",
+    "timestamp": "2026-11-30T23:20:11.671524+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X25.json",
+    "observed": {
+      "fixture_booking": "fe86160b-a83d-5e58-911f-e131e0c4fda6",
+      "state": "cancelled",
+      "payment": "cancelled",
+      "cancellation_rpc_replay": {
+        "ok": false,
+        "code": "ALREADY_CANCELLED",
+        "mutations": 0
+      },
+      "seed_replay": "zero writes; no resurrection",
+      "inverse_after_legitimate_change": "rejected",
+      "reference_window_note": "Two partial-fixture cancellations remain from test iterations; clean 2262/10/40/10 measured in X14. No seed reset; initial FAIL arose from expecting migration09 success replay against the exact pre09 ALREADY_CANCELLED contract."
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X26",
+    "objective": "Service/EV academic boundaries",
+    "expected": "15 simulated service facilities; 5 EV bays included; EV OFF",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X26",
+    "timestamp": "2026-11-30T23:20:37.377248+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X26.json",
+    "observed": {
+      "simulated_service_facilities": 15,
+      "chargers": 5,
+      "ev_physical_bays": 5,
+      "capacity_extra_for_ev": 0,
+      "EV_default": "OFF",
+      "payment": "pay_at_garage test fixtures; no Mercado Pago external IDs; no provider calls",
+      "scope": "browser fixture and SQL bay correspondence, no commercial service persistence"
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X27",
+    "objective": "Vehicle and exclusion negative tests",
+    "expected": "incompatible vehicle and overlapping active interval denied",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X27",
+    "timestamp": "2026-11-30T23:20:37.525580+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X27-iteration-01-FAIL.json",
+    "observed": "OK",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/parkfinder-s02c2/consolidation/sprint_02c2/run_validation.py\", line 17, in check\n    try:row['observed']=fn();row['result']='PASS'\n                        ^^^^\n  File \"/workspace/parkfinder-s02c2/consolidation/sprint_02c2/tests/extended_validation.py\", line 94, in negative_vehicle_overlap\n    assert not h.get('ok') or not h.get('evaluation',{}).get('eligible',True),str(h.get('code'))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: OK\n",
+    "result": "FAIL"
+  },
+  {
+    "id": "X27",
+    "objective": "Vehicle and exclusion negative tests",
+    "expected": "incompatible vehicle and overlapping active interval denied",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X27",
+    "timestamp": "2026-11-30T23:21:06.265531+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X27-iteration-02-FAIL.json",
+    "observed": "{'ok': True, 'code': 'OK', 'slug': 'caba-demo-01-agronomia', 'eligible': False, 'facilityId': '9277bbf9-ff44-55d9-90cd-d0f05e6c51ad', 'reasonCode': 'VEHICLE_TYPE_NOT_ACCEPTED', 'availability': {'totalSpaces': 24, 'occupancyRatio': 0.0, 'peakConcurrent': 0, 'availableSpaces': 0}}",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/parkfinder-s02c2/consolidation/sprint_02c2/run_validation.py\", line 17, in check\n    try:row['observed']=fn();row['result']='PASS'\n                        ^^^^\n  File \"/workspace/parkfinder-s02c2/consolidation/sprint_02c2/tests/extended_validation.py\", line 94, in negative_vehicle_overlap\n    assert h.get('ok') and h.get('vehicleCheck',{}).get('compatible') is False, str({k:v for k,v in h.items() if k!='quote'})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'ok': True, 'code': 'OK', 'slug': 'caba-demo-01-agronomia', 'eligible': False, 'facilityId': '9277bbf9-ff44-55d9-90cd-d0f05e6c51ad', 'reasonCode': 'VEHICLE_TYPE_NOT_ACCEPTED', 'availability': {'totalSpaces': 24, 'occupancyRatio': 0.0, 'peakConcurrent': 0, 'availableSpaces': 0}}\n",
+    "result": "FAIL"
+  },
+  {
+    "id": "X27",
+    "objective": "Vehicle and exclusion negative tests",
+    "expected": "incompatible vehicle and overlapping active interval denied",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X27",
+    "timestamp": "2026-11-30T23:21:15.137194+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X27.json",
+    "observed": {
+      "incompatible_vehicle": "denied",
+      "direct_SQL_overlapping_booking": "GiST exclusion rejected",
+      "mutation": 0
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X28",
+    "objective": "Final financial guard and tuple-counter proof",
+    "expected": "drift stops; catalog and occupancy INSERT/UPDATE/DELETE all zero",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X28",
+    "timestamp": "2026-11-30T23:21:53.574139+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X28.json",
+    "observed": {
+      "financial_amount_drift": "STOP; full rollback; no silent repair",
+      "final_replays": {
+        "catalog_seed_local.sql": {
+          "public_deletes": 0,
+          "public_inserts": 0,
+          "public_updates": 0
+        },
+        "occupancy_seed_local.sql": {
+          "public_deletes": 0,
+          "public_inserts": 0,
+          "public_updates": 0
+        }
+      }
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "X29",
+    "objective": "Numerical UUID-extension/ledger and final original-history preservation",
+    "expected": "original + increment = accepted total = booking = payment; original rows retained",
+    "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+    "command": "python consolidation/sprint_02c2/run_validation.py :: X29",
+    "timestamp": "2026-11-30T23:26:24.691706+00:00",
+    "candidate_sha": "FINAL_FREEZE_PENDING",
+    "lab": {
+      "prefix": "pf-s02c2",
+      "database": "parkfinder_sprint02c2_lab",
+      "system_identifier": "7714103266574282796"
+    },
+    "evidence": "evidence/X29.json",
+    "observed": {
+      "status": "cancelled",
+      "currency": "ARS",
+      "quote_id": "d26e6974-fcd1-4aa6-bbb4-156a1531f15e",
+      "booking_id": "90b57cfb-f6cf-4067-a372-29d23ad2b94e",
+      "extended_end": "2026-12-07T18:00:00+00:00",
+      "original_end": "2026-12-07T17:00:00+00:00",
+      "quote_applied": true,
+      "payment_amount": 5400.0,
+      "payment_status": "cancelled",
+      "original_amount": 3600.0,
+      "accepted_new_total": 5400.0,
+      "incremental_amount": 1800.0,
+      "expected_extended_end": "2026-12-07T18:00:00+00:00",
+      "historical_booking_total": 5400.0,
+      "all_original_selected_historical_rows_still_present": true,
+      "simulation": "pending pay_at_garage test amount, cancellation only; not external refund or payment"
+    },
+    "result": "PASS"
+  }
+]

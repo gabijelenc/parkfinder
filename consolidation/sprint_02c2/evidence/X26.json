@@ -1,0 +1,25 @@
+{
+  "id": "X26",
+  "objective": "Service/EV academic boundaries",
+  "expected": "15 simulated service facilities; 5 EV bays included; EV OFF",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X26",
+  "timestamp": "2026-11-30T23:20:37.377248+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X26.json",
+  "observed": {
+    "simulated_service_facilities": 15,
+    "chargers": 5,
+    "ev_physical_bays": 5,
+    "capacity_extra_for_ev": 0,
+    "EV_default": "OFF",
+    "payment": "pay_at_garage test fixtures; no Mercado Pago external IDs; no provider calls",
+    "scope": "browser fixture and SQL bay correspondence, no commercial service persistence"
+  },
+  "result": "PASS"
+}

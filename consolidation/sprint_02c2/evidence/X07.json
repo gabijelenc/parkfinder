@@ -1,0 +1,20 @@
+{
+  "id": "X07",
+  "objective": "G2 exact manifest inverse",
+  "expected": "only unchanged owned rows removed; baseline equality",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X07",
+  "timestamp": "2026-11-30T23:12:17.409454+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X07.json",
+  "observed": {
+    "baseline_equal": true,
+    "owned_manifest_rows": "0"
+  },
+  "result": "PASS"
+}

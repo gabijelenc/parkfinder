@@ -1,0 +1,47 @@
+{
+  "mandatory_C01_C23": {
+    "PASS": 19,
+    "BLOCKED": 3,
+    "NOT RUN": 1
+  },
+  "additional_latest_X": {
+    "PASS": 29
+  },
+  "retained_failed_iterations": 4,
+  "all_matrix_rows": {
+    "PASS": 48,
+    "BLOCKED": 4,
+    "NOT RUN": 2
+  },
+  "latest_X_ids": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15",
+    "X16",
+    "X17",
+    "X18",
+    "X19",
+    "X20",
+    "X21",
+    "X22",
+    "X23",
+    "X24",
+    "X25",
+    "X26",
+    "X27",
+    "X28",
+    "X29"
+  ]
+}

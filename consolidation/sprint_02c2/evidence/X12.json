@@ -1,0 +1,17 @@
+{
+  "id": "X12",
+  "objective": "Occupancy inverse and rebuild",
+  "expected": "only manifest-owned rows removed; every original preserved; new import allowed new quote timestamp",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X12",
+  "timestamp": "2026-11-30T23:15:15.297364+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X12.json",
+  "observed": "Only 13572 exact manifest-owned rows removed; every other public/Auth row and schema/ACL preserved; fresh import recalculates quotedAt and default vehicle updated_at (not replay). Original FAIL retained and expectation corrected with this measured scope.",
+  "result": "PASS"
+}

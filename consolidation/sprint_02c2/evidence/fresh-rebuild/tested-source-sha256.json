@@ -1,0 +1,23 @@
+{
+  "consolidation/sprint_02c2/snapshot.py": "ee6b75d083f16cfcd205a6182b9b3cc8e7002ec5531f0088450fb95a14a566d2",
+  "consolidation/sprint_02c2/verify_sources.py": "14be9fa6d5a35eb33e86f149bef2432738cfada9c8845f4fc17e90870c0fa853",
+  "consolidation/sprint_02c2/run_validation.py": "adb58fb7a3a12e24fb319bf372c988f7285ce5c7ae791808a867142ca67b2a08",
+  "consolidation/sprint_02c2/lab.py": "e2d9aab24abca844a6945ce47a082ff5ce50c31847b03c84042ad80512c699d0",
+  "consolidation/sprint_02c2/audit.py": "f3c17d6c196e4f7bca5903aaaf387b61c16dbf788c340a44a75f13069f839fd6",
+  "consolidation/sprint_02c2/build_seeds.py": "ad7495316c2ae1c9f695e6c1858dcce4d37dd7e2d11128432a87b29c40d1960a",
+  "consolidation/sprint_02c2/rehearsal.py": "0435fa834ec49d2a01d6f9de0ca09c7693eee338300eca7f4aa8becae8d1ad03",
+  "consolidation/sprint_02c2/auth/provision.py": "55cc2752e2d30d1df624f38aa161ffda2f07161a1f8049004dea6c4a93d70e93",
+  "consolidation/sprint_02c2/sql/rollback_local.sql": "c788588959f9259059b3dd18953df9e5fbc3dd6d7497968e71a6965138c6f3b8",
+  "consolidation/sprint_02c2/sql/lab_guard.sql": "ebfae89bd1411115389d6e584d3ff7dcf6914b6274d83db6aaedbbe09fa89bda",
+  "consolidation/sprint_02c2/sql/observed_cancel_reference.sql": "fb2061d1688fa28b115ea1900588f867589696ce078fad8b7aad072ebb5216c1",
+  "consolidation/sprint_02c2/sql/postflight_read_only.sql": "d86f6d358dce07044b2ac9b4b7cb39c04807a964c8d3e5dbe197ad7ac6a36ade",
+  "consolidation/sprint_02c2/sql/catalog_seed_local.sql": "06c98ebf02a3e60426dea4aab25379fd38f4b9ed5a8787eb1ba7faf90c8ff61d",
+  "consolidation/sprint_02c2/sql/collision_checks.sql": "ea545a37549c2c850692d931b7d3036ee2208447248b700f524a647436c28abd",
+  "consolidation/sprint_02c2/sql/rollback_occupancy_local.sql": "c435195e942094eec67a1aae53d6d0013e436f92115ad34d84d9a26c33730b4b",
+  "consolidation/sprint_02c2/sql/catalog_staging_local.sql": "feebc8ffd4de6c0aff5d605a95f93c9fad7dbbc9e607f951e79900761cce9382",
+  "consolidation/sprint_02c2/sql/occupancy_seed_local.sql": "0226e66095fc3fd266e8d8b940cd5bf4f99081f194aa9d007d769b6d8f5c9707",
+  "consolidation/sprint_02c2/sql/preflight_read_only.sql": "49d7033cd82483254d25223a52c8adc03137c73b91423c49c9548617ab5c368c",
+  "consolidation/sprint_02c2/tests/final_guard_validation.py": "015702d657b7ac86152c17b7e4344608d4fce7438ddc998f431fd5823cfbd113",
+  "consolidation/sprint_02c2/tests/api_helpers.py": "78e38f837e08ce7cbbb3521e27978c2e11560ecd7ebee90f389976f5d4a84ff8",
+  "consolidation/sprint_02c2/tests/extended_validation.py": "78ad74268c04ad4ea50c53fe7c50dcd90dd050c10c638d76ef607313fc7c4021"
+}

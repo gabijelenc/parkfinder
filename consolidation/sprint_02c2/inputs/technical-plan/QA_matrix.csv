@@ -1,0 +1,24 @@
+ID,Phase,Test,Expected,Status
+C01,Preflight,Remote baseline,11 facilities and 729 spaces with 3 QA,OBSERVED prior reconciliation
+C02,Preflight,Source integrity,ZIP CRC and SHA match; 60 facilities and 3900 spaces and 2262 occupancy,VERIFIED static
+C03,Preflight,UUID and slug collision,No conflicting facility or child keys,PENDING
+C04,Preflight,Schema and function fingerprints,Match reviewed local contract or approved differences,PENDING
+C05,Catalog,First committed local run,60 facilities 3900 spaces 420 hours 360 amenities 177 vehicle types added,PENDING
+C06,Catalog,Second committed local run,Zero mutations including timestamps,PENDING
+C07,Catalog,Original rows preserved,All original row fingerprints identical,PENDING
+C08,Catalog,Conflict injection,Fail closed and entire transaction rolled back,PENDING
+C09,Catalog,Capacity consistency,71 facilities and 4629 active spaces with per-facility equality,PENDING
+C10,Catalog,Public QA isolation,68 public visible and 3 QA hidden,PENDING
+C11,Occupancy,Auth and profiles,Valid synthetic owner and least privilege,PENDING
+C12,Occupancy,Reference interval,2262 fixture bookings and 10 full 40 partial 10 empty,PENDING
+C13,Occupancy,Ledger consistency,Matching amounts and pending test payments no external IDs,PENDING
+C14,Occupancy,Concurrent overlapping reservation,Only one successful reservation,PENDING
+C15,Occupancy,Replay after cancellation,No resurrection or history rewrite,PENDING
+C16,Functional,Search quote booking extension cancellation,Correct SQL totals capacity and QR lifecycle,PENDING
+C17,Security,Anonymous and authenticated access,No unauthorized writes or foreign bookings,PENDING
+C18,Operator,Assigned versus foreign facility,Allowed only assigned facility; no broad role grants,PENDING
+C19,Services,Simulation boundaries,15 offerings 5 EV bays no extra capacity and EV OFF and MP deferred,PENDING
+C20,Recovery,Precommit rollback,Exact original state restored,PENDING
+C21,Recovery,Postcommit inverse rehearsal,Only manifest-owned unchanged rows removed; dependencies block,PENDING
+C22,Recovery,Complete backup restoration,Recovery verified in isolated lab,PENDING
+C23,Release,Independent UAT and approval,No P0/P1 and signed scope authorization,PENDING

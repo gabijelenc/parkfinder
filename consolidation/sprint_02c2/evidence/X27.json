@@ -1,0 +1,21 @@
+{
+  "id": "X27",
+  "objective": "Vehicle and exclusion negative tests",
+  "expected": "incompatible vehicle and overlapping active interval denied",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X27",
+  "timestamp": "2026-11-30T23:21:15.137194+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X27.json",
+  "observed": {
+    "incompatible_vehicle": "denied",
+    "direct_SQL_overlapping_booking": "GiST exclusion rejected",
+    "mutation": 0
+  },
+  "result": "PASS"
+}

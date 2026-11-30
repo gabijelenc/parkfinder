@@ -1,0 +1,11 @@
+{
+  "source_commit": "b91e1d0696442fd4af5720c7021ad4d41ab48504",
+  "base_commit": "29091b5a2ec105edc6d36ad7c8f47b2c011641a9",
+  "provenance": "synthetic_caba_demo_60_v1",
+  "sources": {
+    "seed.sql": "d6b0f284093a985f5184d84d401545abc4a7f591b4f19a9ba80d2fbba40ad781",
+    "catalog.json": "e1bfe54aea0256390f9b7e334b6c6fa98d69379cc439387524bcc215da3d0015",
+    "services.json": "7aabdb601733978a0220839fbd22e4e0e7e5509eb5162028d98a9e9d0934c2e3"
+  },
+  "note": "SQL staging extracted verbatim from source projection; not regenerated geography; original seed untouched"
+}

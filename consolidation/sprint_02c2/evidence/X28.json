@@ -1,0 +1,31 @@
+{
+  "id": "X28",
+  "objective": "Final financial guard and tuple-counter proof",
+  "expected": "drift stops; catalog and occupancy INSERT/UPDATE/DELETE all zero",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X28",
+  "timestamp": "2026-11-30T23:21:53.574139+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X28.json",
+  "observed": {
+    "financial_amount_drift": "STOP; full rollback; no silent repair",
+    "final_replays": {
+      "catalog_seed_local.sql": {
+        "public_deletes": 0,
+        "public_inserts": 0,
+        "public_updates": 0
+      },
+      "occupancy_seed_local.sql": {
+        "public_deletes": 0,
+        "public_inserts": 0,
+        "public_updates": 0
+      }
+    }
+  },
+  "result": "PASS"
+}

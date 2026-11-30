@@ -1,0 +1,22 @@
+{
+  "id": "X14",
+  "objective": "Reference window occupancy shape",
+  "expected": "10 full/40 partial/10 empty, 2262",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X14",
+  "timestamp": "2026-11-30T23:15:42.667806+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X14.json",
+  "observed": {
+    "full": 10,
+    "empty": 10,
+    "partial": 40,
+    "occupied": 2262
+  },
+  "result": "PASS"
+}

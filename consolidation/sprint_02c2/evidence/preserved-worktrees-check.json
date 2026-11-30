@@ -1,0 +1,12 @@
+{
+  "states_unchanged": {
+    "/workspace/parkfinder": "",
+    "/workspace/parkfinder-uat": "",
+    "/workspace/parkfinder-caba": "",
+    "/workspace/parkfinder-v3": "",
+    "/workspace/parkfinder-caba-final": ""
+  },
+  "original_refs_unchanged": true,
+  "original_container_id_name_pairs_preserved": true,
+  "worktrees": "/workspace/parkfinder            f03355a [fix/sprint-02c1-fa-h01-h02]\n/workspace/parkfinder-caba       b91e1d0 [data/caba-demo-60]\n/workspace/parkfinder-caba-final 29091b5 [integration/v3-caba-final]\n/workspace/parkfinder-s02c2      29091b5 [feature/sprint-02c2-synthetic-data-consolidation]\n/workspace/parkfinder-uat        62c1c2d [fix/v3-uat-stabilization]\n/workspace/parkfinder-v3         d974696 [integration/v3-academica]\n"
+}

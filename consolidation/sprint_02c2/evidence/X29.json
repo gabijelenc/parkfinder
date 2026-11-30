@@ -1,0 +1,34 @@
+{
+  "id": "X29",
+  "objective": "Numerical UUID-extension/ledger and final original-history preservation",
+  "expected": "original + increment = accepted total = booking = payment; original rows retained",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X29",
+  "timestamp": "2026-11-30T23:26:24.691706+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X29.json",
+  "observed": {
+    "status": "cancelled",
+    "currency": "ARS",
+    "quote_id": "d26e6974-fcd1-4aa6-bbb4-156a1531f15e",
+    "booking_id": "90b57cfb-f6cf-4067-a372-29d23ad2b94e",
+    "extended_end": "2026-12-07T18:00:00+00:00",
+    "original_end": "2026-12-07T17:00:00+00:00",
+    "quote_applied": true,
+    "payment_amount": 5400.0,
+    "payment_status": "cancelled",
+    "original_amount": 3600.0,
+    "accepted_new_total": 5400.0,
+    "incremental_amount": 1800.0,
+    "expected_extended_end": "2026-12-07T18:00:00+00:00",
+    "historical_booking_total": 5400.0,
+    "all_original_selected_historical_rows_still_present": true,
+    "simulation": "pending pay_at_garage test amount, cancellation only; not external refund or payment"
+  },
+  "result": "PASS"
+}

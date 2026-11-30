@@ -1,0 +1,21 @@
+{
+  "id": "X22",
+  "objective": "Natural/composite keys and complete content checks",
+  "expected": "all collisions rejected atomically",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X22",
+  "timestamp": "2026-11-30T23:17:30.516099+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X22.json",
+  "observed": {
+    "slug": "refused without mutation",
+    "child_composite": "refused without mutation",
+    "amenity_value": "refused without mutation"
+  },
+  "result": "PASS"
+}

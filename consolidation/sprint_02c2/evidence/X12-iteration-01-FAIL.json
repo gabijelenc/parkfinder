@@ -1,0 +1,17 @@
+{
+  "id": "X12",
+  "objective": "Occupancy inverse and rebuild",
+  "expected": "originals retained; deterministic restored fixture rows",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X12",
+  "timestamp": "2026-11-30T23:12:39.613433+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X12.json",
+  "observed": "occupancy inverse/rebuild did not reproduce exact rows",
+  "result": "FAIL"
+}

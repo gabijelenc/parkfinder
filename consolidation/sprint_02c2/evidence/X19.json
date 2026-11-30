@@ -1,0 +1,22 @@
+{
+  "id": "X19",
+  "objective": "Physical capacity and overlap invariants",
+  "expected": "zero mismatches/active overlaps",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X19",
+  "timestamp": "2026-11-30T23:15:56.958337+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X19.json",
+  "observed": {
+    "capacity_mismatches": 0,
+    "active_overlaps": 0,
+    "unvalidated_constraints": 0,
+    "foreign_keys": "enforced throughout"
+  },
+  "result": "PASS"
+}

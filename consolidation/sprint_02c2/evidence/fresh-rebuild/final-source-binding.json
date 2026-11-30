@@ -1,0 +1,28 @@
+{
+  "unchanged_tested_files": [
+    "consolidation/sprint_02c2/snapshot.py",
+    "consolidation/sprint_02c2/verify_sources.py",
+    "consolidation/sprint_02c2/lab.py",
+    "consolidation/sprint_02c2/audit.py",
+    "consolidation/sprint_02c2/build_seeds.py",
+    "consolidation/sprint_02c2/rehearsal.py",
+    "consolidation/sprint_02c2/auth/provision.py",
+    "consolidation/sprint_02c2/sql/rollback_local.sql",
+    "consolidation/sprint_02c2/sql/lab_guard.sql",
+    "consolidation/sprint_02c2/sql/observed_cancel_reference.sql",
+    "consolidation/sprint_02c2/sql/postflight_read_only.sql",
+    "consolidation/sprint_02c2/sql/catalog_seed_local.sql",
+    "consolidation/sprint_02c2/sql/collision_checks.sql",
+    "consolidation/sprint_02c2/sql/rollback_occupancy_local.sql",
+    "consolidation/sprint_02c2/sql/catalog_staging_local.sql",
+    "consolidation/sprint_02c2/sql/occupancy_seed_local.sql",
+    "consolidation/sprint_02c2/sql/preflight_read_only.sql",
+    "consolidation/sprint_02c2/tests/final_guard_validation.py",
+    "consolidation/sprint_02c2/tests/api_helpers.py"
+  ],
+  "later_reporting_only_changes": [
+    "consolidation/sprint_02c2/run_validation.py",
+    "consolidation/sprint_02c2/tests/extended_validation.py"
+  ],
+  "explanation": "Final resume-counter and result-summary/reporting corrections after fresh reproduction; import SQL, guard, builder, Auth provisioning, API helpers and lab runtime remain byte-identical."
+}

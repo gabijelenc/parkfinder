@@ -1,0 +1,10 @@
+BEGIN READ ONLY;
+SELECT current_database(),version();
+SELECT count(*) facilities,count(*) FILTER(WHERE NOT is_qa) public,count(*) FILTER(WHERE is_qa) qa,sum(total_spaces) total_spaces,sum(total_capacity) total_capacity FROM parking_facilities;
+SELECT count(*) physical_spaces FROM parking_spaces;
+SELECT f.slug,f.total_spaces,count(s.id) FILTER(WHERE s.is_active) active_spaces FROM parking_facilities f LEFT JOIN parking_spaces s ON s.facility_id=f.id GROUP BY f.id HAVING f.total_spaces<>count(s.id) FILTER(WHERE s.is_active);
+SELECT count(*) FROM bookings a JOIN bookings b ON a.space_id=b.space_id AND a.id<b.id AND a.status IN ('confirmed','checked_in','pending_payment') AND b.status IN ('confirmed','checked_in','pending_payment') AND tstzrange(a.starts_at,a.ends_at,'[)')&&tstzrange(b.starts_at,b.ends_at,'[)');
+SELECT provider,status,is_test,count(*),sum(amount) FROM payments GROUP BY provider,status,is_test ORDER BY 1,2;
+SELECT count(*) assignments FROM operator_assignments;
+SELECT table_name,count(*) manifest_rows FROM pf_consolidation.inserted_records GROUP BY table_name ORDER BY table_name;
+ROLLBACK;

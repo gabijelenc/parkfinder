@@ -1,0 +1,24 @@
+{
+  "id": "X24",
+  "objective": "Investigate initial reconstruction FAIL with measured row comparison",
+  "expected": "only two documented fresh-import clock fields differ",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X24",
+  "timestamp": "2026-11-30T23:18:18.523766+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X24.json",
+  "observed": {
+    "observed_fresh_import_differences": {
+      "bookings.quote_snapshot": 2262,
+      "vehicles.updated_at": 2262
+    },
+    "quote_snapshot_only_changed_field": "quotedAt",
+    "explanation": "Fresh imports calculate real SQL quote time/default vehicle timestamp. Same persisted batch replay remains byte/canonical identical. Initial X12 FAIL expectation reconciled by measured diff."
+  },
+  "result": "PASS"
+}

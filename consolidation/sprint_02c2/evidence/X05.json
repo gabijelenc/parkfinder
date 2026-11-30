@@ -1,0 +1,22 @@
+{
+  "id": "X05",
+  "objective": "Original history, Auth, ACL and pricing preservation",
+  "expected": "all original canonical row hashes retained",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X05",
+  "timestamp": "2026-11-30T23:11:59.956656+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X05.json",
+  "observed": {
+    "original_tables": 43,
+    "original_bookings": 5,
+    "original_payments": 5,
+    "preserved": true
+  },
+  "result": "PASS"
+}

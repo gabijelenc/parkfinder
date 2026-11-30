@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c54e9c45-8855-59a9-8f51-a4668435a8fd",
+    "email": "caba-occupancy@example.invalid",
+    "purpose": "occupancy fleet",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "2c31d48b-76c0-59a4-ae2e-55796a2e679c",
+    "email": "s02c2-driver-a@example.invalid",
+    "purpose": "driver-a",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "7f5a16bc-44ee-5ff9-9425-c77c51b557fa",
+    "email": "s02c2-driver-b@example.invalid",
+    "purpose": "driver-b",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  }
+]
