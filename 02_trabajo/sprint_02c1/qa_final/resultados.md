@@ -70,3 +70,12 @@ La documentación oficial de Supabase permite Admin `createUser` con `email_conf
 ### Pruebas pendientes
 
 No se continuó la batería autenticada ni las verificaciones directas de reservas, pagos, capacidad y aislamiento en esta pasada: hacerlo requiere una sesión autenticada válida y acceso de lectura al backend para distinguir efectos reales de estado local. Las pruebas del 26-11 siguen reflejadas en la tabla superior; aislamiento entre dos usuarios no estaba cubierto allí. No se ejecutaron operaciones sobre Mercado Pago.
+
+
+## Validación con dos sesiones · 29/11/2026
+
+En el preview, qa.driver recuperó su rol driver, el vehículo QAPF2611 (Azul QA) y cuatro reservas canceladas tras volver a iniciar sesión. PF-2026-GUNGSC conservó ARS 18.000. Tras logout y login como qa.driver2, el perfil mostró el segundo email y rol driver, Vehículos mostró la lista vacía y Mis reservas mostró Todas (0). Ambos perfiles indicaron Backend Supabase · Centralizado. Se verificó el aislamiento observable al cambiar de cuenta en el mismo navegador.
+
+Para capturar el recorrido privado se guardó el vehículo sintético QA2PF29 de la segunda cuenta y se creó PF-2026-YWBGCB en Garage Obelisco Centro. El checkout mostró una retención de diez minutos, pago en cochera y Mercado Pago pendiente. El recibo mostró ARS 12.000 y Pagar en cochera. El cupo pasó de 150/150 a 149/150. Se aceptó una extensión de una hora por ARS 6.000 y el historial mostró tres horas y ARS 18.000. Tras cancelar, el historial mostró Canceladas (1), cupo liberado y el catálogo volvió a 150/150. El vehículo y el historial sintéticos permanecen en la cuenta. La consola registró cero errores o advertencias en los recorridos observados.
+
+La prueba cubre la interfaz con sesiones normales. No hubo MCP Supabase disponible para releer el ledger ni inspeccionar las políticas o los logs del servidor. El pago simulado ya estaba verificado en la corrida anterior. Aceptación funcional del flujo observado en preview; conciliación independiente del backend pendiente.
