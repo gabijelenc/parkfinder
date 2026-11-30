@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
+<script src="integration-preferences.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="parkFinder — Tu lugar, antes de llegar. Buscá, compará y reservá estacionamientos privados en Buenos Aires con disponibilidad por intervalo, filtros avanzados y precios transparentes." />
 <title>parkFinder · Tu lugar, antes de llegar.</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+
+
+<link rel="stylesheet" href="vendor/leaflet.css" />
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="urban-minimal.css" />
+<link rel="stylesheet" href="integration.css" />
 <script>
 (function () {
   try {
@@ -22,8 +24,9 @@
   } catch (e) {}
 })();
 </script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+
+<script src="vendor/leaflet.js"></script>
 <script src="core-booking.js"></script>
 <script src="supabase-client.js"></script>
 <script src="sprint2c-app.js"></script>
@@ -347,7 +350,7 @@
         </div>
 
         <!-- Smart Recommendations Strip -->
-        <div id="recommendationsStrip" class="recs-strip" aria-label="Recomendaciones inteligentes" hidden></div>
+        <details class="urban-recommendations"><summary>Recomendaciones / Recommendations</summary><div id="recommendationsStrip" class="recs-strip" aria-label="Recomendaciones inteligentes" hidden></div></details>
 
         <!-- Commercial Results Cards -->
         <div id="resultsList" class="results"></div>
@@ -363,7 +366,7 @@
           <span class="legend"><i class="dot dot-car"></i> <span data-i18n="map.availablePin">Disponible</span></span>
           <span class="legend"><i class="dot dot-unavail"></i> <span data-i18n="map.unavailablePin">No disp.</span></span>
         </div>
-        <div id="map"></div>
+        <span class="academic-map-notice">Mapa esquemático · Schematic map</span><div id="map"></div>
         <div class="map-footnote" data-i18n="map.distanceFootnote">Distancias en línea recta estimadas · Ubicaciones demo</div>
         <div id="mapDown" class="map-down" hidden>
           <div class="map-down-box">
@@ -2855,10 +2858,12 @@ function renderMap(recenter) {
     state.map = L.map(mapEl, { zoomControl: false, scrollWheelZoom: true })
       .setView(state.destCoords || [-34.6037, -58.3816], 13);
     L.control.zoom({ position: 'topright' }).addTo(state.map);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(state.map);
+    L.GridLayer.prototype.createTile = function () {
+      var tile = document.createElement('div');
+      tile.className = 'academic-map-tile';
+      return tile;
+    };
+    new L.GridLayer().addTo(state.map);
     state.layerGroup = L.layerGroup().addTo(state.map);
   }
   if (!state.layerGroup) {
@@ -4929,5 +4934,7 @@ if (document.readyState === 'loading') {
 }
 </script>
 <script src="urban-minimal.js"></script>
+<script src="academic-session.js"></script>
+<script src="integration-bridge.js"></script>
 </body>
 </html>

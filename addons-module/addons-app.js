@@ -110,6 +110,13 @@
   async function refreshAll(options) {
     const opts = options || {};
     ui.context = await adapter.getContext();
+    if (ui.context.linkedParking) {
+      const b = ui.context.linkedParking;
+      ui.facilityId = b.facilitySlug.replace('garage-', 'fac-');
+      ui.vehicleType = b.vehicleSnapshot.vehicle_type || 'car';
+      ui.startsAtIso = b.startsAt;
+      ui.stayDurationMinutes = Math.round((Date.parse(b.endsAt)-Date.parse(b.startsAt))/60000);
+    }
 
     // If EV-only filter is active and current garage has 0 chargers, switch cleanly to first EV garage
     if (ui.filterEvGaragesOnly) {
@@ -1184,6 +1191,7 @@
     document.documentElement.lang = ui.lang;
     document.title = t('appTitle');
     document.body.classList.toggle('dark', ui.dark);
+    document.documentElement.dataset.theme = ui.dark ? 'dark' : 'light';
 
     const mainHtml = ui.tab === 'operator'
       ? renderOperatorView()
@@ -1383,7 +1391,8 @@
         chargerId: ui.selectedChargerId,
         consentGranted: ui.consentGranted,
         paymentMethod: ui.paymentMethod,
-        idempotencyKey: `ui-${ui.quote.quoteId}-${Date.now()}`
+        acceptedQuoteId: ui.quote.quoteId,
+        idempotencyKey: `ui-${ui.quote.quoteId}`
       });
       if (!res.ok) {
         if (res.code === 'SERVICE_SLOT_UNAVAILABLE') {

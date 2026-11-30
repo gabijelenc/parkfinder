@@ -1344,6 +1344,7 @@
     document.documentElement.lang = ui.lang;
     document.title = t('appTitle');
     document.body.classList.toggle('dark', ui.dark);
+    document.documentElement.dataset.theme = ui.dark ? 'dark' : 'light';
 
     const authorized = ui.context && ui.context.facility &&
       Domain.isOperatorAuthorizedForFacility(ui.context.actor, ui.context.facility.id);

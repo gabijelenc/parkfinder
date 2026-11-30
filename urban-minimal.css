@@ -43,3 +43,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { 
   #resultsList .card-top { flex-wrap:wrap; }
   #resultsList .card-top .price { text-align:left; }
 }
+.academic-map-tile { background-color:#e8efec; background-image:linear-gradient(30deg,transparent 45%,#fff 46%,#fff 51%,transparent 52%),linear-gradient(90deg,transparent 46%,#fff 47%,#fff 51%,transparent 52%);background-size:88px 140px; }
+[data-theme="dark"] .academic-map-tile { background-color:#1b3237; background-image:linear-gradient(30deg,transparent 45%,#29434b 46%,#29434b 51%,transparent 52%),linear-gradient(90deg,transparent 46%,#29434b 47%,#29434b 51%,transparent 52%); }
+.urban-recommendations { padding:8px 16px; font-size:12px; color:var(--ink-muted); border-bottom:1px solid var(--border); }
+.urban-recommendations summary { cursor:pointer; }
+.has-profile #vehicleSel,.has-profile .sf-label:has(label[for=vehicleSel]) { display:none; }
+.academic-map-notice { position:absolute; z-index:500; bottom:12px; left:12px; padding:6px 10px; border-radius:8px; background:var(--surface); color:var(--ink-muted); font-size:11px; }
+@media(min-width:960px) { .search-card { padding:12px 20px; } .sf-seg { border:none; background:transparent; } .sf-submit .btn { height:100%; } }

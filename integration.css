@@ -1,0 +1,8 @@
+.academic-nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 16px; border-bottom:1px solid #dce5eb; background:#e8f7ef; color:#182635; font:500 12px/1.5 Inter,system-ui,sans-serif; }
+.academic-nav a,.academic-nav button { padding:8px 12px; min-height:40px; border:1px solid #b8cfc6; border-radius:8px; color:inherit; background:#fff; text-decoration:none; cursor:pointer; }
+.academic-nav strong { margin-right:auto; }
+.academic-nav a[aria-current=page] { background:#0b1220; color:white; }
+[data-theme=dark] .academic-nav { background:#172435; color:#f8fafc; border-color:#334155; }
+[data-theme=dark] .academic-nav a,[data-theme=dark] .academic-nav button { background:#213250; }
+.academic-services-link { display:inline-flex; margin:8px; padding:10px; border:1px solid currentColor; border-radius:8px; }
+@media(max-width:900px) { .academic-nav { position:relative; padding:8px; } .academic-nav strong { width:100%; } }

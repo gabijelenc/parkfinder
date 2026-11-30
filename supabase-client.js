@@ -20,8 +20,8 @@
   var SUPABASE_CONFIG = Object.freeze({
     projectName: 'parkfinder-dev',
     projectRef: 'qerrmfdpxbjwmeprwrbc',
-    url: 'https://qerrmfdpxbjwmeprwrbc.supabase.co',
-    publishableKey: 'sb_publishable_8QDBhQ5Tm4-9HMkDL_X3RA_AzVGxNUP',
+    url: '',
+    publishableKey: '',
     storageKey: 'parkfinder.supabase.auth',
     businessTimezone: 'America/Argentina/Buenos_Aires',
     defaultHoldMinutes: 10

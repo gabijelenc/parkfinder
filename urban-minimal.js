@@ -10,6 +10,7 @@
     label.textContent = state.lang === 'en' ? 'Vehicle from profile' : 'Vehículo del perfil';
     select.hidden = !state.user || !vehicles.length;
     label.hidden = select.hidden;
+    select.closest('.sf-vehicle').classList.toggle('has-profile', !select.hidden);
     if (select.hidden) return;
     if (vehicles.length > 1 && !state.selectedVehicleId) {
       select.add(new Option(state.lang === 'en' ? 'Choose your vehicle' : 'Elegí tu vehículo', ''));
