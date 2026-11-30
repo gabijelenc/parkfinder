@@ -253,6 +253,24 @@
     const requiresExplicitConsent = requiresAccessConsent || requiresMovementConsent;
     const selectedCodes = cleanSelected.map((x) => x.serviceCode);
 
+    // Cross-module safety check: wash/movement and EV charging must execute sequentially (+10 min handover)
+    const washRequiredMin = cleanSelected.reduce((sum, item) => sum + Number(item.requiredStayMin || item.durationMin || 0), 0);
+    const evRequiredMin = evEstimate ? Number(evEstimate.estimatedChargeMinutes || 0) : 0;
+    const handoverBufferMin = (cleanSelected.length > 0 && evEstimate) ? 10 : 0;
+    const requiredSequentialMinutes = (cleanSelected.length > 0 && evEstimate)
+      ? (washRequiredMin + evRequiredMin + handoverBufferMin)
+      : Math.max(washRequiredMin, evRequiredMin);
+    const sequentialSafety = {
+      sequentialRequired: Boolean(cleanSelected.length > 0 && evEstimate),
+      safe: !(cleanSelected.length > 0 && evEstimate) || Number(stayDurationMinutes || 0) >= requiredSequentialMinutes,
+      code: (cleanSelected.length > 0 && evEstimate && Number(stayDurationMinutes || 0) < requiredSequentialMinutes)
+        ? 'SEQUENTIAL_STAY_TOO_SHORT_FOR_WASH_AND_EV'
+        : ((cleanSelected.length > 0 && evEstimate) ? 'SEQUENTIAL_PROTOCOL_VALID' : 'NO_COMBINED_WASH_EV'),
+      requiredSequentialMinutes: requiredSequentialMinutes,
+      stayDurationMinutes: Number(stayDurationMinutes || 0),
+      protocol: (cleanSelected.length > 0 && evEstimate) ? 'sequential_no_simultaneous_wash_ev' : 'single_service_or_parking_only'
+    };
+
     return {
       quoteId: `Q-ADD-${quoteVersion}-${facility ? facility.slug : 'fac'}`,
       quoteVersion: quoteVersion,
@@ -273,6 +291,7 @@
       evEstimate: evEstimate,
       droppedReasons: droppedReasons,
       totalServiceDurationMin: totalServiceDurationMin,
+      sequentialSafety: sequentialSafety,
       requiresExplicitConsent: requiresExplicitConsent,
       requiresAccessConsent: requiresAccessConsent,
       requiresMovementConsent: requiresMovementConsent,

@@ -187,7 +187,7 @@
   function renderBottomNav() {
     const openInc = ui.kpis ? ui.kpis.counts.openIncidents : 0;
     return `
-      <nav class="bottom-nav" aria-label="Navegación móvil">
+      <nav class="bottom-nav" aria-label="${ui.lang === 'en' ? 'Mobile navigation' : 'Navegación móvil'}">
         <button type="button" data-action="nav" data-tab="operations" class="${ui.tab === 'operations' ? 'active' : ''}">
           ${ic('ic-clipboard')}
           <span>${esc(t('navOperations'))}</span>

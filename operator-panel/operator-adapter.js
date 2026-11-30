@@ -35,6 +35,7 @@
       'fac-obelisco': {
         id: 'fac-obelisco',
         slug: 'garage-obelisco',
+        canonicalGarageId: 'garage-obelisco',
         name: 'Garage Obelisco Centro',
         address: 'Av. Corrientes 1240, Microcentro, CABA',
         city: 'Buenos Aires',
@@ -47,6 +48,7 @@
       'fac-recoleta': {
         id: 'fac-recoleta',
         slug: 'garage-recoleta',
+        canonicalGarageId: 'garage-recoleta',
         name: 'Garage Recoleta Centro',
         address: 'Av. Santa Fe 1500, Recoleta, CABA',
         city: 'Buenos Aires',
@@ -721,6 +723,22 @@
           ok: false,
           code: 'CHECKIN_REQUIRED',
           fromStatus: booking.status,
+          simulated: true
+        };
+      }
+
+      // Cross-module safety guard: never check-out while EV cable is energized or wash is in progress
+      if (p.activeEvSessionCharging === true) {
+        return {
+          ok: false,
+          code: 'CHECKOUT_BLOCKED_ACTIVE_EV_CHARGING',
+          simulated: true
+        };
+      }
+      if (p.activeWashOrderInProgress === true) {
+        return {
+          ok: false,
+          code: 'CHECKOUT_BLOCKED_ACTIVE_WASH_SERVICE',
           simulated: true
         };
       }

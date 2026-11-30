@@ -217,7 +217,7 @@
 
   function renderBottomNav() {
     return `
-      <nav class="bottom-nav" aria-label="Navegación móvil">
+      <nav class="bottom-nav" aria-label="${ui.lang === 'en' ? 'Mobile navigation' : 'Navegación móvil'}">
         <button type="button" data-action="nav" data-tab="driver" class="${ui.tab === 'driver' ? 'active' : ''}">
           ${ic('ic-spark')}<span>${esc(t('navDriver'))}</span>
         </button>

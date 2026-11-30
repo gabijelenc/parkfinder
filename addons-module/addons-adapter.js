@@ -40,6 +40,7 @@
       'fac-obelisco': {
         id: 'fac-obelisco',
         slug: 'garage-obelisco',
+        canonicalGarageId: 'garage-obelisco',
         name: 'Garage Obelisco Centro',
         address: 'Av. Corrientes 1240, Microcentro, CABA',
         baseHourlyRateArs: 6000,
@@ -48,6 +49,7 @@
       'fac-recoleta': {
         id: 'fac-recoleta',
         slug: 'garage-recoleta',
+        canonicalGarageId: 'garage-recoleta',
         name: 'Garage Recoleta Centro',
         address: 'Av. Santa Fe 1500, Recoleta, CABA',
         baseHourlyRateArs: 6200,
@@ -56,6 +58,7 @@
       'fac-chacarita': {
         id: 'fac-chacarita',
         slug: 'garage-chacarita',
+        canonicalGarageId: 'garage-chacarita',
         name: 'Garage Chacarita',
         address: 'Av. Corrientes 6150, Chacarita, CABA',
         baseHourlyRateArs: 3500,
@@ -712,30 +715,51 @@
       };
     }
 
+    function computeEffectiveEvWindowMinutes(offerings, cleaningCodes, stayDurationMinutes) {
+      const safeCodes = Array.isArray(cleaningCodes) ? cleaningCodes.filter((c) => c !== 'ev_charging') : [];
+      if (safeCodes.length === 0) return Number(stayDurationMinutes || 0);
+      const cleaningReservedMin = safeCodes.reduce((sum, code) => {
+        const off = (offerings || []).find((o) => o.serviceCode === code);
+        return sum + (off ? Number(off.durationMin || 0) + Number(off.bufferMin || 0) : 0);
+      }, 0);
+      return Number(stayDurationMinutes || 0) - cleaningReservedMin - EvDomain.WASH_EV_HANDOVER_BUFFER_MIN;
+    }
+
     async function quoteBookingWithAddons(params) {
       const state = load();
       const facility = state.facilities[params.facilityId];
       if (!facility) return { ok: false, code: 'FACILITY_NOT_FOUND' };
       const offerings = state.facilityOfferings[params.facilityId] || [];
+      const selectedCodes = Array.isArray(params.selectedCodes) ? params.selectedCodes : [];
+      const cleaningCodes = selectedCodes.filter((c) => c !== 'ev_charging');
 
       let evEstimate = null;
       let evError = null;
+      let sequentialTooShort = false;
       if (params.chargerId) {
         const charger = state.chargers.find((c) => c.id === params.chargerId && c.facilityId === params.facilityId);
         const vehicleProfile = params.vehicleProfile || Catalog.getVehicleProfile(params.vehicleProfileKey) || null;
         const startsAtIso = params.startsAtIso || '2026-11-30T10:00:00-03:00';
-        const elig = EvDomain.evaluateChargerEligibility({
-          charger: charger,
-          vehicleProfile: vehicleProfile,
-          startsAtIso: startsAtIso,
-          stayDurationMinutes: params.stayDurationMinutes,
-          evSessions: state.evSessions,
-          evPilotEnabled: evPilotEnabled
-        });
-        if (elig.eligible) {
-          evEstimate = elig.estimate;
+        const endsAtIso = EvDomain.addMinutesIsoBA(startsAtIso, params.stayDurationMinutes);
+        const effectiveEvMinutes = computeEffectiveEvWindowMinutes(offerings, cleaningCodes, params.stayDurationMinutes);
+        if (cleaningCodes.length > 0 && effectiveEvMinutes < EvDomain.MIN_EV_STAY_MINUTES) {
+          evError = 'SEQUENTIAL_STAY_TOO_SHORT_FOR_WASH_AND_EV';
+          sequentialTooShort = true;
         } else {
-          evError = elig.reasonCode;
+          const elig = EvDomain.evaluateChargerEligibility({
+            charger: charger,
+            vehicleProfile: vehicleProfile,
+            startsAtIso: startsAtIso,
+            endsAtIso: endsAtIso,
+            stayDurationMinutes: effectiveEvMinutes,
+            evSessions: state.evSessions,
+            evPilotEnabled: evPilotEnabled
+          });
+          if (elig.eligible) {
+            evEstimate = elig.estimate;
+          } else {
+            evError = elig.reasonCode;
+          }
         }
       }
 
@@ -745,10 +769,20 @@
         offerings: offerings,
         vehicleType: params.vehicleType,
         stayDurationMinutes: params.stayDurationMinutes,
-        selectedCodes: params.selectedCodes || [],
+        selectedCodes: cleaningCodes,
         evEstimate: evEstimate,
         quoteVersion: version
       });
+      if (sequentialTooShort) {
+        quote.sequentialSafety = {
+          sequentialRequired: true,
+          safe: false,
+          code: 'SEQUENTIAL_STAY_TOO_SHORT_FOR_WASH_AND_EV',
+          requiredSequentialMinutes: (Number(params.stayDurationMinutes || 0) - computeEffectiveEvWindowMinutes(offerings, cleaningCodes, params.stayDurationMinutes)) + EvDomain.MIN_EV_STAY_MINUTES,
+          stayDurationMinutes: Number(params.stayDurationMinutes || 0),
+          protocol: 'sequential_no_simultaneous_wash_ev'
+        };
+      }
       save(state);
       return { ok: true, code: 'QUOTED', simulated: true, evError: evError, quote: quote };
     }
@@ -796,6 +830,7 @@
 
       // Separate EV charger validation & interval double-booking guard
       const cleaningCodes = selectedCodes.filter((c) => c !== 'ev_charging');
+      const offerings = state.facilityOfferings[p.facilityId] || [];
       let evEstimate = null;
       let chosenCharger = null;
       const startsAtIso = p.startsAtIso || '2026-11-30T10:00:00-03:00';
@@ -806,13 +841,24 @@
         if (!evPilotEnabled) {
           return { ok: false, code: 'EV_PILOT_DISABLED', simulated: true };
         }
+        const effectiveEvMinutes = computeEffectiveEvWindowMinutes(offerings, cleaningCodes, p.stayDurationMinutes);
+        if (cleaningCodes.length > 0 && effectiveEvMinutes < EvDomain.MIN_EV_STAY_MINUTES) {
+          return {
+            ok: false,
+            code: 'SEQUENTIAL_STAY_TOO_SHORT_FOR_WASH_AND_EV',
+            stayDurationMinutes: Number(p.stayDurationMinutes || 0),
+            effectiveEvMinutes: effectiveEvMinutes,
+            minEvStayMinutes: EvDomain.MIN_EV_STAY_MINUTES,
+            simulated: true
+          };
+        }
         chosenCharger = state.chargers.find((c) => c.id === p.chargerId && c.facilityId === p.facilityId);
         const evElig = EvDomain.evaluateChargerEligibility({
           charger: chosenCharger,
           vehicleProfile: vehicleProfile,
           startsAtIso: startsAtIso,
           endsAtIso: endsAtIso,
-          stayDurationMinutes: p.stayDurationMinutes,
+          stayDurationMinutes: effectiveEvMinutes,
           evSessions: state.evSessions,
           evPilotEnabled: evPilotEnabled
         });
@@ -823,7 +869,7 @@
             conflictingBookingCode: evElig.conflictingBookingCode || null,
             parkingOnlyQuote: Domain.calculateVersionedQuote({
               facility: facility,
-              offerings: state.facilityOfferings[p.facilityId] || [],
+              offerings: offerings,
               vehicleType: p.vehicleType,
               stayDurationMinutes: p.stayDurationMinutes,
               selectedCodes: cleaningCodes,
@@ -836,7 +882,6 @@
         evEstimate = evElig.estimate;
       }
 
-      const offerings = state.facilityOfferings[p.facilityId] || [];
       const freshQuote = Domain.calculateVersionedQuote({
         facility: facility,
         offerings: offerings,
@@ -872,6 +917,16 @@
         return { ok: false, code: 'CONSENT_REQUIRED', simulated: true };
       }
 
+      // Cross-module electrical & physical safety check: wash/movement and EV charging cannot overlap
+      if (freshQuote.sequentialSafety && freshQuote.sequentialSafety.sequentialRequired && !freshQuote.sequentialSafety.safe) {
+        return {
+          ok: false,
+          code: 'SEQUENTIAL_STAY_TOO_SHORT_FOR_WASH_AND_EV',
+          sequentialSafety: freshQuote.sequentialSafety,
+          simulated: true
+        };
+      }
+
       // Allocate separate cleaning service resource slots atomically (simulated)
       freshQuote.selectedItems.forEach((item) => {
         const off = offerings.find((o) => o.serviceCode === item.serviceCode);
@@ -886,11 +941,13 @@
         id: bookingId,
         bookingCode: bookingCode,
         facilityId: facility.id,
+        canonicalGarageId: facility.canonicalGarageId || facility.slug,
         vehicleType: p.vehicleType,
         vehicleProfileKey: vehicleProfile ? vehicleProfile.key : null,
         plate: p.plate || (vehicleProfile ? vehicleProfile.plate : 'AF999QA'),
         driverName: p.driverName || 'Conductor Demo (Sesión)',
         linkedBayLabel: chosenCharger ? chosenCharger.linkedBayLabel : null,
+        executionProtocol: freshQuote.sequentialSafety ? freshQuote.sequentialSafety.protocol : 'single_service_or_parking_only',
         startsAt: startsAtIso,
         endsAt: endsAtIso,
         stayDurationMinutes: p.stayDurationMinutes,
@@ -1087,19 +1144,104 @@
     }
 
     /**
-     * AC-ADD-05: Cancels full booking + linked cleaning orders + linked EV sessions
-     * idempotently without resurrecting cancelled reservations.
+     * AC-ADD-05 + Cross-Module QA Safety:
+     * Cancels full booking + linked reserved cleaning orders + linked reserved EV sessions.
+     * - NEVER silently cancels a booking while an EV session is actively `charging`
+     *   (unless `options.safeInterruptActiveEv === true`, which safely interrupts charging,
+     *    calculates prorated energy settlement vs refund, and opens a physical-unplug incident).
+     * - NEVER silently cancels while a cleaning/wash service order is `in_progress`.
      */
-    async function cancelFullBooking(bookingId) {
+    async function cancelFullBooking(bookingId, options) {
       const state = load();
+      const opts = options || {};
       const booking = state.bookings.find((b) => b.id === bookingId);
       if (!booking) return { ok: false, code: 'BOOKING_NOT_FOUND', simulated: true };
       if (booking.bookingStatus === 'cancelled') {
         return { ok: true, code: 'IDEMPOTENT_REPLAY', idempotentReplay: true, simulated: true, booking: deepClone(booking) };
       }
 
+      const activeChargingSession = state.evSessions.find(
+        (s) => s.bookingId === booking.id && s.status === 'charging'
+      );
+      if (activeChargingSession && opts.safeInterruptActiveEv !== true) {
+        return {
+          ok: false,
+          code: 'ACTIVE_EV_SESSION_IN_PROGRESS',
+          activeEvSessionId: activeChargingSession.id,
+          chargerId: activeChargingSession.chargerId,
+          requiresSafeInterruption: true,
+          simulated: true
+        };
+      }
+
+      const activeWashOrder = state.serviceOrders.find(
+        (o) => o.bookingId === booking.id && o.status === 'in_progress'
+      );
+      if (activeWashOrder && opts.forceAbortActiveService !== true) {
+        return {
+          ok: false,
+          code: 'ACTIVE_WASH_SERVICE_IN_PROGRESS',
+          activeOrderId: activeWashOrder.id,
+          serviceCode: activeWashOrder.serviceCode,
+          simulated: true
+        };
+      }
+
+      let cancellationSettlement = {
+        evProratedConsumedArs: 0,
+        evRefundableArs: 0,
+        unplugVerificationRequired: false,
+        evIncidentId: null
+      };
+
+      if (activeChargingSession && opts.safeInterruptActiveEv === true) {
+        const settle = EvDomain.evaluateActiveEvCancellationSettlement({
+          session: activeChargingSession,
+          deliveredKwh: opts.deliveredKwh,
+          deliveredMinutes: opts.deliveredMinutes
+        });
+        const reason = String(opts.reason || 'Cancelación de reserva con sesión EV en curso — interrupción segura requerida.').trim();
+        activeChargingSession.status = 'interrupted';
+        activeChargingSession.completedAt = state.referenceNowIso;
+        activeChargingSession.interruptionReason = reason;
+        activeChargingSession.deliveredKwh = settle.deliveredKwh;
+        activeChargingSession.deliveredMinutes = settle.deliveredMinutes;
+        activeChargingSession.proratedConsumedArs = settle.proratedEvChargeArs;
+        activeChargingSession.refundableEvArs = settle.refundableEvArs;
+        activeChargingSession.unplugVerificationRequired = true;
+        activeChargingSession.events.push({
+          type: 'ev_interrupted_by_booking_cancellation',
+          at: state.referenceNowIso,
+          actor: opts.actor || 'operator_safe_interrupt@demo.parkfinder.ar',
+          note: `Sesión EV interrumpida por cancelación de reserva (${settle.deliveredKwh} kWh consumidos / ARS ${settle.proratedEvChargeArs} prorrateado; ARS ${settle.refundableEvArs} reembolsable). Requiere verificación física de desconexión.`
+        });
+
+        const evInc = {
+          id: 'EVINC-2026-' + String(state.evIncidentSeq++).padStart(3, '0'),
+          facilityId: activeChargingSession.facilityId,
+          chargerId: activeChargingSession.chargerId,
+          evSessionId: activeChargingSession.id,
+          sessionCode: activeChargingSession.sessionCode,
+          type: 'cancelled_during_active_charge',
+          summary: `Reserva ${booking.bookingCode} cancelada con carga activa. Verificar desconexión física en ${activeChargingSession.chargerId} antes de liberar cargador.`,
+          createdAt: state.referenceNowIso,
+          createdBy: opts.actor || 'system_ev_safety',
+          simulated: true
+        };
+        state.evIncidents.unshift(evInc);
+
+        cancellationSettlement = {
+          evProratedConsumedArs: settle.proratedEvChargeArs,
+          evRefundableArs: settle.refundableEvArs,
+          deliveredKwh: settle.deliveredKwh,
+          unplugVerificationRequired: true,
+          evIncidentId: evInc.id
+        };
+      }
+
       booking.bookingStatus = 'cancelled';
-      booking.paymentStatus = 'cancelled';
+      booking.paymentStatus = activeChargingSession ? 'partial_settlement_required' : 'cancelled';
+      booking.cancellationSettlement = cancellationSettlement;
 
       state.serviceOrders
         .filter((o) => o.bookingId === booking.id && o.status !== 'cancelled' && o.status !== 'completed')
@@ -1128,7 +1270,14 @@
         });
 
       save(state);
-      return { ok: true, code: 'BOOKING_CANCELLED', idempotentReplay: false, simulated: true, booking: deepClone(booking) };
+      return {
+        ok: true,
+        code: activeChargingSession ? 'BOOKING_CANCELLED_WITH_SAFE_EV_INTERRUPT' : 'BOOKING_CANCELLED',
+        idempotentReplay: false,
+        simulated: true,
+        cancellationSettlement: cancellationSettlement,
+        booking: deepClone(booking)
+      };
     }
 
     // -------------------------------------------------------------------------
@@ -1176,6 +1325,23 @@
 
       if (nextStatus === 'in_progress' && order.consentGranted !== true) {
         return { ok: false, code: 'CONSENT_REQUIRED_BLOCKED', simulated: true };
+      }
+
+      // Cross-module electrical & movement safety interlock:
+      // NEVER start washing or moving a vehicle while an EV charging session on the same booking is energizing!
+      if (nextStatus === 'in_progress') {
+        const activeEv = state.evSessions.find(
+          (s) => s.bookingId === order.bookingId && s.status === 'charging'
+        );
+        if (activeEv) {
+          return {
+            ok: false,
+            code: 'CONFLICT_ACTIVE_EV_CHARGING_SAFETY_LOCK',
+            conflictingEvSessionId: activeEv.id,
+            chargerId: activeEv.chargerId,
+            simulated: true
+          };
+        }
       }
 
       if (!Domain.canTransitionServiceStatus(order.status, nextStatus)) {
@@ -1356,6 +1522,21 @@
       const charger = state.chargers.find((c) => c.id === session.chargerId);
       if (!charger || charger.operationalStatus === 'out_of_service') {
         return { ok: false, code: 'CHARGER_OUT_OF_SERVICE', simulated: true };
+      }
+
+      // Cross-module electrical & movement safety interlock:
+      // NEVER energize an EV charger while a wash or vehicle movement service on the same booking is in progress!
+      const activeWash = state.serviceOrders.find(
+        (o) => o.bookingId === session.bookingId && o.status === 'in_progress'
+      );
+      if (activeWash) {
+        return {
+          ok: false,
+          code: 'CONFLICT_ACTIVE_WASH_OR_MOVEMENT_SAFETY_LOCK',
+          conflictingOrderId: activeWash.id,
+          serviceCode: activeWash.serviceCode,
+          simulated: true
+        };
       }
 
       if (!EvDomain.canTransitionEvSession(session.status, 'charging')) {

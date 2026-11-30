@@ -281,10 +281,87 @@
     };
   }
 
+  const WASH_EV_HANDOVER_BUFFER_MIN = 10; // Mandatory unplug/reposition handover between wash and EV charging
+
+  /**
+   * Cross-module electrical & physical safety guard:
+   * Washing/moving a vehicle and energizing an EV charger MUST NEVER overlap.
+   * When both are combined in one stay, sequential execution + handover buffer must fit.
+   */
+  function evaluateWashEvSequentialSafety(params) {
+    const p = params || {};
+    const cleaningItems = Array.isArray(p.selectedCleaningItems) ? p.selectedCleaningItems : [];
+    const evEstimate = p.evEstimate || null;
+    const stayDurationMinutes = Number(p.stayDurationMinutes || 0);
+
+    if (cleaningItems.length === 0 || !evEstimate) {
+      return {
+        sequentialRequired: false,
+        safe: true,
+        code: 'NO_COMBINED_WASH_EV',
+        requiredSequentialMinutes: 0,
+        stayDurationMinutes: stayDurationMinutes,
+        protocol: 'single_service_or_parking_only'
+      };
+    }
+
+    const cleaningSequentialMin = cleaningItems.reduce(
+      (sum, item) => sum + Number(item.requiredStayMin || item.durationMin || 0),
+      0
+    );
+    const evMinutes = Number(evEstimate.estimatedChargeMinutes || 0);
+    const requiredSequentialMinutes = cleaningSequentialMin + evMinutes + WASH_EV_HANDOVER_BUFFER_MIN;
+    const safe = stayDurationMinutes >= requiredSequentialMinutes;
+
+    return {
+      sequentialRequired: true,
+      safe: safe,
+      code: safe ? 'SEQUENTIAL_PROTOCOL_VALID' : 'SEQUENTIAL_STAY_TOO_SHORT_FOR_WASH_AND_EV',
+      cleaningMinutes: cleaningSequentialMin,
+      evMinutes: evMinutes,
+      handoverBufferMinutes: WASH_EV_HANDOVER_BUFFER_MIN,
+      requiredSequentialMinutes: requiredSequentialMinutes,
+      stayDurationMinutes: stayDurationMinutes,
+      protocol: 'sequential_no_simultaneous_wash_ev'
+    };
+  }
+
+  /**
+   * Computes prorated EV energy settlement vs refundable amount when a booking
+   * is cancelled while an EV charging session is actively energizing.
+   */
+  function evaluateActiveEvCancellationSettlement(params) {
+    const p = params || {};
+    const session = p.session;
+    if (!session) return { ok: false, code: 'EV_SESSION_NOT_FOUND' };
+    const lockedCostArs = Math.max(0, Math.round(Number(session.lockedEstimatedCostArs || 0)));
+    const lockedRateArs = Math.max(0, Number(session.lockedPricePerKwhArs || 0));
+    const estKwh = Math.max(0.1, Number(session.estimatedKwh || 0.1));
+    const deliveredKwh = p.deliveredKwh != null
+      ? Math.max(0, Number(Number(p.deliveredKwh).toFixed(1)))
+      : Number((estKwh * 0.35).toFixed(1));
+    const deliveredMinutes = p.deliveredMinutes != null
+      ? Math.max(1, Math.round(Number(p.deliveredMinutes)))
+      : Math.max(5, Math.round(Number(session.estimatedChargeMinutes || 30) * 0.35));
+    const proratedEvChargeArs = Math.min(lockedCostArs, Math.round(deliveredKwh * lockedRateArs));
+    const refundableEvArs = Math.max(0, lockedCostArs - proratedEvChargeArs);
+
+    return {
+      ok: true,
+      deliveredKwh: deliveredKwh,
+      deliveredMinutes: deliveredMinutes,
+      lockedEstimatedCostArs: lockedCostArs,
+      proratedEvChargeArs: proratedEvChargeArs,
+      refundableEvArs: refundableEvArs,
+      unplugVerificationRequired: true
+    };
+  }
+
   return {
     CHARGING_EFFICIENCY: CHARGING_EFFICIENCY,
     CONNECTION_BUFFER_MIN: CONNECTION_BUFFER_MIN,
     MIN_EV_STAY_MINUTES: MIN_EV_STAY_MINUTES,
+    WASH_EV_HANDOVER_BUFFER_MIN: WASH_EV_HANDOVER_BUFFER_MIN,
     EV_SESSION_TRANSITIONS: EV_SESSION_TRANSITIONS,
     intervalsOverlap: intervalsOverlap,
     addMinutesIsoBA: addMinutesIsoBA,
@@ -294,6 +371,8 @@
     estimateEvCharging: estimateEvCharging,
     evaluateChargerEligibility: evaluateChargerEligibility,
     deriveChargerLiveStatus: deriveChargerLiveStatus,
-    computeEvMetrics: computeEvMetrics
+    computeEvMetrics: computeEvMetrics,
+    evaluateWashEvSequentialSafety: evaluateWashEvSequentialSafety,
+    evaluateActiveEvCancellationSettlement: evaluateActiveEvCancellationSettlement
   };
 }));
