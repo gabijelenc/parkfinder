@@ -114,8 +114,15 @@ BEGIN
   IF v_comm_count <> 8 OR v_comm_spaces <> 725 OR v_qa_count <> 3 OR v_qa_spaces <> 4 THEN
     RAISE EXCEPTION 'DB-T03 FAILED: commercial=%/% qa=%/%', v_comm_count, v_comm_spaces, v_qa_count, v_qa_spaces;
   END IF;
-  IF (SELECT COUNT(*) FROM public.parking_spaces ps JOIN public.parking_facilities f ON f.id = ps.facility_id WHERE f.is_qa = false AND ps.is_active) <> 725 THEN
-    RAISE EXCEPTION 'DB-T03 FAILED: physical commercial parking_spaces count <> 725';
+  IF EXISTS (
+    SELECT 1 FROM public.parking_facilities f
+    WHERE f.is_active AND (
+      f.total_capacity IS DISTINCT FROM f.total_spaces OR
+      f.total_spaces <> (SELECT count(*) FROM public.parking_spaces s
+                          WHERE s.facility_id = f.id AND s.is_active)
+    )
+  ) THEN
+    RAISE EXCEPTION 'DB-T03 FAILED: per-facility capacity and active physical inventory differ';
   END IF;
   INSERT INTO pg_temp.pf_db_test_results(test_id, category, status, detail)
   VALUES ('DB-T03', 'Seed Integrity', 'PASS', '8 commercial garages (725 physical spaces) + 3 isolated QA facilities (4 spaces)');

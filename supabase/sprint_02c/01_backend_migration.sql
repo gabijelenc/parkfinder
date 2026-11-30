@@ -34,7 +34,8 @@ CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 -- 2.1 parking_facilities: add capacity, QA separation, provenance & media metadata
 ALTER TABLE public.parking_facilities
-  ADD COLUMN IF NOT EXISTS total_spaces integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS total_spaces integer,
+  ADD COLUMN IF NOT EXISTS total_capacity integer,
   ADD COLUMN IF NOT EXISTS is_qa boolean NOT NULL DEFAULT false,
   ADD COLUMN IF NOT EXISTS data_provenance text NOT NULL DEFAULT 'synthetic_demo',
   ADD COLUMN IF NOT EXISTS rating_score numeric(3,2),
@@ -42,6 +43,18 @@ ALTER TABLE public.parking_facilities
   ADD COLUMN IF NOT EXISTS main_image text,
   ADD COLUMN IF NOT EXISTS gallery_json jsonb NOT NULL DEFAULT '[]'::jsonb,
   ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();
+
+-- PF-D17. Keep the legacy writable column used by the seed. On upgrades,
+-- initialize a missing capacity from its populated counterpart.
+UPDATE public.parking_facilities
+SET total_spaces = COALESCE(total_spaces, total_capacity, 0),
+    total_capacity = COALESCE(total_capacity, total_spaces, 0)
+WHERE total_spaces IS NULL OR total_capacity IS NULL;
+
+ALTER TABLE public.parking_facilities
+  ALTER COLUMN total_spaces SET DEFAULT 0,
+  ALTER COLUMN total_spaces SET NOT NULL,
+  ALTER COLUMN total_capacity SET NOT NULL;
 
 DO $$
 BEGIN

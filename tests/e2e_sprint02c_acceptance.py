@@ -5,7 +5,7 @@ Verifies all Sprint 2C UI & Backend Integration workflows across multiple users 
   - S2C-E01: Anonymous browsing works without login; Reserve prompts real Auth modal; offline never fakes login
   - S2C-E02: Registration, sign-in, profile editing, role display & sign-out
   - S2C-E03: Vehicle CRUD (add, edit, set default, delete unused, block delete with historical booking snapshot)
-  - S2C-E04: Centralized Hold Checkout (10-min live timer, authoritative quote, payment choice + MP Sprint 2D stub, confirm, .ics & Share)
+  - S2C-E04: Centralized Hold Checkout (10-min live timer, authoritative quote, pay at garage, inactive Mercado Pago, confirm, .ics & Share)
   - S2C-E05: Hold Expiration (HOLD_EXPIRED) blocks late confirm & allows clean re-hold without overbooking
   - S2C-E06: My Bookings tabs (All/Active/Upcoming/Completed/Cancelled), no auto-completed, Event History, Extension (preview+confirm), Cancel
   - S2C-E07: Cross-device persistence (User A Device 1 -> fresh Device 2) & Multi-user isolation (User B sees 0 of User A data)
@@ -49,6 +49,7 @@ class SharedMockSupabaseState:
         self.notif_prefs = {} # uid -> dict(kind -> bool)
         self.notifications = {} # uid -> list(dict)
         self.bookings = {}    # bid -> dict
+        self.extension_quotes = {}
         self.seq = 100
 
     def ensure_user(self, email, password, full_name=""):
@@ -334,27 +335,67 @@ class TestHttpHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(200, {"data": {"ok": True, "code": "OK", "booking": b}, "error": None})
                 return
 
-            if fn == "pf_prepare_mp_checkout_stub":
-                self._send_json(200, {"data": {"ok": False, "code": "MERCADO_PAGO_NOT_ACTIVATED_SPRINT_2D", "message": "Mercado Pago Checkout Pro scheduled for Sprint 2D (test only).", "preparedContract": {"clientCanApprove": False, "isTest": True}}, "error": None})
-                return
-
             if fn == "pf_preview_booking_extension":
                 b = BACKEND.bookings.get(args["p_booking_id"])
                 if not b or b["userId"] != uid:
                     self._send_json(200, {"data": {"ok": False, "code": "BOOKING_NOT_FOUND"}, "error": None})
                     return
-                self._send_json(200, {"data": {"ok": True, "code": "OK", "proposedEndsAt": args["p_new_ends_at"], "incrementalAmount": 6500, "newTotalAmount": b["totalAmount"] + 6500}, "error": None})
+                quote_id = str(uuid.uuid4())
+                quote = {
+                    "quoteId": quote_id,
+                    "quoteExpiresAt": (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat(),
+                    "bookingId": b["id"],
+                    "currentEndsAt": b["endsAt"],
+                    "currentTotalAmount": b["totalAmount"],
+                    "currency": b["currency"],
+                    "proposedEndsAt": args["p_new_ends_at"],
+                    "incrementalAmount": 6500,
+                    "newTotalAmount": b["totalAmount"] + 6500,
+                }
+                BACKEND.extension_quotes[quote_id] = {
+                    "booking_id": b["id"], "user_id": uid, "current_ends_at": b["endsAt"],
+                    "current_total": b["totalAmount"], "offer": quote, "applied": None,
+                }
+                self._send_json(200, {"data": {"ok": True, "code": "OK", **quote}, "error": None})
                 return
 
             if fn == "pf_extend_booking":
-                b = BACKEND.bookings.get(args["p_booking_id"])
-                if not b or b["userId"] != uid:
-                    self._send_json(200, {"data": {"ok": False, "code": "BOOKING_NOT_FOUND"}, "error": None})
+                if set(args) == {"p_booking_id", "p_new_ends_at"}:
+                    code = "CLIENT_UPDATE_REQUIRED" if uid else "AUTH_REQUIRED"
+                    self._send_json(200, {"data": {"ok": False, "code": code}, "error": None})
                     return
-                b["endsAt"] = args["p_new_ends_at"]
-                b["totalAmount"] = b["totalAmount"] + 6500
-                b["events"].append({"id": str(uuid.uuid4()), "eventType": "extended", "createdAt": datetime.now(timezone.utc).isoformat(), "details": {"incremental_amount": 6500}})
-                self._send_json(200, {"data": {"ok": True, "code": "OK", "incrementalAmount": 6500, "totalAmount": b["totalAmount"]}, "error": None})
+                if set(args) != {"p_booking_id", "p_quote_id"}:
+                    self._send_json(200, {"data": None, "error": {"code": "PGRST202"}})
+                    return
+                if not uid:
+                    self._send_json(200, {"data": {"ok": False, "code": "AUTH_REQUIRED"}, "error": None})
+                    return
+                quote = BACKEND.extension_quotes.get(args["p_quote_id"])
+                if not quote or (quote["booking_id"], quote["user_id"]) != (args["p_booking_id"], uid):
+                    self._send_json(200, {"data": {"ok": False, "code": "QUOTE_NOT_FOUND"}, "error": None})
+                    return
+                if quote["applied"]:
+                    self._send_json(200, {"data": {**quote["applied"], "idempotentReplay": True}, "error": None})
+                    return
+                offer = quote["offer"]
+                if datetime.fromisoformat(offer["quoteExpiresAt"]) <= datetime.now(timezone.utc):
+                    self._send_json(200, {"data": {"ok": False, "code": "QUOTE_EXPIRED"}, "error": None})
+                    return
+                b = BACKEND.bookings[quote["booking_id"]]
+                if (b["endsAt"], b["totalAmount"]) != (quote["current_ends_at"], quote["current_total"]):
+                    self._send_json(200, {"data": {"ok": False, "code": "QUOTE_STALE"}, "error": None})
+                    return
+                b["endsAt"] = offer["proposedEndsAt"]
+                b["totalAmount"] = offer["newTotalAmount"]
+                b["events"].append({
+                    "id": str(uuid.uuid4()), "eventType": "extended", "createdAt": datetime.now(timezone.utc).isoformat(),
+                    "details": {"quote_id": offer["quoteId"], "incremental_amount": offer["incrementalAmount"]},
+                })
+                quote["applied"] = {
+                    "ok": True, "code": "OK", "quoteId": offer["quoteId"], "bookingId": b["id"],
+                    "endsAt": b["endsAt"], "incrementalAmount": offer["incrementalAmount"], "totalAmount": b["totalAmount"],
+                }
+                self._send_json(200, {"data": quote["applied"], "error": None})
                 return
 
             if fn == "pf_cancel_booking":
@@ -382,7 +423,13 @@ class TestHttpHandler(http.server.SimpleHTTPRequestHandler):
                         "bookedEstimatedArs": sum(b["totalAmount"] for b in own),
                         "activeOrConfirmedCount": len(own),
                         "bookedEstimatedHours": len(own) * 2,
-                        "actualParkedHours": 0
+                        "amountPendingArs": sum(b["totalAmount"] for b in own if b["paymentStatus"] == "pending"),
+                        "simulatedPaidArs": 0,
+                        "externallyApprovedArs": 0,
+                        "simulatedReversedArs": 0,
+                        "simulatedRetainedArs": 0,
+                        "unreconciledDemoCancelledArs": 0,
+                        "actualParkedHours": None
                     },
                     "frequentGarages": [{"facilityName": "Garage Puerto Madero", "visits": len(own), "totalArs": sum(b["totalAmount"] for b in own)}] if own else []
                 }, "error": None})
@@ -491,7 +538,7 @@ def run_suite():
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(
-                executable_path="/usr/bin/google-chrome",
+                executable_path=os.environ.get("PF_CHROMIUM_PATH", "/usr/bin/google-chrome"),
                 headless=True,
                 args=["--no-sandbox", "--disable-gpu"]
             )
@@ -501,10 +548,12 @@ def run_suite():
                     viewport={"width": viewport[0], "height": viewport[1]},
                     device_scale_factor=dpr,
                     is_mobile=is_mobile,
-                    has_touch=is_mobile
+                    has_touch=is_mobile,
+                    service_workers="block",
                 )
+                local_origin = url.removesuffix("/index.html") + "/"
+                ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(local_origin) else route.abort())
                 pg = ctx.new_page()
-                pg.route("**/*", lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1") else route.abort())
                 pg.on("pageerror", lambda err: console_errors.append(str(err)))
                 pg.goto(url, wait_until="domcontentloaded")
                 pg.wait_for_selector("#resultsList .card", timeout=5000)
@@ -560,7 +609,7 @@ def run_suite():
                 assert "Gabi Driver A" in page.locator("#profileModal").inner_text()
                 assert "driver" in page.locator("#profileModal").inner_text().lower()
                 page.fill("#profPhone", "+54 9 11 5555-0101")
-                page.select_option("#profDefaultPay", "mercado_pago")
+                page.select_option("#profDefaultPay", "pay_at_garage")
                 page.click("#saveProfileBtn")
                 page.wait_for_timeout(180)
                 page.screenshot(path=str(SCREENSHOT_DIR / "s2c_02_profile_account_light.png"))
@@ -604,7 +653,7 @@ def run_suite():
 
             record("S2C-E03", "Vehicle CRUD (create, multi-vehicle, delete unused)", s2c_e03)
 
-            # S2C-E04: Centralized Hold Checkout (live countdown timer, server quote, MP Sprint 2D prep, confirm, .ics/Share)
+            # S2C-E04: Centralized Hold Checkout (live timer, pay at garage, inactive Mercado Pago, .ics/Share)
             def s2c_e04():
                 page.locator('.card[data-garage="garage-puerto-madero"] .btn-reserve').click()
                 page.wait_for_selector("#reserveModal.show")
@@ -612,13 +661,10 @@ def run_suite():
                 timer_txt = page.locator("#holdTimerValue").inner_text().strip()
                 assert ":" in timer_txt and timer_txt != "00:00", f"Bad hold timer: {timer_txt}"
                 assert "Supabase" in page.locator("#reserveModal").inner_text()
-                # Select Mercado Pago prep option and test Sprint 2D contract stub notice
-                page.locator('input[name="checkoutPayMethod"][value="mercado_pago"]').check()
-                page.wait_for_selector("#mpContractStubBtn")
+                assert page.locator('input[name="checkoutPayMethod"][value="pay_at_garage"]').is_checked()
+                assert page.locator('input[name="checkoutPayMethod"][value="mercado_pago"], #mpContractStubBtn').count() == 0
+                assert "pendiente de activación en Sprint 2D" in page.locator("#reserveModal").inner_text()
                 page.screenshot(path=str(SCREENSHOT_DIR / "s2c_04_checkout_hold_light.png"))
-                page.click("#mpContractStubBtn")
-                page.wait_for_timeout(150)
-                assert "sprint 2d" in page.locator("#toast").inner_text().lower()
 
                 # Confirm booking via server RPC
                 page.click("#reserveConfirmBtn")
@@ -639,7 +685,7 @@ def run_suite():
                 page.click('#profileModal [data-close="profileModal"]')
                 return f"holdTimer={timer_txt}, confirmed={bid}, ics+share=visible, fkDeleteBlocked=True"
 
-            record("S2C-E04", "Centralized Hold Checkout, live timer, MP Sprint 2D stub, confirm & FK vehicle guard", s2c_e04)
+            record("S2C-E04", "Centralized Hold Checkout, live timer, inactive Mercado Pago, confirm & FK vehicle guard", s2c_e04)
 
             # S2C-E05: Hold Expiration blocks late confirmation without overbooking
             def s2c_e05():
@@ -676,6 +722,7 @@ def run_suite():
                 page.locator("#bookingsModal [data-extend-booking]").first.click()
                 page.wait_for_selector("#extendModal.show")
                 page.wait_for_selector("#extendIncAmount", timeout=4000)
+                assert "Cotización válida hasta" in page.locator("#extendModal").inner_text()
                 inc_txt = page.locator("#extendIncAmount").inner_text()
                 new_tot = page.locator("#extendNewTotal").inner_text()
                 page.screenshot(path=str(SCREENSHOT_DIR / "s2c_05_extend_booking_light.png"))
@@ -683,6 +730,15 @@ def run_suite():
                 page.wait_for_selector("#extendModal.show", state="detached", timeout=4000)
                 page.wait_for_timeout(200)
                 assert "19.500" in page.locator("#bookingsModal").inner_text() or "19,500" in page.locator("#bookingsModal").inner_text()
+
+                applied_quotes = [q for q in BACKEND.extension_quotes.values() if q["applied"]]
+                assert len(applied_quotes) == 1
+                applied = applied_quotes[0]
+                booking = BACKEND.bookings[applied["booking_id"]]
+                assert booking["endsAt"] == applied["offer"]["proposedEndsAt"]
+                assert booking["totalAmount"] == applied["offer"]["newTotalAmount"]
+                extended_events = [e for e in booking["events"] if e["eventType"] == "extended"]
+                assert [e["details"]["quote_id"] for e in extended_events] == [applied["offer"]["quoteId"]]
 
                 # Capture Bookings modal in Dark mode for visual review
                 page.evaluate("window.ParkFinderApp.setTheme('dark')")
@@ -769,11 +825,13 @@ def run_suite():
 
                 page.click('[data-prof-tab="analytics"]')
                 page.wait_for_timeout(200)
-                assert page.locator(".analytics-kpi").count() == 4
+                kpis = page.locator(".analytics-kpi")
+                for label in ("Revertido simulado (demo)", "Penalidad retenida (demo)", "Demo pendiente de conciliación"):
+                    assert "No disponible" not in kpis.filter(has_text=label).inner_text()
                 csv_out = page.evaluate("window.ParkFinderApp.exportBookingsCsv()")
                 assert "booking_code,status,garage" in csv_out and "PF-2026-SB" in csv_out
                 page.click('#profileModal [data-close="profileModal"]')
-                return "notifToggles=6(synced), analyticsKpis=4, csvExported=OK"
+                return "notifToggles=6(synced), demoAnalyticsKpis=available, csvExported=OK"
 
             record("S2C-E09", "Notification preferences sync (6 kinds) + Personal Analytics & CSV export", s2c_e09)
 
