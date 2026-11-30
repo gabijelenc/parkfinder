@@ -28,3 +28,8 @@ La sesión actual no expone herramientas MCP de Supabase (la detección devolvi�
 Diagnóstico por mensajes: `email rate limit exceeded` concuerda con el límite de envío del proveedor integrado de Supabase, que la documentación oficial describe como 2 emails por hora en el proyecto; sin leer configuración/logs del proyecto esto no identifica la causa específica ni prueba el estado de un usuario. `Invalid login credentials` es deliberadamente ambiguo entre cuenta inexistente, contraseña/grant incorrecto o identidad sólo social. No se reintentó signup. Procedimiento mínimo si se necesita una cuenta nueva: en Supabase Dashboard del proyecto, Authentication → Users → Add user → Create new user (no Invite), usar email sintético y marcar Auto Confirm User; ingresar la contraseña directamente allí, de forma privada. La migración `20261126000200_auth_user_trigger.sql` del repositorio espera crear el perfil y rol `driver` al insertarse el usuario en Auth. Confirmar ambos en UI antes de login. No cambiar el ajuste global de confirmación ni configurar SMTP pagado.
 
 La validación autenticada previamente aprobada permanece documentada; aislamiento entre dos usuarios, inspección de logs/configuración Auth y verificación fresca de existencia/proveedor quedan pendientes. PR #2 continúa sin fusionar.
+
+
+## QA autenticado del 29/11/2026
+
+Pasaron persistencia, cambio entre dos cuentas driver sin exposición de vehículos ni reservas, extensión aceptada y recuperación del cupo 149→150 al cancelar. Cero errores o advertencias de consola observados. Conciliación directa del backend pendiente por falta de MCP Supabase. Ver [resultados](02_trabajo/sprint_02c1/qa_final/resultados.md).
