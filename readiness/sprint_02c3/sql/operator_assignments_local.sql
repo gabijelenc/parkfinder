@@ -1,0 +1,10 @@
+BEGIN;
+SELECT pf_consolidation.assert_lab();
+INSERT INTO public.user_roles(user_id,role) VALUES ('66f13bf7-895e-5d1c-970d-f110d7af9a7d','operator') ON CONFLICT DO NOTHING;
+DELETE FROM public.user_roles WHERE user_id='66f13bf7-895e-5d1c-970d-f110d7af9a7d' AND role='driver';
+INSERT INTO public.operator_assignments(user_id,facility_id) VALUES ('66f13bf7-895e-5d1c-970d-f110d7af9a7d','9277bbf9-ff44-55d9-90cd-d0f05e6c51ad') ON CONFLICT DO NOTHING;
+INSERT INTO public.user_roles(user_id,role) VALUES ('67f400be-01bf-5835-9c94-d3e76be4b52f','operator') ON CONFLICT DO NOTHING;
+DELETE FROM public.user_roles WHERE user_id='67f400be-01bf-5835-9c94-d3e76be4b52f' AND role='driver';
+INSERT INTO public.operator_assignments(user_id,facility_id) VALUES ('67f400be-01bf-5835-9c94-d3e76be4b52f','b307cb52-3d67-5263-b54a-45f45d34d521') ON CONFLICT DO NOTHING;
+INSERT INTO audit_logs(action,entity_type,details) VALUES('beta.operator.provision','synthetic_batch','{"operators":2,"source":"local_Admin_and_owner_SQL"}');
+COMMIT;

@@ -1,3 +1,4 @@
+if (window.ParkFinderRuntime && window.ParkFinderRuntime.isAcademic) {
 document.addEventListener('DOMContentLoaded', function () {
 (function () {
   let currentSession = JSON.parse(sessionStorage.getItem('parkfinder.academic.session') || 'null');
@@ -94,3 +95,5 @@ document.addEventListener('DOMContentLoaded', function () {
   return window.ParkFinderApp.setSupabaseClientOverride(mockClient, 'supabase');
 })();
 });
+
+}

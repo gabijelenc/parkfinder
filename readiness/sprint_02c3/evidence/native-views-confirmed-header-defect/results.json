@@ -1,0 +1,46 @@
+[
+  {
+    "id": "S3-VIEW-1440-es-light",
+    "result": "PASS",
+    "observed": {
+      "driver_operator_services_overflow": 0,
+      "public_cards": 68,
+      "bookable": 58,
+      "no_route_interceptors": true,
+      "CSP_bypass": false
+    }
+  },
+  {
+    "id": "S3-VIEW-1440-es-dark",
+    "result": "PASS",
+    "observed": {
+      "driver_operator_services_overflow": 0,
+      "public_cards": 68,
+      "bookable": 58,
+      "no_route_interceptors": true,
+      "CSP_bypass": false
+    }
+  },
+  {
+    "id": "S3-VIEW-1440-en-light",
+    "result": "PASS",
+    "observed": {
+      "driver_operator_services_overflow": 0,
+      "public_cards": 68,
+      "bookable": 58,
+      "no_route_interceptors": true,
+      "CSP_bypass": false
+    }
+  },
+  {
+    "id": "S3-VIEW-1440-en-dark",
+    "result": "PASS",
+    "observed": {
+      "driver_operator_services_overflow": 0,
+      "public_cards": 68,
+      "bookable": 58,
+      "no_route_interceptors": true,
+      "CSP_bypass": false
+    }
+  }
+]

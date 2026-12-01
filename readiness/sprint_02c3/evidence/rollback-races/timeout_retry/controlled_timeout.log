@@ -1,0 +1,6 @@
+
+
+
+ERROR:  canceling statement due to lock timeout
+CONTEXT:  SQL statement "LOCK TABLE public.booking_extension_quotes IN ACCESS EXCLUSIVE MODE"
+PL/pgSQL function inline_code_block line 4 at EXECUTE

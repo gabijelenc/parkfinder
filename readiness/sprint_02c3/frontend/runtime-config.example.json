@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "mode": "ONLINE_BETA",
+  "backendUrl": "http://127.0.0.1:3313/api",
+  "publishableKey": "<OWNER_SUPPLIED_PUBLIC_ANON_KEY>"
+}

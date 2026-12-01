@@ -1,0 +1,32 @@
+[
+  {
+    "id": "3d7ede04-43d2-5e29-95f3-5f7a6fabc190",
+    "email": "s03-after1-0@example.invalid",
+    "purpose": "provisioning compensation QA",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "e001cd9f-1f7d-5e6c-acaf-1ab36eae4bde",
+    "email": "s03-after1-1@example.invalid",
+    "purpose": "provisioning compensation QA",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "bece6d6a-82e4-5698-aa68-425977365a91",
+    "email": "s03-after1-2@example.invalid",
+    "purpose": "provisioning compensation QA",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  }
+]

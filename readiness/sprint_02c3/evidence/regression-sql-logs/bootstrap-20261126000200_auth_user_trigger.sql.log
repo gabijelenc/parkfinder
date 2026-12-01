@@ -1,0 +1,2 @@
+
+NOTICE:  trigger "on_auth_user_created" for relation "auth.users" does not exist, skipping

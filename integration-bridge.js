@@ -1,3 +1,4 @@
+if (window.ParkFinderRuntime && window.ParkFinderRuntime.isAcademic) {
 /* Academic integration. V2 parking/operator writes use local PostgreSQL.
    Service/EV rules and identity selection remain explicit simulations. */
 (function () {
@@ -344,3 +345,5 @@
     observer.observe(document.getElementById('bookingsModal'),{childList:true,subtree:true});
   }
 })();
+
+}

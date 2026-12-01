@@ -1,0 +1,118 @@
+{
+  "RLS": [
+    {
+      "table": "user_roles",
+      "enabled": true
+    },
+    {
+      "table": "parking_facilities",
+      "enabled": true
+    },
+    {
+      "table": "favorite_garages",
+      "enabled": true
+    },
+    {
+      "table": "parking_spaces",
+      "enabled": true
+    },
+    {
+      "table": "bookings",
+      "enabled": true
+    },
+    {
+      "table": "reviews",
+      "enabled": true
+    },
+    {
+      "table": "pricing_rules",
+      "enabled": true
+    },
+    {
+      "table": "booking_access_tokens",
+      "enabled": true
+    },
+    {
+      "table": "notification_preferences",
+      "enabled": true
+    },
+    {
+      "table": "audit_logs",
+      "enabled": true
+    },
+    {
+      "table": "booking_events",
+      "enabled": true
+    },
+    {
+      "table": "notifications",
+      "enabled": true
+    },
+    {
+      "table": "parking_owners",
+      "enabled": true
+    },
+    {
+      "table": "operator_assignments",
+      "enabled": true
+    },
+    {
+      "table": "vehicles",
+      "enabled": true
+    },
+    {
+      "table": "favorite_destinations",
+      "enabled": true
+    },
+    {
+      "table": "parking_amenities",
+      "enabled": true
+    },
+    {
+      "table": "operating_hours",
+      "enabled": true
+    },
+    {
+      "table": "facility_vehicle_types",
+      "enabled": true
+    },
+    {
+      "table": "profiles",
+      "enabled": true
+    },
+    {
+      "table": "payment_events",
+      "enabled": true
+    },
+    {
+      "table": "system_settings",
+      "enabled": true
+    },
+    {
+      "table": "payments",
+      "enabled": true
+    },
+    {
+      "table": "booking_extension_quotes",
+      "enabled": true
+    }
+  ],
+  "counts": {
+    "qa": 3,
+    "hours": 497,
+    "public": 68,
+    "spaces": 4629,
+    "bookings": 2293,
+    "payments": 2293,
+    "amenities": 426,
+    "facilities": 71,
+    "vehicle_associations": 211
+  },
+  "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "migration09": false,
+  "system_identifier": "7714150324554174508",
+  "capacity_mismatches": 0,
+  "cancel_definition_md5": "a9e67195de106ebb485e5ce313010d76",
+  "unvalidated_constraints": 0,
+  "main_cancel_pre09_exact": true
+}

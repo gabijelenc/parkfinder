@@ -1,0 +1,30 @@
+[
+  {
+    "name": "ParkFinder-Sprint-02C2-Consolidation-751bee6.zip",
+    "sha256": "4af5a9687344bde56ec48cf3f609083c65e6d4c29e3766ddb7bcd8493c59e3d5",
+    "size": 50249235,
+    "CRC": "PASS",
+    "entries": 239
+  },
+  {
+    "name": "ParkFinder-Sprint-02C2-Antigravity-QA-751bee6.zip",
+    "sha256": "584537ca91e06c60ba27e1b303c14de6a998c3c948905a276184cf32eac30cf2",
+    "size": 806211,
+    "CRC": "PASS",
+    "entries": 54
+  },
+  {
+    "name": "ParkFinder-CABA-60-b91e1d0.zip",
+    "sha256": "e8fa3d2807e29970fb7c993eb145602eb5f407daa764c88f07c720c72e59d831",
+    "size": 4103852,
+    "CRC": "PASS",
+    "entries": 136
+  },
+  {
+    "name": "ParkFinder_plan_consolidacion_CABA.zip",
+    "sha256": "3be1e5bb069eba8ff6fc37040019ae8411d43dffd89d06dd01d265af566634b4",
+    "size": 480517,
+    "CRC": "PASS",
+    "entries": 6
+  }
+]

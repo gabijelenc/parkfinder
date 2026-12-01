@@ -1,0 +1,968 @@
+# ParkFinder — Sprint 2C.3
+## Final Online Beta Readiness
+**Engineering Execution Brief v1.0**
+
+### 1. Rol y objetivo
+
+Actuá como Senior Full Stack Engineer, Supabase/PostgreSQL Engineer, Application Security Engineer y QA Automation Engineer de ParkFinder.
+
+Tu misión es resolver los bloqueos técnicos identificados durante la aceptación independiente del Sprint 2C.2 y preparar un candidato reproducible para la futura publicación de la beta académica multiusuario.
+
+Este sprint no es un rediseño del producto.
+
+El objetivo final es que los integrantes del equipo MBA puedan acceder a ParkFinder desde una URL independiente de Cloudflare, utilizando una única base sintética Supabase compartida.
+
+La ejecución autorizada en este encargo es exclusivamente local.
+
+Trabajá en español y prepará los informes técnicos y la evidencia académica en inglés.
+
+### 2. Fuentes oficiales
+
+Repositorio:
+
+https://github.com/gabijelenc/parkfinder
+
+Carpeta maestra:
+
+https://drive.google.com/drive/folders/1xYjSxLXYtMa2hsu6OQNe441mgX8B4iOc
+
+Current Project Status:
+
+https://docs.google.com/document/d/1O57VXyRWz3zn1ugj_OoZ5NvuutPJwqh_fJPYa8GJxRY/edit
+
+Iteration & Decision Log:
+
+https://docs.google.com/document/d/1Fi0D9XYmlp2X3ojgegGB-o049bTAM6ggM5mxmiA-3JQ/edit
+
+QA Handoff:
+
+https://docs.google.com/document/d/1u66Jps3creKR8hAAUYC01eK0GWOEFDIgHDa2b2B8PMA/edit
+
+Candidato Codex Sprint 2C.2:
+
+`751bee6e4781d9c7e71c01dd6c9260e1ae553393`
+
+Paquete:
+
+https://drive.google.com/file/d/1JPUrxNZ_-Ijfcsr10xsYxE99gRrBNsja/view
+
+SHA256:
+
+`4af5a9687344bde56ec48cf3f609083c65e6d4c29e3766ddb7bcd8493c59e3d5`
+
+QA independiente Antigravity:
+
+https://drive.google.com/file/d/1B4AdvN0DKhws2iDOHyoPGh3Q2kqJps2X/view
+
+SHA256:
+
+`584537ca91e06c60ba27e1b303c14de6a998c3c948905a276184cf32eac30cf2`
+
+Informe independiente:
+
+https://drive.google.com/file/d/1-agqD6oCCYt31YRXXi9rp6M89uJeZS3o/view
+
+Resumen ejecutivo:
+
+https://drive.google.com/file/d/104S6GR7GHBpJztpEEzttyMZuSQmQaiYM/view
+
+Nueva evidencia de conciliación C04 recuperada directamente del cloud por ChatGPT en modo lectura:
+
+https://docs.google.com/document/d/19tEB7VTf_EwQC9h4UMxpHUGaMwOMnu8SiSyx2m3ramM/edit
+
+Leé todas las fuentes antes de modificar código.
+
+Verificá SHA256, CRC, manifiestos y procedencia.
+
+### 3. Restricciones absolutas
+
+PROHIBIDO:
+
+- Ejecutar escrituras sobre Supabase cloud.
+- Ejecutar migraciones remotas.
+- Ejecutar supabase db push.
+- Invocar RPC de negocio remotas.
+- Crear, eliminar o duplicar proyectos Supabase cloud.
+- Ejecutar resets sobre entornos existentes.
+- Hacer git push.
+- Hacer merge.
+- Crear o modificar pull requests.
+- Desplegar en Cloudflare.
+- Crear una URL pública.
+- Acceder al backup cifrado o a su clave privada sin autorización específica.
+- Modificar los candidatos congelados.
+- Utilizar credenciales reales.
+- Exponer service_role, secret keys, JWT privados o contraseñas.
+- Desactivar RLS o constraints.
+- Activar Mercado Pago.
+- Implementar hardware real.
+- Ampliar el alcance comercial.
+- Eludir restricciones corporativas de Docker o virtualización.
+
+Podés realizar commits exclusivamente locales.
+
+El proyecto cloud qerrmfdpxbjwmeprwrbc es una referencia documental, no un destino de ejecución.
+
+El dictamen remoto debe permanecer NO-GO durante todo este sprint.
+
+### 4. Preservación de candidatos
+
+Preservá íntegramente:
+
+- Sprint 2C.2: 751bee6e4781d9c7e71c01dd6c9260e1ae553393.
+- Beta académica: 29091b5a2ec105edc6d36ad7c8f47b2c011641a9.
+- Fallback: 62c1c2dc451e89ca907a79e6ef9e1830a2aba228.
+- Dataset CABA: b91e1d0696442fd4af5720c7021ad4d41ab48504.
+
+Construí el nuevo candidato a partir del SHA 751bee6.
+
+Rama local sugerida:
+
+`feature/sprint-02c3-online-beta-readiness`
+
+Laboratorio sugerido:
+
+`pf-s02c3-online-beta`
+
+Registrá:
+
+- SHA inicial.
+- Worktrees.
+- Estado Git.
+- Hashes de archivos originales.
+- Identidad de base.
+- Contenedores, redes y volúmenes.
+- Versiones de PostgreSQL, GoTrue y PostgREST.
+
+No reutilices volúmenes de candidatos anteriores.
+
+### 5. Baseline funcional obligatorio
+
+El candidato debe preservar:
+
+- 71 cocheras.
+- 68 públicas.
+- 3 QA.
+- 4.629 plazas.
+- 497 horarios.
+- 426 amenities.
+- 211 asociaciones de tipos de vehículos.
+- 2.262 reservas nuevas de ocupación.
+- Cinco reservas históricas sintéticas.
+- 2.267 reservas y pagos en una reconstrucción limpia, antes de operaciones adicionales de QA.
+
+Ventana de referencia:
+
+07/12/2026, 12:00–14:00 ART.
+
+Resultado esperado con criterios de búsqueda equivalentes:
+
+- 10 cocheras completas.
+- 40 parciales.
+- 10 vacías.
+- 68 públicas.
+- 58 elegibles.
+- Cero cocheras QA expuestas al usuario público por el flujo online.
+
+No regeneres el dataset.
+
+No confundas históricos sintéticos del laboratorio con las filas históricas reales del cloud.
+
+### 6. WP01 — C04 Schema Equivalence Closure
+
+ChatGPT recuperó las definiciones exactas mediante pg_get_functiondef en una transacción BEGIN READ ONLY.
+
+La evidencia se encuentra en el documento C04 indicado en las fuentes.
+
+Contiene un registro JSON por función, con su definición UTF-8 codificada en Base64.
+
+Decodificá cada definición en un archivo binario independiente y verificá su MD5 original antes de utilizarla.
+
+No copies y pegues las definiciones desde texto visual si eso puede alterar sus bytes.
+
+**Función 1**
+
+`pf_calculate_quote_internal(uuid,timestamptz,timestamptz,text,uuid)`
+
+MD5 original cloud:
+
+`c3d38b1b2fcae4a00bd905b69469496b`
+
+MD5 normalizado LF:
+
+`287d6ec598227e72979c34eb5d73ec98`
+
+Caracteres CR observados: 167.
+
+Propietario: postgres.
+
+SECURITY DEFINER.
+
+search_path: pg_catalog, public.
+
+ACL: postgres EXECUTE exclusivamente.
+
+**Función 2**
+
+`pf_get_catalog_availability(timestamptz,timestamptz,text,numeric,boolean)`
+
+MD5 original cloud:
+
+`5e8da26f2d2caad588afca21be889af5`
+
+MD5 normalizado LF:
+
+`12527597ad618d5ac57e804a44f3ca1a`
+
+Caracteres CR observados: 191.
+
+Propietario: postgres.
+
+SECURITY DEFINER.
+
+search_path: pg_catalog, public.
+
+ACL: postgres, anon y authenticated EXECUTE.
+
+**Resultado preliminar:**
+
+Ambos MD5 normalizados coinciden con los MD5 del laboratorio informados por Antigravity.
+
+Verificá independientemente:
+
+1. Integridad del Base64 decodificado.
+2. MD5 original.
+3. Que todos los CR correspondan a secuencias CRLF.
+4. Igualdad byte a byte después de normalizar.
+5. Firmas y tipos de retorno.
+6. Configuración.
+7. ACL efectiva.
+8. Dependencias SQL.
+9. Comportamiento funcional.
+
+No crees una migración para modificar finales de línea.
+
+No reemplaces las funciones por una implementación simplificada.
+
+Si existe alguna diferencia adicional, documentala y mantené C04 abierto hasta resolverla.
+
+Prestá especial atención al parámetro p_include_qa de la función pública de catálogo. Verificá que usuarios anónimos o conductores online no puedan acceder a instalaciones exclusivamente QA mediante invocaciones directas manipuladas.
+
+No supongas que ocultarlas en el frontend constituye autorización suficiente.
+
+Preservá las definiciones recuperadas como evidencia inmutable y separá cualquier endurecimiento posterior en un delta explícito.
+
+Entregable:
+
+`C04_SCHEMA_EQUIVALENCE_CLOSURE.md`
+
+### 7. WP02 — DEF-S02C2-01: PostgreSQL Cold Boot
+
+Revisá lab.py y su comprobación de readiness.
+
+El defecto observado consiste en que pg_isready puede detectar temporalmente el socket de inicialización antes de que PostgreSQL termine su arranque.
+
+Implementá readiness TCP explícita mediante 127.0.0.1 o un mecanismo equivalente comprobado.
+
+Verificá:
+
+- Inicialización de volumen nuevo.
+- Finalización de initdb.
+- Aceptación de conexiones.
+- Consulta SQL efectiva.
+- Disponibilidad de schema antes de iniciar componentes dependientes.
+
+Ejecutá al menos cinco arranques limpios independientes.
+
+No utilices tiempos de espera arbitrarios como único control.
+
+Conservá logs completos.
+
+### 8. WP03 — DEF-S02C2-02: Internal DNS & API Readiness
+
+Corregí la inestabilidad de resolución interna detectada por Antigravity.
+
+Evaluá:
+
+- curl -4.
+- Resolución estable de servicios internos.
+- Health checks.
+- IPv4 del contenedor.
+- Readiness de PostgREST.
+- Readiness de GoTrue.
+
+No introduzcas conexiones externas ni elimines el aislamiento de red.
+
+No hardcodees IPs efímeras sin mecanismo de resolución seguro.
+
+Ejecutá al menos 30 solicitudes directas consecutivas distribuidas entre Auth, PostgREST y RPC de lectura.
+
+Registrá:
+
+- Errores DNS.
+- Errores HTTP.
+- Latencias.
+- Solicitudes efectuadas.
+- Reintentos.
+
+Resultado esperado: cero errores DNS en el conjunto ejecutado.
+
+No reintentes automáticamente escrituras cuyo resultado sea incierto.
+
+Diferenciá retry de conexión previa, retry de lectura e idempotencia de escritura.
+
+### 9. WP04 — DEF-S02C2-03: Concurrent Rollback Safety
+
+Este defecto es obligatorio para el release, aunque Antigravity lo clasificó P2.
+
+El script rollback_occupancy_local.sql bloquea bookings, pero no protege adecuadamente la aparición concurrente de booking_extension_quotes antes de una eliminación con ON DELETE CASCADE.
+
+Revisá todos los scripts inversos.
+
+Inventariá mediante catálogo PostgreSQL:
+
+- Todas las foreign keys entrantes.
+- Dependencias directas e indirectas.
+- ON DELETE CASCADE.
+- Triggers de eliminación.
+- Tablas hijas presentes y futuras.
+
+Diseñá una estrategia consistente de bloqueos, verificación de dependencias y eliminación dentro de la misma transacción.
+
+Utilizá un orden determinista de adquisición de locks.
+
+No elimines registros mediante cascadas no controladas.
+
+No confíes exclusivamente en una consulta previa realizada fuera de la transacción.
+
+Probá como mínimo:
+
+1. Dos sesiones: creación concurrente de cotización y rollback.
+2. Dos sesiones: nueva reserva y rollback de catálogo.
+3. Actividad financiera posterior.
+4. QR generado después del seed.
+5. Evento de auditoría posterior.
+6. Favorito o review posterior.
+7. Deadlock o lock timeout controlado.
+8. Reintento posterior al rechazo.
+
+Resultado esperado:
+
+- La operación concurrente legítima se preserva o falla de manera explícita y controlada.
+- No se pierde ninguna fila silenciosamente.
+- No existe eliminación parcial.
+- Los históricos permanecen intactos.
+
+Preservá la protección por manifiesto exacto del lote.
+
+Entregable:
+
+`CONCURRENT_ROLLBACK_SAFETY_REPORT.md`
+
+### 10. WP05 — DEF-S02C2-05: Auth Provisioning Compensation
+
+Revisá auth/provision.py.
+
+El problema es el aprovisionamiento secuencial de usuarios GoTrue sin compensación completa ante fallos intermedios.
+
+Implementá un journal durable de aprovisionamiento.
+
+Requisitos:
+
+- Identificador del lote.
+- Identidad sintética prevista.
+- Estado de la solicitud.
+- UUID retornado.
+- Fecha.
+- Usuario preexistente o creado por el lote.
+- Estado del profile.
+- Estado de roles y dependencias.
+- Resultado de reconciliación.
+
+Registrá inmediatamente cada creación confirmada.
+
+Contemplá el caso en que GoTrue complete la creación, pero el cliente pierda la respuesta antes de registrar el UUID.
+
+Antes de reintentar, reconciliá el estado mediante los mecanismos Admin soportados y exclusivamente locales.
+
+No elimines automáticamente usuarios que:
+
+- Existían antes del lote.
+- Tienen dependencias.
+- Tienen actividad posterior.
+- No pueden atribuirse inequívocamente al lote.
+
+Implementá compensación segura, dry-run y reconciliación auditada.
+
+Probá fallas después del primer, segundo y tercer usuario, incluyendo pérdida de respuesta HTTP y reinicio del proceso.
+
+Resultado esperado: ninguna identidad huérfana no registrada ni duplicación silenciosa.
+
+### 11. WP06 — C18: Operador multiusuario
+
+Implementá el contrato operativo mínimo necesario para la beta académica.
+
+No desarrolles una plataforma comercial completa de gestión de estacionamientos.
+
+Propuesta inicial:
+
+- Dos o tres operadores sintéticos.
+- Asignaciones explícitas a instalaciones específicas.
+- Conductores independientes.
+- Accesos segregados por rol.
+
+Utilizá los mecanismos existentes profiles, user_roles y operator_assignments.
+
+No copies indiscriminadamente las 62 asignaciones del laboratorio académico anterior.
+
+Prepará operaciones equivalentes a:
+
+- pf_operator_validate_qr.
+- pf_operator_check_in.
+- pf_operator_check_out.
+
+Los nombres definitivos deben adecuarse al contrato del repositorio.
+
+Requisitos de autorización:
+
+- Identidad obtenida del JWT verificado mediante auth.uid().
+- Rol autorizado comprobado en servidor.
+- Asignación vigente a la instalación.
+- Reserva perteneciente a dicha instalación.
+- Estado válido de reserva.
+- No confiar en facility_id, user_id o role proporcionado por el frontend.
+- No confiar en user_metadata editable.
+- Rechazo explícito para operadores ajenos.
+- Rechazo anónimo.
+
+Preferí SECURITY INVOKER cuando sea viable.
+
+Si una operación necesita SECURITY DEFINER, justificá el motivo, limitá su alcance, fijá search_path, calificá nombres de schema y restringí EXECUTE.
+
+Separá helpers privilegiados de los endpoints expuestos cuando corresponda.
+
+No concedas permisos directos amplios sobre bookings, payments o booking_access_tokens.
+
+Utilizá políticas o RPC de lectura que devuelvan exclusivamente la información necesaria para la operación de la cochera asignada.
+
+### 12. WP07 — QR Lifecycle & Access Control
+
+Preservá el contrato de generación, extensión, cancelación y revocación de QR existente.
+
+Revisá el modelo booking_access_tokens.
+
+El token deberá:
+
+- Ser opaco y no predecible.
+- No contener información personal innecesaria.
+- Estar asociado a una reserva.
+- Tener vencimiento.
+- Estar protegido mediante hash en persistencia.
+- No permitir validaciones de reservas ajenas.
+- No aparecer íntegro en logs o reportes.
+
+La validación de QR no deberá modificar el estado de reserva salvo que forme parte de una transición explícita y autorizada.
+
+Implementá check-in y check-out como transiciones atómicas.
+
+Definí claramente las reglas de consumo, reutilización y revocación para evitar bloquear una salida válida o permitir reingresos indebidos.
+
+Comprobá:
+
+- Reserva confirmada.
+- QR válido.
+- Check-in correcto.
+- Check-in repetido.
+- Check-out correcto.
+- Check-out repetido.
+- Reserva cancelada.
+- QR vencido.
+- QR revocado.
+- QR duplicado.
+- QR de otra instalación.
+- QR de otro conductor.
+- Operador sin asignación.
+- Operaciones concurrentes.
+- Liberación de disponibilidad según el contrato.
+- Auditoría.
+- Conciliación financiera.
+
+Probá el flujo desde dos sesiones reales independientes de navegador.
+
+Si el soporte existente permite escaneo por cámara, validalo como caso adicional.
+
+No incorpores una dependencia extensa de escaneo físico ni hardware como requisito bloqueante.
+
+Como alternativa, permití un mecanismo de ingreso del código o token con los mismos controles de autorización.
+
+No declares escaneo físico PASS si solamente utilizaste un código simulado.
+
+### 13. WP08 — DEF-S02C2-04: Native Frontend Integration
+
+Este es el principal trabajo necesario para habilitar la futura URL de Cloudflare.
+
+Separá explícitamente dos modos.
+
+**ACADEMIC_LOCAL**
+
+- Mantiene el bridge académico existente.
+- Mantiene sesiones y servicios simulados autorizados.
+- Conserva la experiencia de demo aprobada.
+- No se conecta al cloud.
+
+**ONLINE_BETA**
+
+- Utiliza el cliente Supabase nativo.
+- Autenticación real mediante GoTrue.
+- JWT auténticos.
+- PostgREST y RPC reales.
+- Estado de reservas autoritativo en SQL.
+- Operación multiusuario real.
+- No depende de /__mock_sb__/.
+- No depende de academic-session.js para falsificar identidad.
+- No utiliza mocks para operaciones críticas.
+
+Configuración pública de runtime:
+
+- URL del backend.
+- Publishable key o anon key compatible.
+- Modo de ejecución.
+- Feature flags permitidos.
+
+No incorporés service_role ni secretos al frontend.
+
+La configuración faltante, inválida o incompatible debe producir un error explícito.
+
+No realizar fallback silencioso de ONLINE_BETA hacia simulación.
+
+El modo online no debe poder habilitar funciones académicas privilegiadas mediante query parameters, localStorage o manipulación de flags.
+
+Durante este sprint ONLINE_BETA se probará exclusivamente contra GoTrue/PostgREST locales autorizados.
+
+No utilices la URL real qerrmfdpxbjwmeprwrbc.supabase.co como destino de pruebas.
+
+### 14. Experiencia de autenticación
+
+Implementá o adaptá:
+
+- Login.
+- Logout.
+- Recuperación de sesión.
+- Expiración.
+- Refresh.
+- Errores de autenticación.
+- Separación de usuarios.
+- Navegación según rol.
+- Rechazo de rutas o acciones no autorizadas.
+
+El control de interfaz es complementario: la seguridad debe existir en SQL/API.
+
+No utilices credenciales compartidas para todos los usuarios.
+
+Prepará cuentas sintéticas individuales para el futuro equipo MBA, pero no las crees en Supabase cloud.
+
+Conservá las limitaciones existentes de servicios adicionales simulados.
+
+Los estados simulados en el navegador no deben presentarse como transacciones compartidas y persistidas entre usuarios.
+
+Si una operación de cancelación depende de un servicio activo que no tiene persistencia compartida, definí explícitamente el comportamiento seguro del modo online. No confíes exclusivamente en una guardia browser-local para garantizar consistencia multiusuario.
+
+### 15. WP09 — C22 Backup Recovery Plan
+
+C22 permanece BLOCKED hasta autorización humana específica.
+
+No accedas al documento privado que contiene la frase de cifrado.
+
+No recuperes, reveles ni registres claves privadas.
+
+No descifres el backup.
+
+Prepará un procedimiento de recuperación que incluya:
+
+1. Identificación del backup y su manifiesto.
+2. Fecha del snapshot.
+3. Hash esperado.
+4. Inventario de schemas incluidos y excluidos.
+5. Roles, grants y dependencias Auth.
+6. Versiones y extensiones.
+7. Requisitos del laboratorio aislado.
+8. Procedimiento de descifrado bajo control del propietario.
+9. Restauración integral.
+10. Validaciones de integridad.
+11. Verificación de reservas, pagos, QR y eventos.
+12. Conciliación de conteos y fingerprints.
+13. Verificación de permisos y políticas.
+14. Medición de RTO.
+15. Estimación del RPO según antigüedad y alcance del backup.
+16. Eliminación segura de copias temporales.
+17. Evidencia sanitizada.
+
+Podés ensayar el procedimiento utilizando un backup exclusivamente sintético.
+
+Ese ensayo no cierra C22.
+
+Si el backup real no incluye Auth, roles, extensiones u otros componentes necesarios, identificá la limitación y proponé cómo completar la recuperación sin afirmar una restauración integral inexistente.
+
+Entregable:
+
+`C22_OWNER_AUTHORIZED_RECOVERY_RUNBOOK.md`
+
+Estado obligatorio:
+
+`BLOCKED_PENDING_OWNER_AUTHORIZATION`
+
+### 16. Control de migración 09
+
+La migración 09 pertenece a un proceso previo de validación del contrato de cancelación.
+
+No la apliques automáticamente en el nuevo candidato.
+
+Preservá el contrato pre-09 mientras ese sea el baseline acordado.
+
+Prepará una evaluación de compatibilidad y secuencia futura de release.
+
+Si para cerrar la beta se requiere incorporar la migración 09, documentá la dependencia y ensayala separadamente en un candidato o escenario autorizado, con sus pruebas financieras específicas.
+
+No modifiques las expectativas de QA para esconder diferencias entre contratos.
+
+### 17. Regresión obligatoria Sprint 2C.2
+
+Reejecutá la matriz existente:
+
+- C01–C23.
+- X01–X29.
+- M01/M02.
+- AG01–AG08 según los identificadores exactos de los artefactos de Antigravity.
+
+No heredes resultados.
+
+Conservá los cuatro FAIL originales y sus retests.
+
+Verificá especialmente:
+
+- Primera carga.
+- Replay sin mutaciones.
+- Históricos.
+- Colisiones.
+- Ledger financiero.
+- Concurrencia.
+- Extensión UUID.
+- Cancelación.
+- QR.
+- Rollback.
+- Seguridad.
+- Auth.
+- Catálogo.
+- Disponibilidad.
+
+Los resultados previamente obtenidos para ARS 3.600 + ARS 1.800 = ARS 5.400 deben reproducirse bajo las mismas precondiciones.
+
+Si una prueba depende de condiciones ya modificadas por una nueva migración aprobada localmente, preservá el resultado histórico y agregá una nueva prueba explícita del nuevo contrato.
+
+### 18. Nueva matriz Sprint 2C.3
+
+Agregá casos diferenciados para:
+
+- C04 exact byte comparison.
+- C04 ACL equivalence.
+- C04 QA visibility.
+- Cold boot.
+- DNS stability.
+- Auth partial provisioning.
+- Auth lost response.
+- Rollback extension quote race.
+- Rollback dependency race.
+- Operator assigned facility.
+- Operator foreign facility.
+- QR valid.
+- QR expired.
+- QR revoked.
+- QR concurrent consumption.
+- Check-in replay.
+- Check-out replay.
+- Driver/operator browser sessions.
+- Native login.
+- Native session refresh.
+- Native logout.
+- Anonymous rejection.
+- Cross-user access denial.
+- No academic bridge in online mode.
+- Missing runtime configuration.
+- Cloud endpoint rejection.
+- Academic mode regression.
+- Desktop/mobile regression.
+- Recovery rehearsal synthetic.
+
+Asigná identificadores únicos y mantené trazabilidad con cada defecto.
+
+### 19. Pruebas web y móviles
+
+Ejecutá el frontend exacto del nuevo candidato contra el stack genuino local.
+
+Sin proxy QA que sustituya Auth o reescriba las respuestas de negocio.
+
+Podés utilizar un gateway local convencional que preserve los contratos nativos de Auth y REST, pero no un mecanismo que falsifique identidades.
+
+Probá:
+
+- Desktop 1440 × 900.
+- Mobile 390 × 844.
+- Mobile 320 × 640.
+- Español.
+- Inglés.
+- Light mode.
+- Dark mode.
+
+Flujo mínimo:
+
+1. Login conductor.
+2. Búsqueda de destino.
+3. Selección de estacionamiento.
+4. Cotización.
+5. Reserva.
+6. Generación de QR.
+7. Login operador en otra sesión.
+8. Validación de QR.
+9. Check-in.
+10. Extensión, cuando corresponda.
+11. Check-out.
+12. Revocación del token.
+13. Consulta de histórico.
+14. Confirmación de disponibilidad.
+
+Verificá también cancelación permitida, no autorizada y concurrente.
+
+Ejecutá regresión DEF01–DEF06 históricos de la beta V3.
+
+Las diez cargas directas de Servicios deben ejecutarse sin interceptores que oculten errores.
+
+Registrá errores JavaScript, HTTP, DNS, solicitudes abortadas y tráfico externo, con su alcance real.
+
+### 20. Preservación de decisiones de producto
+
+Mantener:
+
+- PF-D29: EV OFF por defecto.
+- PF-D30: Mercado Pago diferido.
+- Tarifas en ARS.
+- Datos sintéticos.
+- Servicios adicionales simulados y claramente identificados.
+- No pagos reales.
+- No hardware de barreras.
+- No nuevas funcionalidades comerciales.
+
+No incorporar otro proyecto Supabase cloud.
+
+No comprar dominios.
+
+No desarrollar un sistema de geolocalización nuevo.
+
+No ampliar la base a otras ciudades.
+
+### 21. Preparación del futuro release Cloudflare
+
+Prepará únicamente documentación y archivos de configuración de ejemplo.
+
+Objetivo propuesto:
+
+`parkfinder-mba.pages.dev`
+
+Nombre sujeto a disponibilidad y autorización.
+
+Documentá:
+
+- Build reproducible.
+- Directorio de salida.
+- Runtime config pública.
+- Supabase URL.
+- Publishable key.
+- Configuración de redirect URLs de Auth.
+- Seguridad de sesiones.
+- CSP y cabeceras.
+- Restricción de acceso al equipo.
+- Procedimiento de asignación de cuentas.
+- Estrategia de rollback del frontend.
+- Orden de migraciones y carga sintética.
+- Preflight.
+- Postflight.
+- Smoke tests.
+- Condiciones de STOP.
+
+No crees el proyecto Cloudflare.
+
+No cambies settings remotos.
+
+No ejecutes despliegues.
+
+La configuración online preparada debe usar placeholders o parámetros documentados hasta que exista autorización de release.
+
+### 22. Quality Gates
+
+Emití resultados separados para:
+
+- C04: equivalencia de funciones y dependencias.
+- C18: operador.
+- DEF01: arranque.
+- DEF02: red.
+- DEF03: rollback concurrente.
+- DEF04: frontend nativo.
+- DEF05: compensación Auth.
+- C22: preparación del recovery drill.
+- Preservación de candidatos.
+- Regresión del catálogo.
+- Regresión de reservas.
+- Seguridad.
+- UI/mobile.
+
+Criterios mínimos:
+
+- Cero P0 nuevos.
+- Cero P1 nuevos.
+- C04 cerrado mediante evidencia directa.
+- C18 validado con operador autorizado y ajeno.
+- DEF03 cerrado mediante concurrencia real.
+- DEF04 cerrado mediante conexión nativa local.
+- DEF01, DEF02 y DEF05 resueltos o con bloqueo explícito.
+- Idempotencia preservada.
+- Históricos preservados.
+- No regresión del QR.
+- C22 claramente pendiente si no hay autorización.
+- 100% de trazabilidad de los resultados.
+- Cero escrituras cloud.
+- Cero push, merge o deploy.
+
+No declares GO remoto.
+
+### 23. Entregables
+
+Prepará:
+
+```text
+ParkFinder_Sprint_02C3/
+  README.md
+  EXECUTIVE_SUMMARY.md
+  TECHNICAL_REPORT.md
+  DECISION_LOG.md
+  C04_SCHEMA_EQUIVALENCE_CLOSURE.md
+  C18_OPERATOR_CONTRACT.md
+  CONCURRENT_ROLLBACK_SAFETY_REPORT.md
+  AUTH_COMPENSATION_REPORT.md
+  NATIVE_FRONTEND_INTEGRATION_REPORT.md
+  QR_LIFECYCLE_REPORT.md
+  C22_OWNER_AUTHORIZED_RECOVERY_RUNBOOK.md
+  CLOUDFARE_RELEASE_PLAN_REVIEW_ONLY.md
+  QA_matrix.csv
+  TEST_RESULTS.json
+  BLOCKERS_AND_LIMITATIONS.md
+  SHA256SUMS.txt
+  sql/
+  auth/
+  frontend/
+  tests/
+  evidence/
+  manifests/
+  handoff/
+    ANTIGRAVITY_QA_BRIEF.md
+    REPRODUCTION_GUIDE.md
+```
+
+Utilizá las convenciones del repositorio cuando corresponda.
+
+Incluí los archivos de evidencia C04 originales recuperados y sus huellas, sin convertirlos en migraciones ejecutables automáticamente.
+
+Generá además:
+
+- Source.zip reproducible.
+- Patch portable contra 751bee6.
+- Bundle local, si corresponde.
+- Manifiesto de archivos cambiados.
+- Evidencia de preservación de candidatos anteriores.
+- Logs originales.
+- Capturas relevantes.
+- Fingerprints.
+- Resultados SQL.
+- Pruebas de aislamiento.
+
+Nombre sugerido:
+
+`ParkFinder-Sprint-02C3-Online-Beta-Readiness-<SHA>.zip`
+
+Verificá SHA256, CRC y totalidad de archivos antes de entregar.
+
+No incluyas secretos ni datos personales reales.
+
+### 24. Handoff para Antigravity
+
+Prepará un encargo independiente que permita:
+
+- Reconstruir el nuevo candidato.
+- Verificar su procedencia.
+- Reproducir C04.
+- Ejecutar los cinco retests de defectos.
+- Probar operador y autorización.
+- Probar QR.
+- Reproducir rollback concurrente.
+- Probar Auth genuino.
+- Probar frontend nativo.
+- Repetir regresiones web y móviles.
+- Comprobar aislamiento.
+- Preservar candidatos anteriores.
+
+C22 deberá continuar BLOCKED hasta ejecutar la restauración real bajo autorización humana.
+
+No transfieras credenciales privadas.
+
+### 25. Dictamen final obligatorio
+
+Informá:
+
+- SHA inicial.
+- SHA final.
+- Rama local.
+- Archivos modificados.
+- Resultados por defecto.
+- Resultados de QA.
+- Pruebas no ejecutadas.
+- Limitaciones.
+- Evidencia asociada.
+- Ubicación del ZIP.
+- SHA256.
+- Recomendación para Antigravity.
+
+Separá los siguientes dictámenes:
+
+1. Local candidate integrity.
+2. Schema equivalence.
+3. Operator readiness.
+4. Native frontend readiness.
+5. QR readiness.
+6. Data integrity.
+7. Auth/security readiness.
+8. Rollback readiness.
+9. Backup recovery readiness.
+10. Independent QA readiness.
+11. Remote release readiness.
+
+El punto 11 debe permanecer NO-GO.
+
+### 26. Instrucción final
+
+Avanzá autónomamente dentro del alcance local autorizado.
+
+Concentrate en cerrar los defectos existentes.
+
+No rediseñes el producto.
+
+No modifiques candidatos congelados.
+
+No accedas a claves privadas.
+
+No escribas en Supabase cloud.
+
+No hagas push, merge ni despliegues.
+
+Ante un bloqueo, preservá la evidencia y continuá con los trabajos independientes que puedan ejecutarse de forma segura.
+
+Entregá un candidato nuevo, congelado, reproducible y listo para retest focalizado de Antigravity.
+
+**END OF EXECUTION BRIEF**

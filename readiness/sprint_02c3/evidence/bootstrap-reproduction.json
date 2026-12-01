@@ -1,0 +1,18 @@
+{
+  "id": "S3-BOOTSTRAP-REPRODUCTION",
+  "result": "PASS",
+  "command": "PF_LOCAL_PREFIX=pf-s02c3-reproduce python readiness/sprint_02c3/tests/bootstrap.py",
+  "separate_source_copy": true,
+  "fresh_named_volume": true,
+  "seconds": 48.081,
+  "exit_code": 0,
+  "scope": "single documented bootstrap command; explicit clean counts2267/2267, C04/deltas/accounts; no business browser test duplication",
+  "prefix": "pf-s02c3-reproduce",
+  "system_identifier": "7714169838648934444",
+  "clean_counts": {
+    "facilities": 71,
+    "spaces": 4629,
+    "bookings": 2267,
+    "payments": 2267
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "X27",
+  "objective": "Vehicle and exclusion negative tests",
+  "expected": "incompatible vehicle and overlapping active interval denied",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X27",
+  "timestamp": "2026-11-30T23:20:37.525580+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c2",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714103266574282796"
+  },
+  "evidence": "evidence/X27.json",
+  "observed": "OK",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/parkfinder-s02c2/consolidation/sprint_02c2/run_validation.py\", line 17, in check\n    try:row['observed']=fn();row['result']='PASS'\n                        ^^^^\n  File \"/workspace/parkfinder-s02c2/consolidation/sprint_02c2/tests/extended_validation.py\", line 94, in negative_vehicle_overlap\n    assert not h.get('ok') or not h.get('evaluation',{}).get('eligible',True),str(h.get('code'))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: OK\n",
+  "result": "FAIL"
+}

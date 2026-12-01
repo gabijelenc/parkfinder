@@ -1,0 +1,5 @@
+
+
+
+ERROR:  ROLLBACK_DEPENDENCIES:booking_extension_quotes_booking_id_fkey:1
+CONTEXT:  PL/pgSQL function inline_code_block line 16 at RAISE

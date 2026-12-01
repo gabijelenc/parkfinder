@@ -1,0 +1,9 @@
+quote_writer PASS
+quote_inverse PASS
+booking_writer PASS
+booking_inverse PASS
+finance PASS
+qr PASS
+audit PASS
+favorite PASS
+timeout_retry PASS

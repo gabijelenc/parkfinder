@@ -417,6 +417,7 @@
 
   async function initBackend(options) {
     if (!host || !Sb()) return;
+    if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) host.state.offline=false;
     if (host.state.offline) {
       host.state.backendMode = 'offline_demo';
       updateBackendModeUi();
@@ -438,6 +439,21 @@
     host.state.backendNetError = null;
     updateBackendModeUi();
 
+    // Subscribe before asynchronous hydration exposes the signed-in UI.
+    Sb().onAuthChange(function (event, session) {
+      host.state.session = session || null;
+      host.state.user = session && session.user ? session.user : null;
+      updateBackendModeUi();
+      if (event === 'SIGNED_IN' && host.state.user && host.state.backendMode === 'supabase') {
+        hydrateSignedInUser(host.state.user.id).then(function () {
+          refreshCatalogFromServer();
+        });
+      } else if (event === 'SIGNED_OUT') {
+        clearSignedInUserState();
+        refreshCatalogFromServer();
+      }
+    });
+
     if (initRes.session && initRes.session.user) {
       host.state.session = initRes.session;
       host.state.user = initRes.session.user;
@@ -452,19 +468,7 @@
       await refreshCatalogFromServer();
     }
 
-    Sb().onAuthChange(function (event, session) {
-      host.state.session = session || null;
-      host.state.user = session && session.user ? session.user : null;
-      updateBackendModeUi();
-      if (event === 'SIGNED_IN' && host.state.user && host.state.backendMode === 'supabase') {
-        hydrateSignedInUser(host.state.user.id).then(function () {
-          refreshCatalogFromServer();
-        });
-      } else if (event === 'SIGNED_OUT') {
-        clearSignedInUserState();
-        refreshCatalogFromServer();
-      }
-    });
+
 
     return initRes;
   }
@@ -980,6 +984,7 @@
 
         tabContent +
 
+        ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) ? '<a id="onlineOperatorLink" class="btn btn-secondary" href="/operator-panel/">' + (host.state.lang === 'en' ? 'Operator panel' : 'Panel operador') + '</a>' : '') +
         '<div class="modal-actions">' +
           '<button class="btn btn-primary" type="button" data-close="profileModal">' + host.escapeHtml(host.t('common.done')) + '</button>' +
         '</div>' +

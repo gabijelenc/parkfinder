@@ -1,0 +1,8 @@
+{
+  "anonymous_true_flag_qa_exposed": 0,
+  "predicate_delta": {
+    "before": "AND (p_include_qa IS TRUE OR f.is_qa IS FALSE)",
+    "after": "AND f.is_qa IS FALSE"
+  },
+  "reference_functions_untouched": true
+}

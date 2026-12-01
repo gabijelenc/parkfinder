@@ -1,0 +1,7 @@
+# PARKFINDER_SPRINT_3B_OPERATOR_REPORT
+# PROVENANCE,SYNTHETIC_SIMULATED_LOCAL_NOT_REAL_COMMERCIAL_DATA
+# FACILITY,Garage Obelisco Centro
+# WINDOW,Daily shift (12h · America/Argentina/Buenos_Aires)
+
+section,code_or_id,status,planned_start_art,planned_end_art,actual_check_in_art,actual_check_out_art,planned_min,actual_min,payment_method,payment_status,estimated_ars,notes
+booking,PF-2026-MVCRR2,confirmed,2026-12-02T13:00:00+00:00,2026-12-02T16:00:00+00:00,,,180,,pay_at_garage,pending,26500,bay=P-001;plate=QA 303 PF

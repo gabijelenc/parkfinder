@@ -1,0 +1,9 @@
+
+
+{"table": "parking_facilities", "inserted": 60}
+{"table": "parking_amenities", "inserted": 360}
+{"table": "operating_hours", "inserted": 420}
+{"table": "facility_vehicle_types", "inserted": 177}
+{"table": "parking_spaces", "inserted": 3900}
+{"public_deletes": 0, "public_inserts": 4917, "public_updates": 0}
+

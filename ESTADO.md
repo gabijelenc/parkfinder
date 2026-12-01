@@ -33,3 +33,8 @@ La validación autenticada previamente aprobada permanece documentada; aislamien
 ## QA autenticado del 29/11/2026
 
 Pasaron persistencia, cambio entre dos cuentas driver sin exposición de vehículos ni reservas, extensión aceptada y recuperación del cupo 149→150 al cancelar. Cero errores o advertencias de consola observados. Conciliación directa del backend pendiente por falta de MCP Supabase. Ver [resultados](02_trabajo/sprint_02c1/qa_final/resultados.md).
+
+
+## Sprint 2C.3 — 2026-12-01, local engineering handoff
+
+The candidate on feature/sprint-02c3-online-beta-readiness starts at751bee6. C04 observed-reference equivalence and explicit QA restrictions, C18 native scoped operator/QR, cold boot, network, inverse races and Auth compensation have local measured retests. See readiness/sprint_02c3 for the authoritative new matrix and limitations; previous sections describe historical deployments and are not refreshed remote attestations. Main cancellation stays pre09; separate legacy09 DEF compatibility passed. C22 real recovery remains BLOCKED_PENDING_OWNER_AUTHORIZATION; synthetic restore is separate. GO to independent local Antigravity retest, acceptance pending; mandatory remote NO-GO. No push/merge/PR/deploy/cloud DB execution.

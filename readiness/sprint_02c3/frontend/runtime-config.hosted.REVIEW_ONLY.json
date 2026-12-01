@@ -1,0 +1,11 @@
+{
+  "status": "REVIEW_ONLY_NOT_ACCEPTED_BY_LOCAL_ONLY_BUILD",
+  "version": 1,
+  "mode": "ONLINE_BETA",
+  "backendUrl": "https://<OWNER_AUTHORIZED_PROJECT_REF>.supabase.co",
+  "publishableKey": "<OWNER_SUPPLIED_PUBLIC_PUBLISHABLE_KEY>",
+  "authorizedFrontendOrigin": "https://<OWNER_APPROVED_CLOUDFLARE_NAME>.pages.dev",
+  "EV": false,
+  "MercadoPago": false,
+  "warning": "Requires independently reviewed hosted-origin policy, CSP/Auth redirects and explicit release authorization. Do not upload this file as runtime config. No remote settings changed."
+}

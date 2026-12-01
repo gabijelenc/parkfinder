@@ -1,0 +1,19 @@
+
+01/Dec/2026:02:32:08 +0000: Starting PostgREST 14.1...
+01/Dec/2026:02:32:08 +0000: API server listening on 0.0.0.0:3000
+01/Dec/2026:02:32:08 +0000: Listening for database notifications on the "pgrst" channel
+01/Dec/2026:02:32:08 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+01/Dec/2026:02:32:08 +0000: Connection Pool initialized with a maximum size of 10 connections
+01/Dec/2026:02:32:08 +0000: Config reloaded
+01/Dec/2026:02:32:08 +0000: Schema cache queried in 9.2 milliseconds
+01/Dec/2026:02:32:08 +0000: Schema cache loaded 24 Relations, 24 Relationships, 27 Functions, 0 Domain Representations, 4 Media Type Handlers, 1198 Timezones
+01/Dec/2026:02:32:08 +0000: Schema cache loaded in 3.5 milliseconds
+01/Dec/2026:02:32:14 +0000: Received a schema cache reload message on the "pgrst" channel
+01/Dec/2026:02:32:14 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+01/Dec/2026:02:32:14 +0000: Connection Pool initialized with a maximum size of 10 connections
+01/Dec/2026:02:32:14 +0000: Config reloaded
+01/Dec/2026:02:32:14 +0000: Received a config reload message on the "pgrst" channel
+01/Dec/2026:02:32:14 +0000: Schema cache queried in 9.1 milliseconds
+01/Dec/2026:02:32:14 +0000: Schema cache loaded 24 Relations, 24 Relationships, 33 Functions, 0 Domain Representations, 4 Media Type Handlers, 1198 Timezones
+01/Dec/2026:02:32:14 +0000: Schema cache loaded in 3.2 milliseconds
+01/Dec/2026:02:32:14 +0000: Config reloaded

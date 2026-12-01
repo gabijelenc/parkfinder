@@ -1,0 +1,33 @@
+{
+  "id": "S3-RACE-qr",
+  "result": "PASS",
+  "prefix": "pf-s02c3-race-final-6",
+  "system_identifier": "7714157882489389101",
+  "command": "python readiness/sprint_02c3/tests/rollback_races.py --case qr",
+  "before": {
+    "audit": 2277,
+    "events": 2277,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 2267,
+    "payments": 2267,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "after": {
+    "audit": 2278,
+    "events": 2277,
+    "quotes": 0,
+    "tokens": 6,
+    "bookings": 2267,
+    "payments": 2267,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "observed": {
+    "new_qr_and_audit": "preserved",
+    "inverse": "refused",
+    "token_exported": false
+  },
+  "isolation": "fresh own network/volume; local real Auth/REST; no external target"
+}

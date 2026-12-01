@@ -1,0 +1,96 @@
+
+{"level":"info","msg":"Go runtime metrics collection started","time":"2026-12-01T02:31:36Z"}
+{"args":["init_auth_schema"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["alter_users"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["adds_confirmed_at"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_email_change_confirmed"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["create_identities_table"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_refresh_token_parent"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["create_user_id_idx"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["update_auth_functions"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["update_auth_uid"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["update_user_idx"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_banned_until"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["update_auth_functions"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_user_reauthentication"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_unique_idx"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_auth_jwt_function"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_ip_address_to_audit_log"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_sessions_table"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_mfa_schema"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_aal_and_factor_id_to_sessions"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_mfa_indexes"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_sessions_user_id_index"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_refresh_tokens_session_id_revoked_index"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_saml"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_identities_user_id_idx"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_session_not_after_column"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["remove_parent_foreign_key_refresh_tokens"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["backfill_email_identity"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["backfill_email_last_sign_in_at"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["modify_users_email_unique_index"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_identities_email_column"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["remove_sso_sessions"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["alter_phone_type"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_deleted_at"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["backfill_invite_identities"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_flow_state_table"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_authentication_method_to_flow_state_table"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["remove_duplicate_idx"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_cleanup_indexes"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_mfa_challenge_cleanup_index"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_flow_state_to_relay_state"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_mfa_factors_user_id_idx"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_session_refresh_columns"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_sessions_tag"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_id_pkey_identities"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["remove_ip_address_from_saml_relay_state"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_is_anonymous_column"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_issued_at_to_flow_state"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_saml_name_id_format"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_one_time_tokens_table"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["enable_rls_update_grants"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_mfa_phone_config"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_mfa_factors_column_last_challenged_at"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["drop_uniqueness_constraint_on_phone"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_web_authn"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_disabled_to_sso_providers"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_oauth_clients_table"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_oauth_authorizations_consents"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_oauth_client_type"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["remove_oauth_client_id_column"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_oauth_client_id_to_session"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_last_webauthn_challenge_data"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_session_refresh_token_columns"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_nonce_to_oauth_authorizations"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":["add_scopes_to_sessions"],"component":"pop","level":"info","msg":"\u003e %s","time":"2026-12-01T02:31:36Z"}
+{"args":[64],"component":"pop","level":"info","msg":"Successfully applied %d migrations.","time":"2026-12-01T02:31:36Z"}
+{"args":[0.254761402],"component":"pop","level":"info","msg":"%.4f seconds","time":"2026-12-01T02:31:36Z"}
+{"count":64,"level":"info","msg":"GoTrue migrations applied successfully","time":"2026-12-01T02:31:36Z"}
+{"level":"info","msg":"Noop mail client being used for http://127.0.0.1:3292","time":"2026-12-01T02:31:36Z"}
+{"component":"api","level":"warning","msg":"DEPRECATION NOTICE: GOTRUE_JWT_ADMIN_GROUP_NAME not supported by Supabase's GoTrue, will be removed soon","time":"2026-12-01T02:31:36Z"}
+{"component":"api","level":"warning","msg":"DEPRECATION NOTICE: GOTRUE_JWT_DEFAULT_GROUP_NAME not supported by Supabase's GoTrue, will be removed soon","time":"2026-12-01T02:31:36Z"}
+{"level":"info","msg":"GoTrue API started on: 0.0.0.0:9999","time":"2026-12-01T02:31:36Z","version":"v2.183.0"}
+{"component":"apiworker","level":"info","msg":"apiworker: template cache worker started","time":"2026-12-01T02:31:36Z","worker_type":"apiworker_template_cache"}
+{"component":"apiworker","level":"info","msg":"apiworker: config notifier started","time":"2026-12-01T02:31:36Z","worker_type":"apiworker_config_notifier"}
+{"component":"apiworker","level":"info","msg":"apiworker: index worker started","time":"2026-12-01T02:31:36Z","worker_type":"apiworker_index_worker"}
+{"component":"apiworker","level":"info","msg":"apiworker: db worker started","time":"2026-12-01T02:31:36Z","worker_type":"apiworker_db_worker"}
+{"component":"apiworker","config_conn_max_idle_time":"0s","config_conn_max_lifetime":"0s","config_conn_percentage":0,"config_max_idle_pool_size":0,"config_max_pool_size":0,"level":"info","limit_conn_max_idle_time":"0s","limit_conn_max_lifetime":"0s","limit_max_idle_conns":0,"limit_max_open_conns":0,"limit_strategy":"fixed","msg":"applying connection limits to db using the \"fixed\" strategy","server_max_conns":100,"time":"2026-12-01T02:31:36Z","worker_type":"apiworker_db_worker"}
+{"component":"api","error":"404: User not found","level":"info","method":"GET","msg":"404: User not found","path":"/admin/users/c54e9c45-8855-59a9-8f51-a4668435a8fd","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"e9c0fa1e-96d5-445b-9641-177d00022be3","time":"2026-12-01T02:31:39Z","user_id":"c54e9c45-8855-59a9-8f51-a4668435a8fd"}
+{"component":"api","duration":11848898,"error_code":"user_not_found","level":"info","method":"GET","msg":"request completed","path":"/admin/users/c54e9c45-8855-59a9-8f51-a4668435a8fd","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"e9c0fa1e-96d5-445b-9641-177d00022be3","status":404,"time":"2026-12-01T02:31:39Z","user_id":"c54e9c45-8855-59a9-8f51-a4668435a8fd"}
+{"auth_audit_event":{"action":"user_signedup","actor_id":"00000000-0000-0000-0000-000000000000","actor_username":"service_role","actor_via_sso":false,"audit_log_id":"61a1e8a5-674e-4c3d-903d-cc830a497997","created_at":"2026-12-01T02:31:40.013401711Z","ip_address":"","log_type":"team","request_id":"a4704d27-ea6c-4483-ad9c-49f68acf2086","traits":{"provider":"email","user_email":"caba-occupancy@example.invalid","user_id":"c54e9c45-8855-59a9-8f51-a4668435a8fd","user_phone":""},"user_agent":"curl/8.17.0"},"level":"info","msg":"audit_event","time":"2026-12-01T02:31:40Z"}
+{"auth_event":{"action":"user_signedup","actor_id":"00000000-0000-0000-0000-000000000000","actor_username":"service_role","actor_via_sso":false,"log_type":"team","traits":{"provider":"email","user_email":"caba-occupancy@example.invalid","user_id":"c54e9c45-8855-59a9-8f51-a4668435a8fd","user_phone":""}},"component":"api","duration":109074602,"level":"info","method":"POST","msg":"request completed","path":"/admin/users","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"a4704d27-ea6c-4483-ad9c-49f68acf2086","status":200,"time":"2026-12-01T02:31:40Z"}
+{"component":"api","error":"404: User not found","level":"info","method":"GET","msg":"404: User not found","path":"/admin/users/2c31d48b-76c0-59a4-ae2e-55796a2e679c","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"7be7046a-b0cd-4c27-b816-03bf9432a6d3","time":"2026-12-01T02:31:40Z","user_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c"}
+{"component":"api","duration":9143645,"error_code":"user_not_found","level":"info","method":"GET","msg":"request completed","path":"/admin/users/2c31d48b-76c0-59a4-ae2e-55796a2e679c","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"7be7046a-b0cd-4c27-b816-03bf9432a6d3","status":404,"time":"2026-12-01T02:31:40Z","user_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c"}
+{"auth_audit_event":{"action":"user_signedup","actor_id":"00000000-0000-0000-0000-000000000000","actor_username":"service_role","actor_via_sso":false,"audit_log_id":"7749b7bd-5b9d-4b4a-8724-687c4ee55032","created_at":"2026-12-01T02:31:40.546118374Z","ip_address":"","log_type":"team","request_id":"de578963-51ed-4035-bf41-2ef3bff74c8b","traits":{"provider":"email","user_email":"s02c2-driver-a@example.invalid","user_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c","user_phone":""},"user_agent":"curl/8.17.0"},"level":"info","msg":"audit_event","time":"2026-12-01T02:31:40Z"}
+{"auth_event":{"action":"user_signedup","actor_id":"00000000-0000-0000-0000-000000000000","actor_username":"service_role","actor_via_sso":false,"log_type":"team","traits":{"provider":"email","user_email":"s02c2-driver-a@example.invalid","user_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c","user_phone":""}},"component":"api","duration":107117840,"level":"info","method":"POST","msg":"request completed","path":"/admin/users","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"de578963-51ed-4035-bf41-2ef3bff74c8b","status":200,"time":"2026-12-01T02:31:40Z"}
+{"component":"api","error":"404: User not found","level":"info","method":"GET","msg":"404: User not found","path":"/admin/users/7f5a16bc-44ee-5ff9-9425-c77c51b557fa","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"5a2bff3a-a8a0-4319-a7f8-3e5a8bc00640","time":"2026-12-01T02:31:40Z","user_id":"7f5a16bc-44ee-5ff9-9425-c77c51b557fa"}
+{"component":"api","duration":12255780,"error_code":"user_not_found","level":"info","method":"GET","msg":"request completed","path":"/admin/users/7f5a16bc-44ee-5ff9-9425-c77c51b557fa","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"5a2bff3a-a8a0-4319-a7f8-3e5a8bc00640","status":404,"time":"2026-12-01T02:31:40Z","user_id":"7f5a16bc-44ee-5ff9-9425-c77c51b557fa"}
+{"auth_audit_event":{"action":"user_signedup","actor_id":"00000000-0000-0000-0000-000000000000","actor_username":"service_role","actor_via_sso":false,"audit_log_id":"ab17ea6d-82e0-49a2-b17e-e0cbdd16949c","created_at":"2026-12-01T02:31:41.062407168Z","ip_address":"","log_type":"team","request_id":"5d9c1f89-6e2c-4ce3-ba2e-f2be1f096408","traits":{"provider":"email","user_email":"s02c2-driver-b@example.invalid","user_id":"7f5a16bc-44ee-5ff9-9425-c77c51b557fa","user_phone":""},"user_agent":"curl/8.17.0"},"level":"info","msg":"audit_event","time":"2026-12-01T02:31:41Z"}
+{"auth_event":{"action":"user_signedup","actor_id":"00000000-0000-0000-0000-000000000000","actor_username":"service_role","actor_via_sso":false,"log_type":"team","traits":{"provider":"email","user_email":"s02c2-driver-b@example.invalid","user_id":"7f5a16bc-44ee-5ff9-9425-c77c51b557fa","user_phone":""}},"component":"api","duration":111301141,"level":"info","method":"POST","msg":"request completed","path":"/admin/users","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"5d9c1f89-6e2c-4ce3-ba2e-f2be1f096408","status":200,"time":"2026-12-01T02:31:41Z"}
+{"auth_audit_event":{"action":"login","actor_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c","actor_name":"Synthetic driver-a","actor_username":"s02c2-driver-a@example.invalid","actor_via_sso":false,"audit_log_id":"948f66d4-90a6-4e08-bc49-80d335ad4de0","created_at":"2026-12-01T02:31:41.428427827Z","ip_address":"","log_type":"account","request_id":"91d6a5e3-e665-4bf3-bc19-3fccce60088f","traits":{"provider":"email"},"user_agent":"curl/8.17.0"},"level":"info","msg":"audit_event","time":"2026-12-01T02:31:41Z"}
+{"action":"login","instance_id":"00000000-0000-0000-0000-000000000000","level":"info","login_method":"password","metering":true,"msg":"Login","provider":"email","time":"2026-12-01T02:31:41Z","user_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c"}
+{"auth_event":{"action":"login","actor_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c","actor_name":"Synthetic driver-a","actor_username":"s02c2-driver-a@example.invalid","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}},"component":"api","duration":121996031,"grant_type":"password","level":"info","method":"POST","msg":"request completed","path":"/token","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"91d6a5e3-e665-4bf3-bc19-3fccce60088f","status":200,"time":"2026-12-01T02:31:41Z"}
+{"auth_audit_event":{"action":"login","actor_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c","actor_name":"Synthetic driver-a","actor_username":"s02c2-driver-a@example.invalid","actor_via_sso":false,"audit_log_id":"de7ed8ca-c1ce-424e-92b4-f0c0858977f2","created_at":"2026-12-01T02:31:45.076886205Z","ip_address":"","log_type":"account","request_id":"d80b6796-2855-4cd7-b95e-e7f9b3ccca9d","traits":{"provider":"email"},"user_agent":"curl/8.17.0"},"level":"info","msg":"audit_event","time":"2026-12-01T02:31:45Z"}
+{"action":"login","instance_id":"00000000-0000-0000-0000-000000000000","level":"info","login_method":"password","metering":true,"msg":"Login","provider":"email","time":"2026-12-01T02:31:45Z","user_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c"}
+{"auth_event":{"action":"login","actor_id":"2c31d48b-76c0-59a4-ae2e-55796a2e679c","actor_name":"Synthetic driver-a","actor_username":"s02c2-driver-a@example.invalid","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}},"component":"api","duration":110547727,"grant_type":"password","level":"info","method":"POST","msg":"request completed","path":"/token","referer":"http://127.0.0.1:3292","remote_addr":"172.26.0.4","request_id":"d80b6796-2855-4cd7-b95e-e7f9b3ccca9d","status":200,"time":"2026-12-01T02:31:45Z"}

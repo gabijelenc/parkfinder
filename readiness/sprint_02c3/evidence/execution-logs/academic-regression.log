@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/tests/e2e_v3_uat_stabilization.py", line 49, in <module>
+    assert not errors and not external,(errors,external)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['Failed to load resource: the server responded with a status of 404 (Not Found)', 'Failed to load resource: the server responded with a status of 404 (Not Found)', 'Failed to load resource: the server responded with a status of 404 (Not Found)'], [])

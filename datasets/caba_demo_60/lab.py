@@ -60,6 +60,8 @@ def init():
     for file in sorted((REPO/'supabase/migrations').glob('*.sql')):
         sql(file.read_text());print('OK',file.relative_to(REPO),flush=True)
     for n in ['01','02','04','05','06','08','09']:
+        if PREFIX.startswith('pf-s02c3-') and n=='09':
+            print('SKIP migration 09: Sprint 2C.3 preserves pre-09 contract',flush=True);continue
         file=next((REPO/'supabase/sprint_02c').glob(n+'_*.sql'))
         sql(file.read_text());print('OK',file.relative_to(REPO),flush=True)
     sql((REPO/'tools/academic/operator.sql').read_text())

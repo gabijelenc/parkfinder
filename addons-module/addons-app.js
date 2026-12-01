@@ -1,3 +1,4 @@
+if (!window.ParkFinderRuntime || window.ParkFinderRuntime.isAcademic) {
 /* =============================================================================
  * parkFinder — ParkFinder EV + V3 Add-ons (Antigravity Independent Module)
  * addons-app.js — Interactive Urban Minimal v0.2 UI Controller
@@ -1536,3 +1537,5 @@
 
   refreshAll({ recalculateQuote: true });
 })();
+
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "S3-EXPIRED-JWT",
+    "result": "PASS",
+    "observed": {
+      "expired_signature_valid_local_negative_token": 401,
+      "positive_identity_substitution": false
+    }
+  },
+  {
+    "id": "S3-PRIVATE-HELPER",
+    "result": "PASS",
+    "observed": {
+      "private_RPC_unexposed": 404,
+      "null_action": "explicit INVALID_TRANSITION",
+      "broad_table_grants": false
+    }
+  },
+  {
+    "id": "S3-MODE-TAMPERING",
+    "result": "PASS",
+    "observed": {
+      "mode": "ONLINE_BETA",
+      "bridge": "undefined",
+      "offline": false,
+      "sandbox": false,
+      "ev": false,
+      "mp": false
+    }
+  },
+  {
+    "id": "S3-ANON-OPERATOR-UI",
+    "result": "PASS",
+    "observed": {
+      "login_required": true
+    }
+  },
+  {
+    "id": "S3-DRIVER-OPERATOR-UI",
+    "result": "PASS",
+    "observed": {
+      "server_role_denial_visible": true,
+      "editable_admin_metadata_ignored": true
+    }
+  },
+  {
+    "id": "S3-SERVICES-REVOKED-SESSION",
+    "result": "PASS",
+    "observed": {
+      "genuine_session_revoked": true,
+      "controlled_error": true,
+      "business_write_retries": 0,
+      "mock_or_route_interception": false,
+      "expected_API_status": 401
+    }
+  }
+]

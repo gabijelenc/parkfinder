@@ -63,7 +63,7 @@ with sync_playwright() as pw:
     ctx=browser.new_context(viewport={'width':1440,'height':900});p=ctx.new_page();p.set_default_timeout(15000)
     errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     def main_bookings():
-        p.goto(BASE);p.click('#academicEnter');p.wait_for_selector('#profileVehicleSel option[value="'+v+'"]',state='attached');p.locator('[data-lang=es]').click();p.click('#bookingsBtn');p.wait_for_selector('[data-view-qr]')
+        p.goto(BASE);p.click('#academicEnter');p.wait_for_selector('#profileVehicleSel option[value="'+v+'"]',state='attached');p.locator('[data-lang=es]').click();p.click('#bookingsBtn');p.wait_for_selector('[data-booking-id]')
     def attach(b,ev=False):
         p.goto(BASE+'/addons-module/?booking='+b['id']+('&ev=1' if ev else ''))
         p.wait_for_selector('#btn-confirm-booking')

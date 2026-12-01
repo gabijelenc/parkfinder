@@ -1,0 +1,87 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-12-01 02:24:22.093 UTC [71] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01 02:24:22.094 UTC [71] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01 02:24:22.097 UTC [74] LOG:  database system was shut down at 2026-12-01 02:24:21 UTC
+2026-12-01 02:24:22.102 UTC [71] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-01 02:24:22.263 UTC [71] LOG:  received fast shutdown request
+2026-12-01 02:24:22.263 UTC [71] LOG:  aborting any active transactions
+2026-12-01 02:24:22.265 UTC [71] LOG:  background worker "logical replication launcher" (PID 77) exited with exit code 1
+2026-12-01 02:24:22.266 UTC [72] LOG:  shutting down
+2026-12-01 02:24:22.267 UTC [72] LOG:  checkpoint starting: shutdown immediate
+2026-12-01 02:24:22.380 UTC [72] LOG:  checkpoint complete: wrote 930 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.024 s, sync=0.088 s, total=0.114 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4311 kB, estimate=4311 kB; lsn=0/192EF10, redo lsn=0/192EF10
+2026-12-01 02:24:22.384 UTC [71] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-01 02:24:22.484 UTC [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01 02:24:22.485 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01 02:24:22.485 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01 02:24:22.486 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01 02:24:22.489 UTC [93] LOG:  database system was shut down at 2026-12-01 02:24:22 UTC
+2026-12-01 02:24:22.494 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01 02:24:23.892 UTC [119] ERROR:  relation "schema_migrations" does not exist at character 15
+2026-12-01 02:24:23.892 UTC [119] STATEMENT:  select * from schema_migrations
+2026-12-01 02:25:00.950 UTC [325] ERROR:  ROLLBACK_DEPENDENCIES:booking_extension_quotes_booking_id_fkey:1
+2026-12-01 02:25:00.950 UTC [325] CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE
+2026-12-01 02:25:00.950 UTC [325] STATEMENT:  DO $guard$ DECLARE t text; n bigint; fk record; join_sql text; BEGIN
+	 FOR t IN SELECT DISTINCT table_name FROM pf_consolidation.inserted_records WHERE batch='caba-occupancy-v1' LOOP
+	 EXECUTE format('SELECT count(*) FROM pf_consolidation.inserted_records m LEFT JOIN public.%I p ON to_jsonb(p)=m.row_data WHERE m.batch=''caba-occupancy-v1'' AND m.table_name=%L AND p IS NULL',t,t) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'ROLLBACK_OWNED_ROW_CHANGED_OR_MISSING:%',t; END IF;
+	 END LOOP;
+	 FOR fk IN SELECT c.oid,c.conname,c.conrelid::regclass AS child,c.confrelid::regclass AS parent,
+	 (SELECT string_agg(format('ch.%I=pa.%I',a.attname,b.attname),' AND ' ORDER BY k.ord) FROM unnest(c.conkey,c.confkey) WITH ORDINALITY k(ca,pa,ord) JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=k.ca JOIN pg_attribute b ON b.attrelid=c.confrelid AND b.attnum=k.pa) AS joins
+	 FROM pg_constraint c WHERE c.contype='f' AND c.confrelid IN (SELECT format('public.%I',table_name)::regclass FROM pf_consolidation.inserted_records WHERE batch='caba-occupancy-v1') LOOP
+	 EXECUTE format('SELECT count(*) FROM %s ch JOIN %s pa ON %s JOIN pf_consolidation.inserted_records m ON m.batch=''caba-occupancy-v1'' AND m.table_name=%L AND m.row_data=to_jsonb(pa) WHERE NOT EXISTS (SELECT FROM pf_consolidation.inserted_records own WHERE own.batch=''caba-occupancy-v1'' AND own.table_name=%L AND md5(own.row_data::text)=md5(to_jsonb(ch)::text) AND own.row_data=to_jsonb(ch))',fk.child,fk.parent,fk.joins,replace(fk.parent::text,'public.',''),replace(fk.child::text,'public.','')) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'ROLLBACK_DEPENDENCIES:%:%',fk.conname,n; END IF;
+	 END LOOP;
+	 END $guard$;
+2026-12-01 02:25:02.453 UTC [340] ERROR:  ROLLBACK_DEPENDENCIES:booking_extension_quotes_booking_id_fkey:1
+2026-12-01 02:25:02.453 UTC [340] CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE
+2026-12-01 02:25:02.453 UTC [340] STATEMENT:  DO $guard$ DECLARE t text; n bigint; fk record; join_sql text; BEGIN
+	 FOR t IN SELECT DISTINCT table_name FROM pf_consolidation.inserted_records WHERE batch='caba-occupancy-v1' LOOP
+	 EXECUTE format('SELECT count(*) FROM pf_consolidation.inserted_records m LEFT JOIN public.%I p ON to_jsonb(p)=m.row_data WHERE m.batch=''caba-occupancy-v1'' AND m.table_name=%L AND p IS NULL',t,t) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'ROLLBACK_OWNED_ROW_CHANGED_OR_MISSING:%',t; END IF;
+	 END LOOP;
+	 FOR fk IN SELECT c.oid,c.conname,c.conrelid::regclass AS child,c.confrelid::regclass AS parent,
+	 (SELECT string_agg(format('ch.%I=pa.%I',a.attname,b.attname),' AND ' ORDER BY k.ord) FROM unnest(c.conkey,c.confkey) WITH ORDINALITY k(ca,pa,ord) JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=k.ca JOIN pg_attribute b ON b.attrelid=c.confrelid AND b.attnum=k.pa) AS joins
+	 FROM pg_constraint c WHERE c.contype='f' AND c.confrelid IN (SELECT format('public.%I',table_name)::regclass FROM pf_consolidation.inserted_records WHERE batch='caba-occupancy-v1') LOOP
+	 EXECUTE format('SELECT count(*) FROM %s ch JOIN %s pa ON %s JOIN pf_consolidation.inserted_records m ON m.batch=''caba-occupancy-v1'' AND m.table_name=%L AND m.row_data=to_jsonb(pa) WHERE NOT EXISTS (SELECT FROM pf_consolidation.inserted_records own WHERE own.batch=''caba-occupancy-v1'' AND own.table_name=%L AND md5(own.row_data::text)=md5(to_jsonb(ch)::text) AND own.row_data=to_jsonb(ch))',fk.child,fk.parent,fk.joins,replace(fk.parent::text,'public.',''),replace(fk.child::text,'public.','')) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'ROLLBACK_DEPENDENCIES:%:%',fk.conname,n; END IF;
+	 END LOOP;
+	 END $guard$;

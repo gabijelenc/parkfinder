@@ -1,0 +1,5 @@
+
+
+
+ERROR:  OCCUPANCY_FINANCIAL_MISMATCH
+CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE

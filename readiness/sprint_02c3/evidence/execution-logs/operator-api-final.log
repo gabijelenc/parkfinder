@@ -1,0 +1,12 @@
+S3-OP-SCOPE PASS
+S3-OP-NEGATIVE PASS
+S3-QR-VALIDATE PASS
+S3-QR-CONCURRENT-CHECKIN PASS
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/operator_api_cases.py", line 49, in <module>
+    q=rpc('pf_preview_booking_extension',{'p_booking_id':bid,'p_new_ends_at':'2026-12-08T15:00:00-03:00'});assert q['ok']
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/operator_api_cases.py", line 14, in rpc
+    c,b=lab.api('rest','/rpc/'+name,args,T[who]);assert c==200,(name,c,b.get('code'));return b
+                                                        ^^^^^^
+AssertionError: ('pf_preview_booking_extension', 401, 'PT401')

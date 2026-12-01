@@ -1,0 +1,5 @@
+# Preserve independently captured C04 UTF-8 bytes including original CRLF.
+readiness/sprint_02c3/reference/*.bin -text -diff
+# Raw execution evidence and official vendor bytes retain their supplied whitespace.
+readiness/sprint_02c3/evidence/** -whitespace
+vendor/supabase-js-2.120.0.js -whitespace

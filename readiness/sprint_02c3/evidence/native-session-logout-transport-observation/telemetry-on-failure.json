@@ -1,0 +1,13 @@
+{
+  "page": [],
+  "console": [],
+  "http": [],
+  "failed": [
+    {
+      "path": "http://127.0.0.1:3313/api/auth/v1/logout?scope=global",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
+  "external": [],
+  "mock": []
+}

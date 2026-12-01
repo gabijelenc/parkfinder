@@ -1,0 +1,18 @@
+[
+  {
+    "function": 1,
+    "raw_md5": "c3d38b1b2fcae4a00bd905b69469496b",
+    "lf_md5": "287d6ec598227e72979c34eb5d73ec98",
+    "all_cr_are_crlf": true,
+    "cr": 167,
+    "decoded_bytes_equal_original": true
+  },
+  {
+    "function": 2,
+    "raw_md5": "5e8da26f2d2caad588afca21be889af5",
+    "lf_md5": "12527597ad618d5ac57e804a44f3ca1a",
+    "all_cr_are_crlf": true,
+    "cr": 191,
+    "decoded_bytes_equal_original": true
+  }
+]

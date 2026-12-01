@@ -1,0 +1,6 @@
+quote_writer PASS
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/rollback_races.py", line 99, in <module>
+    if r.returncode:raise RuntimeError(name+' failed; original log retained')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: quote_inverse failed; original log retained

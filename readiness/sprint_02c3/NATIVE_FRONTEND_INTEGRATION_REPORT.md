@@ -1,0 +1,11 @@
+# Native frontend boundary
+
+ACADEMIC_LOCAL is explicit checked-in runtime configuration and retains existing synthetic browser adapters. ONLINE_BETA requires versioned runtime config and uses the vendored official MIT Supabase JS 2.120.0 client against genuine local GoTrue/PostgREST. The fixed sprint build policy accepts loopback /api only; cloud backend rejection is intentional. No runtime flag relaxes this restriction. Future hosted policy/origin support requires review and authorization.
+
+Missing/invalid config, cloud endpoints and service-role-like config fail visibly and make underlying app content inert. The first configuration error is preserved instead of overwritten by a downstream unavailable-client error. Online query flags, localStorage, SDK override hooks, sandbox and offline toggles cannot enable academic privileged behavior. academic-session.js and integration-bridge.js are no-ops online; no /__mock_sb__/ identity substitution is used.
+
+Authentication covers real password login, SDK refresh, reload recovery, UI logout and server session revocation. Auth subscription is registered before exposing asynchronously hydrated signed-in state. Drivers and operators use independent browser contexts and server roles. Operator navigation is in the existing profile modal to prevent a fixed-header mobile overlay. Runtime flags EV/MP/services are immutable/off.
+
+Online Services is an explicit read-only scope explanation plus own SQL parking records. No browser-local wash/EV state is presented as a shared transaction; therefore online cancellation has no unpersisted active-service dependency to trust. Academic services continue in their dedicated mode. Native driver QR obtains a secure owner-issued token (masked entry), while the existing graphic is explicitly illustrative. Manual token input is the tested alternative to camera hardware.
+
+CSP remains enabled without unsafe-eval; existing inline application scripts/styles require unsafe-inline, recorded as a future hardening limit. Gateway connect-src is self; online external geocoding lookup is disabled in favor of existing local destinations. Source allowlist and deterministic public-only build exclude SQL, tools, evidence, Admin APIs, journals and secrets. No hosted URL or Cloudflare settings were changed.

@@ -1,0 +1,43 @@
+{
+  "derivation": "actual fresh main baseline counts + actual first occupancy import, before additional QA; not a later populated state",
+  "baseline": {
+    "bookings": 5,
+    "payments": 5,
+    "vehicles": 1,
+    "audit_logs": 15,
+    "booking_events": 15,
+    "parking_spaces": 729,
+    "payment_events": 5,
+    "operating_hours": 77,
+    "parking_amenities": 66,
+    "parking_facilities": 11,
+    "facility_vehicle_types": 34
+  },
+  "first_import_delta": {
+    "vehicles": 2262,
+    "bookings": 2262,
+    "payments": 2262,
+    "booking_events": 2262,
+    "payment_events": 2262,
+    "audit_logs": 2262
+  },
+  "clean_bookings": 2267,
+  "clean_payments": 2267,
+  "reference_occupancy": {
+    "full": 10,
+    "empty": 10,
+    "partial": 40,
+    "occupied": 2262
+  },
+  "lab": {
+    "prefix": "pf-s02c3-online-beta",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714150324554174508"
+  },
+  "source_evidence": [
+    "consolidation/sprint_02c2/evidence/baseline-validation-counts.json",
+    "consolidation/sprint_02c2/evidence/X11.json",
+    "consolidation/sprint_02c2/evidence/X14.json"
+  ],
+  "timestamp": "2026-12-01T02:09:27.718671+00:00"
+}

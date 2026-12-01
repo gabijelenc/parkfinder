@@ -1,0 +1,42 @@
+[
+  {
+    "id": "2f8d7017-838c-5d45-8811-42266519b07b",
+    "email": "online-driver-1@example.invalid",
+    "purpose": "online beta driver",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "fae2ca3b-1068-57c5-a27a-0f4c91cfd145",
+    "email": "online-driver-2@example.invalid",
+    "purpose": "online beta driver",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "66f13bf7-895e-5d1c-970d-f110d7af9a7d",
+    "email": "online-operator-1@example.invalid",
+    "purpose": "online beta operator",
+    "role": "operator",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "67f400be-01bf-5835-9c94-d3e76be4b52f",
+    "email": "online-operator-2@example.invalid",
+    "purpose": "online beta operator",
+    "role": "operator",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  }
+]

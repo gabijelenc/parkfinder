@@ -1,0 +1,12 @@
+172.23.0.4 - anon [01/Dec/2026:02:00:57 +0000] "GET /parking_facilities?select=id&limit=1 HTTP/1.1" 503 119 "" "curl/8.17.0"
+
+01/Dec/2026:02:00:57 +0000: Starting PostgREST 14.1...
+01/Dec/2026:02:00:57 +0000: API server listening on 0.0.0.0:3000
+01/Dec/2026:02:00:57 +0000: Listening for database notifications on the "pgrst" channel
+01/Dec/2026:02:00:57 +0000: Successfully connected to PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+01/Dec/2026:02:00:57 +0000: Connection Pool initialized with a maximum size of 10 connections
+01/Dec/2026:02:00:57 +0000: Config reloaded
+01/Dec/2026:02:00:57 +0000: {"code":"PGRST002","details":null,"hint":null,"message":"Could not query the database for the schema cache. Retrying."}
+01/Dec/2026:02:00:57 +0000: Schema cache queried in 6.0 milliseconds
+01/Dec/2026:02:00:57 +0000: Schema cache loaded 24 Relations, 24 Relationships, 27 Functions, 0 Domain Representations, 4 Media Type Handlers, 1198 Timezones
+01/Dec/2026:02:00:57 +0000: Schema cache loaded in 1.0 milliseconds

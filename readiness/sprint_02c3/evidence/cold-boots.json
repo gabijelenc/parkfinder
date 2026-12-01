@@ -1,0 +1,47 @@
+[
+  {
+    "id": "S3-BOOT-1",
+    "result": "PASS",
+    "prefix": "pf-s02c3-cold-1",
+    "system_identifier": "7714149748529512494",
+    "seconds": 15.579,
+    "query": "\nparkfinder_sprint02c2_lab|PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\n\n",
+    "method": "pg_isready TCP + authenticated TCP SELECT 1; full schema/Auth/PostgREST ready before dependent use"
+  },
+  {
+    "id": "S3-BOOT-2",
+    "result": "PASS",
+    "prefix": "pf-s02c3-cold-2",
+    "system_identifier": "7714149811032920108",
+    "seconds": 13.362,
+    "query": "\nparkfinder_sprint02c2_lab|PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\n\n",
+    "method": "pg_isready TCP + authenticated TCP SELECT 1; full schema/Auth/PostgREST ready before dependent use"
+  },
+  {
+    "id": "S3-BOOT-3",
+    "result": "PASS",
+    "prefix": "pf-s02c3-cold-3",
+    "system_identifier": "7714149880261652524",
+    "seconds": 17.729,
+    "query": "\nparkfinder_sprint02c2_lab|PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\n\n",
+    "method": "pg_isready TCP + authenticated TCP SELECT 1; full schema/Auth/PostgREST ready before dependent use"
+  },
+  {
+    "id": "S3-BOOT-4",
+    "result": "PASS",
+    "prefix": "pf-s02c3-cold-4",
+    "system_identifier": "7714149959799930924",
+    "seconds": 14.923,
+    "query": "\nparkfinder_sprint02c2_lab|PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\n\n",
+    "method": "pg_isready TCP + authenticated TCP SELECT 1; full schema/Auth/PostgREST ready before dependent use"
+  },
+  {
+    "id": "S3-BOOT-5",
+    "result": "PASS",
+    "prefix": "pf-s02c3-cold-5",
+    "system_identifier": "7714150026662109228",
+    "seconds": 14.472,
+    "query": "\nparkfinder_sprint02c2_lab|PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\n\n",
+    "method": "pg_isready TCP + authenticated TCP SELECT 1; full schema/Auth/PostgREST ready before dependent use"
+  }
+]

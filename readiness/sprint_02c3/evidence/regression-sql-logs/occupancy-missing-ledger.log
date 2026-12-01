@@ -1,0 +1,5 @@
+
+
+
+ERROR:  OCCUPANCY_LEDGER_MISSING:payments
+CONTEXT:  PL/pgSQL function inline_code_block line 6 at RAISE

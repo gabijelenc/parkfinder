@@ -4,12 +4,12 @@
   "expected": "explicit refusal and transaction atomicity",
   "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
   "command": "python consolidation/sprint_02c2/run_validation.py :: X06",
-  "timestamp": "2026-11-30T23:12:05.843777+00:00",
+  "timestamp": "2026-12-01T02:08:03.872536+00:00",
   "candidate_sha": "FINAL_FREEZE_PENDING",
   "lab": {
-    "prefix": "pf-s02c2",
+    "prefix": "pf-s02c3-online-beta",
     "database": "parkfinder_sprint02c2_lab",
-    "system_identifier": "7714103266574282796"
+    "system_identifier": "7714150324554174508"
   },
   "evidence": "evidence/X06.json",
   "observed": "Full-field UUID collision in controlled staged input explicitly rejected; all persistent rows unchanged",

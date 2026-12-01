@@ -1,0 +1,69 @@
+[
+  {
+    "id": "S3-WEB-LOGIN-SEARCH",
+    "result": "PASS",
+    "observed": {
+      "native_login": true,
+      "public_cards": 68,
+      "bookable": 58,
+      "qa_cards": 0,
+      "no_session_override": true
+    }
+  },
+  {
+    "id": "S3-WEB-TWO-SESSIONS-CHECKIN",
+    "result": "PASS",
+    "observed": {
+      "independent_browser_contexts": 2,
+      "driver_and_operator_distinct": true,
+      "native_qr_validation": "PASS",
+      "SQL_status": "checked_in",
+      "physical_scan": "NOT RUN; masked manual token"
+    }
+  },
+  {
+    "id": "S3-WEB-EXTEND-CHECKOUT-HISTORY",
+    "result": "PASS",
+    "observed": {
+      "original": 3600,
+      "increment": 1800,
+      "final": 5400,
+      "quote_contract": "UUID",
+      "SQL_status": "completed",
+      "active_tokens": 0,
+      "completed_QR_buttons": 0,
+      "availability_released": true
+    }
+  },
+  {
+    "id": "S3-WEB-REFRESH-MODE-BOUNDARY",
+    "result": "PASS",
+    "observed": {
+      "denied": true,
+      "sandbox": false,
+      "offline": false,
+      "bridge": "undefined",
+      "native_refresh": true,
+      "reload_session": true
+    }
+  },
+  {
+    "id": "S3-WEB-SERVICES-10",
+    "result": "PASS",
+    "observed": {
+      "loads": 10,
+      "parking_reads_per_load": 1,
+      "blank_pages": 0,
+      "retries": 0,
+      "scope": "No shared simulated service orders offered online; academic services preserved separately"
+    }
+  },
+  {
+    "id": "S3-WEB-LOGOUT",
+    "result": "PASS",
+    "observed": {
+      "user": null,
+      "session_removed": true
+    }
+  }
+]

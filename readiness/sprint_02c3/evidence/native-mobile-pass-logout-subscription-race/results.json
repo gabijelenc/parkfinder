@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S3-MOBILE-FLOW-390",
+    "result": "PASS",
+    "observed": {
+      "checkout_total_accessible": 3600,
+      "extension_increment_accessible": 1800,
+      "new_total_accessible": 5400,
+      "keyboard_confirmation": "PASS",
+      "cancellation_SQL": "cancelled",
+      "hold_expiry_or_network_errors": "separate SQL/API negative cases"
+    }
+  },
+  {
+    "id": "S3-MOBILE-FLOW-320",
+    "result": "PASS",
+    "observed": {
+      "checkout_total_accessible": 3600,
+      "extension_increment_accessible": 1800,
+      "new_total_accessible": 5400,
+      "keyboard_confirmation": "PASS",
+      "cancellation_SQL": "cancelled",
+      "hold_expiry_or_network_errors": "separate SQL/API negative cases"
+    }
+  }
+]

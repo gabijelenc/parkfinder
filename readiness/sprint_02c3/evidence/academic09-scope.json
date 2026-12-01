@@ -1,0 +1,9 @@
+{
+  "scenario": "separate approved legacy academic compatibility only",
+  "migration09_sha256": "913a4347d1e6b01ef6f073fb7b9eafe83806427bd8b1e97d57a1fb0cc1298390",
+  "online_main_applied_09": false,
+  "cloud_execution": false,
+  "prefix": "pf-s02c3-academic-09",
+  "database": "parkfinder_caba_demo",
+  "system_identifier": "7714160339904114734"
+}

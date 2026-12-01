@@ -1,0 +1,173 @@
+CREATE OR REPLACE FUNCTION public.pf_calculate_quote_internal(p_facility_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_vehicle_type text, p_exclude_booking_id uuid DEFAULT NULL::uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public'
+AS $function$
+DECLARE
+  v_tz CONSTANT text := 'America/Argentina/Buenos_Aires';
+  v_fac record;
+  v_total_spaces integer;
+  v_vehicle_factor numeric;
+  v_cursor timestamptz := p_starts_at;
+  v_cursor_local timestamp;
+  v_next_hour_ts timestamptz;
+  v_seg_end timestamptz;
+  v_end_local timestamp;
+  v_end_label text;
+  v_seg_minutes integer;
+  v_seg_hours numeric;
+  v_peak_in_seg integer;
+  v_occ_ratio numeric;
+  v_occ_factor numeric;
+  v_local_hour integer;
+  v_dow integer;
+  v_peak_factor numeric;
+  v_weekend_factor numeric;
+  v_combined numeric;
+  v_sub_exact numeric;
+  v_total_exact numeric := 0;
+  v_duration_minutes integer;
+  v_duration_hours numeric;
+  v_base_subtotal numeric;
+  v_total_ars numeric;
+  v_effective_mult numeric;
+  v_peak_count integer := 0;
+  v_weekend_count integer := 0;
+  v_max_occ_factor numeric := 1.00;
+  v_max_occ_ratio numeric := 0;
+  v_segments jsonb := '[]'::jsonb;
+  v_safety integer := 0;
+BEGIN
+  SELECT id, base_hourly_rate, currency, total_spaces
+    INTO v_fac
+    FROM public.parking_facilities
+   WHERE id = p_facility_id;
+
+  IF NOT FOUND THEN
+    RETURN NULL;
+  END IF;
+
+  -- Effective capacity: prefer active physical spaces count when spaces exist, else total_spaces
+  SELECT GREATEST(
+    COALESCE((SELECT COUNT(*)::integer FROM public.parking_spaces WHERE facility_id = p_facility_id AND is_active), 0),
+    0
+  ) INTO v_total_spaces;
+  IF v_total_spaces = 0 THEN
+    v_total_spaces := GREATEST(COALESCE(v_fac.total_spaces, 0), 0);
+  END IF;
+
+  v_vehicle_factor := CASE p_vehicle_type
+    WHEN 'motorcycle' THEN 0.65
+    WHEN 'car'        THEN 1.00
+    WHEN 'suv'        THEN 1.30
+    WHEN 'van'        THEN 1.55
+    ELSE NULL
+  END;
+  IF v_vehicle_factor IS NULL THEN
+    RETURN NULL;
+  END IF;
+
+  v_duration_minutes := ROUND(EXTRACT(EPOCH FROM (p_ends_at - p_starts_at)) / 60.0)::integer;
+  IF v_duration_minutes <= 0 THEN
+    RETURN NULL;
+  END IF;
+  v_duration_hours := v_duration_minutes::numeric / 60.0;
+  v_base_subtotal := v_fac.base_hourly_rate * v_duration_hours;
+
+  WHILE v_cursor < p_ends_at AND v_safety < 100 LOOP
+    v_safety := v_safety + 1;
+    v_cursor_local := v_cursor AT TIME ZONE v_tz;
+    v_next_hour_ts := (date_trunc('hour', v_cursor_local) + interval '1 hour') AT TIME ZONE v_tz;
+    v_seg_end := LEAST(p_ends_at, v_next_hour_ts);
+    v_end_local := v_seg_end AT TIME ZONE v_tz;
+
+    IF to_char(v_end_local, 'YYYY-MM-DD') <> to_char(v_cursor_local, 'YYYY-MM-DD')
+       AND to_char(v_end_local, 'HH24:MI') = '00:00' THEN
+      v_end_label := '24:00';
+    ELSE
+      v_end_label := to_char(v_end_local, 'HH24:MI');
+    END IF;
+
+    v_seg_minutes := ROUND(EXTRACT(EPOCH FROM (v_seg_end - v_cursor)) / 60.0)::integer;
+    v_seg_hours := v_seg_minutes::numeric / 60.0;
+
+    v_peak_in_seg := public.pf_peak_concurrent_in_interval(p_facility_id, v_cursor, v_seg_end, p_exclude_booking_id);
+    v_occ_ratio := CASE WHEN v_total_spaces > 0 THEN LEAST(1.0, v_peak_in_seg::numeric / v_total_spaces::numeric) ELSE 1.0 END;
+    v_occ_factor := CASE
+      WHEN v_occ_ratio < 0.50 THEN 1.00
+      WHEN v_occ_ratio < 0.75 THEN 1.20
+      ELSE 1.40
+    END;
+
+    v_local_hour := EXTRACT(HOUR FROM v_cursor_local)::integer;
+    v_dow := EXTRACT(DOW FROM v_cursor_local)::integer;
+
+    v_peak_factor := CASE
+      WHEN (v_local_hour >= 8 AND v_local_hour < 10) OR (v_local_hour >= 17 AND v_local_hour < 20) THEN 1.15
+      ELSE 1.00
+    END;
+
+    v_weekend_factor := CASE
+      WHEN v_dow IN (0, 6) THEN 1.10
+      ELSE 1.00
+    END;
+
+    IF v_peak_factor > 1.00 THEN v_peak_count := v_peak_count + 1; END IF;
+    IF v_weekend_factor > 1.00 THEN v_weekend_count := v_weekend_count + 1; END IF;
+    IF v_occ_factor > v_max_occ_factor THEN v_max_occ_factor := v_occ_factor; END IF;
+    IF v_occ_ratio > v_max_occ_ratio THEN v_max_occ_ratio := v_occ_ratio; END IF;
+
+    v_combined := v_vehicle_factor * v_occ_factor * v_peak_factor * v_weekend_factor;
+    v_sub_exact := v_fac.base_hourly_rate * v_seg_hours * v_combined;
+    v_total_exact := v_total_exact + v_sub_exact;
+
+    v_segments := v_segments || jsonb_build_array(jsonb_build_object(
+      'date', to_char(v_cursor_local, 'YYYY-MM-DD'),
+      'dayOfWeek', v_dow,
+      'start', to_char(v_cursor_local, 'HH24:MI'),
+      'end', v_end_label,
+      'durationMinutes', v_seg_minutes,
+      'durationHours', ROUND(v_seg_hours, 6),
+      'peakConcurrent', v_peak_in_seg,
+      'occupancyRatio', ROUND(v_occ_ratio, 6),
+      'occupancyFactor', v_occ_factor,
+      'peakFactor', v_peak_factor,
+      'weekendFactor', v_weekend_factor,
+      'vehicleFactor', v_vehicle_factor,
+      'combinedMultiplier', ROUND(v_combined, 6),
+      'subtotalExact', ROUND(v_sub_exact, 6)
+    ));
+
+    v_cursor := v_seg_end;
+  END LOOP;
+
+  -- Single final rounding ONLY (matches JS Math.round for positive amounts)
+  v_total_ars := ROUND(v_total_exact, 0);
+  v_effective_mult := CASE WHEN v_base_subtotal > 0 THEN v_total_exact / v_base_subtotal ELSE 1 END;
+
+  RETURN jsonb_build_object(
+    'currency', COALESCE(v_fac.currency, 'ARS'),
+    'policyVersion', 'pf-v2-proposed-hourly-proration',
+    'rounding', 'single_final_round',
+    'quotedAt', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+    'baseRatePerHour', v_fac.base_hourly_rate,
+    'durationMinutes', v_duration_minutes,
+    'durationHours', ROUND(v_duration_hours, 6),
+    'baseSubtotal', ROUND(v_base_subtotal, 4),
+    'vehicleType', p_vehicle_type,
+    'vehicleFactor', v_vehicle_factor,
+    'hasPeak', v_peak_count > 0,
+    'peakSegmentsCount', v_peak_count,
+    'hasWeekend', v_weekend_count > 0,
+    'weekendSegmentsCount', v_weekend_count,
+    'maxOccupancyRatio', ROUND(v_max_occ_ratio, 6),
+    'maxOccupancyFactor', v_max_occ_factor,
+    'effectiveMultiplier', ROUND(v_effective_mult, 6),
+    'totalExact', ROUND(v_total_exact, 6),
+    'totalArs', v_total_ars,
+    'segments', v_segments,
+    'authority', 'supabase_postgresql'
+  );
+END;
+$function$

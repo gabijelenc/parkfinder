@@ -1,0 +1,8 @@
+01_backend_migration_applied|23|0|f|f|f|f|f|f
+
+NOTICE:  trigger "trg_profiles_updated_at" for relation "public.profiles" does not exist, skipping
+NOTICE:  trigger "trg_facilities_updated_at" for relation "public.parking_facilities" does not exist, skipping
+NOTICE:  trigger "trg_vehicles_updated_at" for relation "public.vehicles" does not exist, skipping
+NOTICE:  trigger "trg_bookings_updated_at" for relation "public.bookings" does not exist, skipping
+NOTICE:  trigger "trg_payments_updated_at" for relation "public.payments" does not exist, skipping
+NOTICE:  trigger "trg_vehicles_single_default" for relation "public.vehicles" does not exist, skipping

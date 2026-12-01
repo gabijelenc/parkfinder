@@ -1,0 +1,8 @@
+{
+  "known_private_values_scanned": 119,
+  "private_value_hits": [],
+  "raw_QR_hits": [],
+  "JWT_pattern_files_for_review": [],
+  "private_dump_or_journal_included": false,
+  "scope": "candidate tree text plus sanitized original execution logs; no private files are packaged"
+}

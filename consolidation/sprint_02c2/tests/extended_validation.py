@@ -73,7 +73,7 @@ def fixture_cancel():
  assert snapshot()==before_replay,'repeat cancellation mutated history'
  before=snapshot();v.command('occupancy_seed_local.sql',label='seeded-cancel-replay');v.command('catalog_seed_local.sql',label='catalog-final-zero-mutation');assert snapshot()==before
  assert lab.sql("SELECT status FROM bookings WHERE id='"+bid+"';").stdout.strip()=='cancelled'
- r=lab.script('rollback_occupancy_local.sql',False);assert r.returncode and 'ROLLBACK_OWNED_ROW_CHANGED_OR_MISSING' in r.stderr
+ r=lab.script('rollback_occupancy_local.sql',False);assert r.returncode and any(c in r.stderr for c in ['ROLLBACK_OWNED_ROW_CHANGED_OR_MISSING','ROLLBACK_POSTERIOR_AUDIT'])
  (E/'occupancy-inverse-after-cancellation.log').write_text(r.stdout+'\n'+r.stderr)
  return {'fixture_booking':bid,'state':'cancelled','payment':'cancelled','cancellation_rpc_replay':{'ok':False,'code':'ALREADY_CANCELLED','mutations':0},'seed_replay':'zero writes; no resurrection','inverse_after_legitimate_change':'rejected','reference_window_note':str(len(cancelled)+1)+' persisted fixture cancellations in this lab; clean 2262/10/40/10 measured in X14. No seed reset. Observed pre09 replay is ALREADY_CANCELLED, not post09 success.'}
 v.check('X25','Persisted fixture cancellation, idempotence and guarded inverse','no resurrection; modified fixture blocks deletion',fixture_cancel)

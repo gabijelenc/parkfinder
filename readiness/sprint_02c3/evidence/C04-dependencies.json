@@ -1,0 +1,122 @@
+{
+  "method": "catalog owner/ACL/config + lexical PLpgSQL calls + functional X/QA tests; dynamic SQL and extension internals require human review",
+  "functions": [
+    {
+      "signature": "pf_get_catalog_availability(timestamp with time zone,timestamp with time zone,text,numeric,boolean)",
+      "name": "pf_get_catalog_availability",
+      "schema": "public",
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "anon=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "definition_sha256": "3a6e1c9839716a4c301a644a9e0868cd8408864725472a7c56bb8d2005f9c494",
+      "lexical_pf_calls": [
+        "pf_calculate_quote_internal",
+        "pf_check_operating_hours",
+        "pf_default_vehicle_height",
+        "pf_find_available_space",
+        "pf_get_setting_int",
+        "pf_peak_concurrent_in_interval"
+      ]
+    },
+    {
+      "signature": "pf_peak_concurrent_in_interval(uuid,timestamp with time zone,timestamp with time zone,uuid)",
+      "name": "pf_peak_concurrent_in_interval",
+      "schema": "public",
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "definition_sha256": "336f9624b863ee01ee6702458d50d75c4d41abfcd94bf9290bcbb375f91a173a",
+      "lexical_pf_calls": []
+    },
+    {
+      "signature": "pf_get_setting_int(text,integer)",
+      "name": "pf_get_setting_int",
+      "schema": "public",
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "definition_sha256": "25f7db5e6ecb8e725f81f1d7c04f56f4ff5e7a35d338533d6b1c900004adba29",
+      "lexical_pf_calls": []
+    },
+    {
+      "signature": "pf_find_available_space(uuid,timestamp with time zone,timestamp with time zone,numeric,uuid)",
+      "name": "pf_find_available_space",
+      "schema": "public",
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "definition_sha256": "bb8d50bc9de3b8dd312c099c02d85ea010da7348003332942f7b09e05d04123b",
+      "lexical_pf_calls": []
+    },
+    {
+      "signature": "pf_default_vehicle_height(text)",
+      "name": "pf_default_vehicle_height",
+      "schema": "public",
+      "owner": "postgres",
+      "secdef": false,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "definition_sha256": "26b4ca7ec83bb528d38ad6da97b7114400da362c715bc08b689604e6b2b30125",
+      "lexical_pf_calls": []
+    },
+    {
+      "signature": "pf_check_operating_hours(uuid,timestamp with time zone,timestamp with time zone)",
+      "name": "pf_check_operating_hours",
+      "schema": "public",
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "definition_sha256": "5f09fed57d7675e788b6ec3139a05f82b979701ef1edae5941aea8c5edf1e609",
+      "lexical_pf_calls": []
+    },
+    {
+      "signature": "pf_calculate_quote_internal(uuid,timestamp with time zone,timestamp with time zone,text,uuid)",
+      "name": "pf_calculate_quote_internal",
+      "schema": "public",
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "definition_sha256": "371d1bd08e4a6e3aef28f0e9c493c5d2b01f2c02b3cb68c1a43d4e09a1e4adcb",
+      "lexical_pf_calls": [
+        "pf_peak_concurrent_in_interval"
+      ]
+    }
+  ],
+  "tracked_dependencies": "pg_proc|18021|pg_language|13573|n\npg_proc|18021|pg_namespace|2200|n\npg_proc|18024|pg_language|13573|n\npg_proc|18024|pg_namespace|2200|n\n"
+}

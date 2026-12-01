@@ -1,0 +1,35 @@
+{
+  "id": "S3-RACE-booking_inverse",
+  "result": "PASS",
+  "prefix": "pf-s02c3-race-final-4",
+  "system_identifier": "7714157661639172140",
+  "command": "python readiness/sprint_02c3/tests/rollback_races.py --case booking_inverse",
+  "before": {
+    "audit": 15,
+    "events": 15,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 5,
+    "payments": 5,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "after": {
+    "audit": 15,
+    "events": 15,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 5,
+    "payments": 5,
+    "favorites": 0,
+    "facilities": 11
+  },
+  "observed": {
+    "inverse_lock_acquired_first": true,
+    "concurrent_rpc_code": "FACILITY_NOT_FOUND",
+    "writer_silent_loss": false,
+    "original_bookings": 5,
+    "new_quote_rows": "0"
+  },
+  "isolation": "fresh own network/volume; local real Auth/REST; no external target"
+}

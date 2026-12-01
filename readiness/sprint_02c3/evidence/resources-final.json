@@ -1,0 +1,111 @@
+[
+  {
+    "prefix": "pf-s02c3-online-beta",
+    "network_id": "c67bff05eecf6bbb67fdee8234259cbc12a1bf65b3ce90718ac1e5912b28dcb6",
+    "internal": true,
+    "containers": [
+      {
+        "name": "pf-s02c3-online-beta-curl",
+        "id": "41e5d92fcf3908d92a3d439971a9f0d4464a6382621c3e5adb7f2ecef3893449",
+        "image_id": "sha256:8b6d9746a2db43a95695c08b5c455407364660ea21d58745c3d3085873542ee3",
+        "published_ports": 0,
+        "mounts": []
+      },
+      {
+        "name": "pf-s02c3-online-beta-auth",
+        "id": "6512371e69ce540b5f4bc85d94c28813dbcefef4854eb6e35bdc78d9420bbb8b",
+        "image_id": "sha256:cbabb0c48680f08954ce46d074d21ae6a46d036fcd22d40d0c5dcbe0ffd50833",
+        "published_ports": 0,
+        "mounts": []
+      },
+      {
+        "name": "pf-s02c3-online-beta-rest",
+        "id": "aacdddb3b342be4c67cfcd434cd98dde1f3db9956809f534241081547b6fccc3",
+        "image_id": "sha256:b2072864bba245c4c3aca1cab56612e7142c5a98c09f80528f70235ca443f3a3",
+        "published_ports": 0,
+        "mounts": []
+      },
+      {
+        "name": "pf-s02c3-online-beta-pg",
+        "id": "f3de1b2763efb2d9aaf756905273c938358fa3d9de7f2b52e8704dd48c6c2b7d",
+        "image_id": "sha256:850a2f036953dbe09006295666ee46737e4a15f9ede370bf3bf5718ec0a9e087",
+        "published_ports": 0,
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "pf-s02c3-online-beta-data",
+            "destination": "/var/lib/postgresql/data"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "prefix": "pf-s02c3-academic",
+    "network_id": "b313a1d7e6c38c2626e9b2a6086c4af87ceaf807affe263052f78ddfb6279b63",
+    "internal": true,
+    "containers": [
+      {
+        "name": "pf-s02c3-academic-http",
+        "id": "67ad6034fec5a2e661c339d419d6ee5d27c5e566d1d2b02f248982f5cf1041e7",
+        "image_id": "sha256:8b6d9746a2db43a95695c08b5c455407364660ea21d58745c3d3085873542ee3",
+        "published_ports": 0,
+        "mounts": []
+      },
+      {
+        "name": "pf-s02c3-academic-pg",
+        "id": "84a98860f8a0b71cf49153bb8e5de08459906eef34a116fa0568e222902ff551",
+        "image_id": "sha256:850a2f036953dbe09006295666ee46737e4a15f9ede370bf3bf5718ec0a9e087",
+        "published_ports": 0,
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "2661b42c9b4762ad2141225a9aceaa8c46f5df3d6c4bb73d6f3f92496b7dc876",
+            "destination": "/var/lib/postgresql/data"
+          }
+        ]
+      },
+      {
+        "name": "pf-s02c3-academic-rest",
+        "id": "fe0b77a684726a263d53d228209174e4c1ebf19d4c20bb971425156d6b39eafb",
+        "image_id": "sha256:b2072864bba245c4c3aca1cab56612e7142c5a98c09f80528f70235ca443f3a3",
+        "published_ports": 0,
+        "mounts": []
+      }
+    ]
+  },
+  {
+    "prefix": "pf-s02c3-academic-09",
+    "network_id": "d5bc879a4f05b71247434b9cda8bdd9579f9c6e8f2e2ff2a7af7a7a9788a6f1e",
+    "internal": true,
+    "containers": [
+      {
+        "name": "pf-s02c3-academic-09-pg",
+        "id": "2b9ea8234d696317d6857516047e0c73a116d17f293c69b7e2ee4540ddc50fb3",
+        "image_id": "sha256:850a2f036953dbe09006295666ee46737e4a15f9ede370bf3bf5718ec0a9e087",
+        "published_ports": 0,
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "3ce848cc8a38b08090abdd8cb77715f6471083eb86343be457095ddf60cf4e68",
+            "destination": "/var/lib/postgresql/data"
+          }
+        ]
+      },
+      {
+        "name": "pf-s02c3-academic-09-rest",
+        "id": "6d9e12cd83ed61ab7978b71002f6273e1352541a32b4ecfb7e19381fc16569b7",
+        "image_id": "sha256:b2072864bba245c4c3aca1cab56612e7142c5a98c09f80528f70235ca443f3a3",
+        "published_ports": 0,
+        "mounts": []
+      },
+      {
+        "name": "pf-s02c3-academic-09-http",
+        "id": "9593fe652eca78b67663f850fd4e890c8b436bb0af7addc798d7e9f6408f43d5",
+        "image_id": "sha256:8b6d9746a2db43a95695c08b5c455407364660ea21d58745c3d3085873542ee3",
+        "published_ports": 0,
+        "mounts": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "anonymous_manipulated_include_qa": true,
+  "qa_exposed": 3,
+  "result": "CONFIRMED_DEFECT; explicit hardening required"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "signature": "pf_calculate_quote_internal(uuid,timestamp with time zone,timestamp with time zone,text,uuid)",
+    "raw_md5": "c3d38b1b2fcae4a00bd905b69469496b",
+    "cloud_lf_md5": "287d6ec598227e72979c34eb5d73ec98",
+    "local_md5": "287d6ec598227e72979c34eb5d73ec98",
+    "cr": 167,
+    "all_cr_are_crlf": true,
+    "normalized_bytes_equal": true,
+    "owner_acl_config_return": "PASS",
+    "acl": [
+      "postgres=X/postgres"
+    ],
+    "definition_sha256": "aedaab4a12439e00041d2055227d92d795bb8c5a2732cfe7b8a8489c5f4b81ed"
+  },
+  {
+    "signature": "pf_get_catalog_availability(timestamp with time zone,timestamp with time zone,text,numeric,boolean)",
+    "raw_md5": "5e8da26f2d2caad588afca21be889af5",
+    "cloud_lf_md5": "12527597ad618d5ac57e804a44f3ca1a",
+    "local_md5": "12527597ad618d5ac57e804a44f3ca1a",
+    "cr": 191,
+    "all_cr_are_crlf": true,
+    "normalized_bytes_equal": true,
+    "owner_acl_config_return": "PASS",
+    "acl": [
+      "postgres=X/postgres",
+      "anon=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "definition_sha256": "40e6c6af988b16161edc76f5703a9a89e8ff1a5a2d00adbd5b1fe491ce37f657"
+  }
+]

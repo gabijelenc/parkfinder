@@ -1,0 +1,4 @@
+X18 PASS {'full_facility_hold': 'NO_AVAILABILITY', 'anonymous_write': 'denied', 'foreign_vehicle_write': 'denied', 'foreign_bookings': 0}
+X19 PASS {'capacity_mismatches': 0, 'active_overlaps': 0, 'unvalidated_constraints': 0, 'foreign_keys': 'enforced throughout'}
+X20 PASS {'public_catalog_count': 68, 'qa_exposed': 0}
+VALIDATION_COMPLETE latest=Counter({'PASS': 20}); retained_historical_failures=1

@@ -1,0 +1,228 @@
+{
+  "id": "S3-RECOVERY-SYNTHETIC",
+  "result": "PASS",
+  "C22": "BLOCKED_PENDING_OWNER_AUTHORIZATION",
+  "source": {
+    "prefix": "pf-s02c3-online-beta",
+    "system_identifier": "7714150324554174508"
+  },
+  "target": {
+    "prefix": "pf-s02c3-recovery",
+    "system_identifier": "7714167107361558573",
+    "internal_network": true,
+    "published_ports": 0,
+    "Auth_REST_external_services": 0
+  },
+  "consistent_exported_snapshot": true,
+  "snapshot_id": "0000002B-00000090-1",
+  "backup_sha256": {
+    "database.dump": "d653c291402790ee95f8c424c0dce1ec0d9d0a83db277e79b1e1879e6fff3d43",
+    "roles.sql": "ded3703f35357e617a9fd918968e608e64f6c2fe7afae53dc4a461d723ea6be2"
+  },
+  "table_and_metadata_fingerprints_equal": true,
+  "fingerprints": {
+    "auth.audit_log_entries": {
+      "count": 113,
+      "sha256": "7e8908f02e12b0d5a100b7780faa5914965f04a51ff54e66912c33a708311d48"
+    },
+    "auth.flow_state": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.identities": {
+      "count": 7,
+      "sha256": "0fc7c9001ee402b0cf1f6f9a00be9c7801da0d2b0d494cedc23e4afce424653d"
+    },
+    "auth.instances": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_amr_claims": {
+      "count": 24,
+      "sha256": "579716ba43fa23ed8fbbeb87ec6c9a4791632df2da04ba4869e61e09a5079796"
+    },
+    "auth.mfa_challenges": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_factors": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_authorizations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_clients": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_consents": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.one_time_tokens": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.refresh_tokens": {
+      "count": 24,
+      "sha256": "65031e53a272c87f6480593b80916b1bd8ba54e6643e7f90572b4e0812af9638"
+    },
+    "auth.saml_providers": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.saml_relay_states": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.schema_migrations": {
+      "count": 64,
+      "sha256": "703b05f364ea175eb90054ccd44999c4e5322f51c7d75a5e9d4ad248fe0dca34"
+    },
+    "auth.sessions": {
+      "count": 24,
+      "sha256": "e43acab9144647496c967f5c9f63baca1f5c3c0c6a7349806d9f2a3809bf1342"
+    },
+    "auth.sso_domains": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.sso_providers": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.users": {
+      "count": 7,
+      "sha256": "258707623c91d5945ec10d7cbc8c0648a0d9d1505375e7e6fb50cc4b79036a73"
+    },
+    "pf_consolidation.inserted_records": {
+      "count": 18489,
+      "sha256": "85ade89e055b47f25967bfa90d3f2cd7804dfcf58584d830adfeddbb0fcb1900"
+    },
+    "pf_consolidation.lab_identity": {
+      "count": 1,
+      "sha256": "a13476360abb1b6cc43e8c9cbde5541c5f86df44f9ad27cf4d7b8af100c4750f"
+    },
+    "public.audit_logs": {
+      "count": 2369,
+      "sha256": "1b0781e6178e56ad6d01413a863ab6105436b680677f892c231fd5c725f3deb9"
+    },
+    "public.booking_access_tokens": {
+      "count": 38,
+      "sha256": "7f2b738769d188b903b61eecea97d58e3b8ecc86246f324702746aac1ae04275"
+    },
+    "public.booking_events": {
+      "count": 2355,
+      "sha256": "707670aea6f3ff2b93274a1de4aea7e980aa3bedc47251c15e591a1121602f99"
+    },
+    "public.booking_extension_quotes": {
+      "count": 13,
+      "sha256": "a2707ca62d3749704534fd0fbd46767cf4c10d64d10c1af5722c966791965406"
+    },
+    "public.bookings": {
+      "count": 2290,
+      "sha256": "7c6bef173fb6c6f624b5d598a123f7b0328eee9b881fc9722a879c64d4ba44d0"
+    },
+    "public.facility_vehicle_types": {
+      "count": 211,
+      "sha256": "95eb3f35f8e4524dc744345b933c34e8baf6f69ac3a7d9755b600f50e73a05e8"
+    },
+    "public.favorite_destinations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public.favorite_garages": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public.notification_preferences": {
+      "count": 42,
+      "sha256": "5eaeb7bb3abe62e2909a1fd9e25f09958542882f58adec0dbbbf41d2a0da6ed3"
+    },
+    "public.notifications": {
+      "count": 25,
+      "sha256": "531e2e96b24d88310546766120f08852fb998640fb2856abd664c5c543ddfdab"
+    },
+    "public.operating_hours": {
+      "count": 497,
+      "sha256": "069341bf018a02889fea3f248183a05c4658bc69c3761be927f5c43b8abf3483"
+    },
+    "public.operator_assignments": {
+      "count": 2,
+      "sha256": "ab082618e58226bb4b24b7d22937cf914846f10c8fda94b304e10af8ebae98e0"
+    },
+    "public.parking_amenities": {
+      "count": 426,
+      "sha256": "864630e7fb7a86fa1d1e2589ec4adb5a8a7611f65c54e6702b9a8df76098d144"
+    },
+    "public.parking_facilities": {
+      "count": 71,
+      "sha256": "6aeb3501737366e7f31a1822b8e5bcd8050493e7bf47f021ae013f63ba77ae12"
+    },
+    "public.parking_owners": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public.parking_spaces": {
+      "count": 4629,
+      "sha256": "dbfd29d747c9dbf2c8b335316326624ca59fb0291cfd3f71d1e15807d4d9f463"
+    },
+    "public.payment_events": {
+      "count": 2300,
+      "sha256": "890c1bda3f8b7321a40964f7d7ba513aefc9a840b56438acd943077b88b3b776"
+    },
+    "public.payments": {
+      "count": 2290,
+      "sha256": "710bba9b79dfa71454d12ee60acb843f3d69ef4702d40b8becd8a26aa883c30b"
+    },
+    "public.pricing_rules": {
+      "count": 10,
+      "sha256": "c9f6038bdd93dc7854d6d889e95ed034d167829f9f08fe281d8ff5e74d98eb41"
+    },
+    "public.profiles": {
+      "count": 7,
+      "sha256": "d8728725c068c2aaf0ac6b9d6f7fe0ee6023b1387816f54313cad0424a6a4e1e"
+    },
+    "public.reviews": {
+      "count": 24,
+      "sha256": "686e37c0a11a33125538e628a96d7041f1f2294083e6e3f36f76c8850c0742ec"
+    },
+    "public.system_settings": {
+      "count": 5,
+      "sha256": "e2e591b06eb837c6025694d8e10e18b39a60056673993fdd5ea89637dedf240b"
+    },
+    "public.user_roles": {
+      "count": 7,
+      "sha256": "58e8f235ac66c525977af655bd6b75a18e692a2541e095112a4e7660f615488f"
+    },
+    "public.vehicles": {
+      "count": 2267,
+      "sha256": "9fa69cdae43a43c1be9818f62effa651431409c3fcfb558e66512d184ea40ab5"
+    },
+    "__definitions": {
+      "sha256": "d66e3ae0b1f51f5b03043a44f0f371a814c926e690b775d19aad5fdcccb6ec47"
+    },
+    "__policies": {
+      "sha256": "2a60510d591aaa3ca43892d9e74ba4901c4fe562e2ba2f826db244114e0062a4"
+    },
+    "__roles": {
+      "sha256": "2d41d38640065ea917a29ee9f641b2f3dc4bdb8a14da0bef3ace848e6f097e74"
+    },
+    "__grants": {
+      "sha256": "2840310e6c4d5189ea43f95a9e8117e9fa9b2d9c93c3961ac7d87edf0b8b3a17"
+    },
+    "__constraints": {
+      "sha256": "1721340cf015675627a97cc02d16f77fe2aba6dcc01f7ea61395e7d027754e92"
+    },
+    "__extensions": {
+      "sha256": "b1f93b69556531b50dfbe9959bd6e2d0365fc0106cb9bee32cbdf5b2fb941a44"
+    }
+  },
+  "restore_seconds": 8.372,
+  "total_seconds": 25.171,
+  "restored_lab_guard": "REFUSED due to different cluster identity; no rebind",
+  "real_backup_accessed": false,
+  "scope": "synthetic SQL/Auth records/roles/functions/RLS/constraints/extensions only; no hosted Storage objects, Vault external key material or Edge code"
+}

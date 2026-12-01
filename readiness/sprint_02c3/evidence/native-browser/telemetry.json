@@ -1,0 +1,19 @@
+{
+  "js": [],
+  "console": [],
+  "http": [],
+  "failed": [
+    {
+      "url": "http://127.0.0.1:3313/api/auth/v1/logout?scope=global",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
+  "external": [],
+  "mock_requests": [],
+  "logout204": [
+    {
+      "url": "http://127.0.0.1:3313/api/auth/v1/logout?scope=global",
+      "status": 204
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "drivers": [
+    {
+      "id": "2f8d7017-838c-5d45-8811-42266519b07b",
+      "email": "online-driver-1@example.invalid",
+      "purpose": "online beta driver",
+      "role": "driver"
+    },
+    {
+      "id": "fae2ca3b-1068-57c5-a27a-0f4c91cfd145",
+      "email": "online-driver-2@example.invalid",
+      "purpose": "online beta driver",
+      "role": "driver"
+    }
+  ],
+  "operators": [
+    {
+      "user_id": "66f13bf7-895e-5d1c-970d-f110d7af9a7d",
+      "email": "online-operator-1@example.invalid",
+      "role": "operator",
+      "facility_id": "9277bbf9-ff44-55d9-90cd-d0f05e6c51ad",
+      "facility_slug": "caba-demo-01-agronomia"
+    },
+    {
+      "user_id": "67f400be-01bf-5835-9c94-d3e76be4b52f",
+      "email": "online-operator-2@example.invalid",
+      "role": "operator",
+      "facility_id": "b307cb52-3d67-5263-b54a-45f45d34d521",
+      "facility_slug": "caba-demo-02-almagro"
+    }
+  ],
+  "credential_delivery": "Private owner terminal/state only; not included",
+  "cloud_accounts_created": false
+}

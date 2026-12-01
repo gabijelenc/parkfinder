@@ -1,0 +1,28 @@
+X01 PASS {'missing_session': 'rejected', 'wrong_database': 'rejected', 'rows_schema_acl': 'unchanged'}
+X02 PASS All catalog inserts rolled back; exact public/Auth rows and schema/ACL preserved
+X03 PASS {'parking_facilities': 60, 'parking_spaces': 3900, 'operating_hours': 420, 'parking_amenities': 360, 'facility_vehicle_types': 177}
+X04 PASS {'inserted': [0, 0, 0, 0, 0], 'all_row_hashes_schema_acl_equal': True}
+X05 PASS {'original_tables': 43, 'original_bookings': 5, 'original_payments': 5, 'preserved': True}
+X06 PASS Full-field UUID collision in controlled staged input explicitly rejected; all persistent rows unchanged
+X07 PASS {'baseline_equal': True, 'owned_manifest_rows': '0'}
+X08 PASS {'parking_facilities': 60, 'parking_spaces': 3900, 'operating_hours': 420, 'parking_amenities': 360, 'facility_vehicle_types': 177}
+X09 PASS Favorite from authenticated customer blocks inverse; no row loss; exact dependency reported; forward repair required
+X10 PASS {'admin_provisioned': 3, 'own_profiles_only': True, 'invalid_jwt': 401, 'metadata_admin_ignored': True, 'direct_role_escalation': 'denied'}
+X11 PASS {'vehicles': 2262, 'bookings': 2262, 'payments': 2262, 'booking_events': 2262, 'payment_events': 2262, 'audit_logs': 2262}
+X12 PASS Only 13572 exact manifest-owned rows removed; every other public/Auth row and schema/ACL preserved; fresh import recalculates quotedAt and default vehicle updated_at (not replay). Original FAIL retained and expectation corrected with this m
+X13 PASS Zero writes; all public/Auth snapshots and schema/ACL equal
+X14 PASS {'full': 10, 'empty': 10, 'partial': 40, 'occupied': 2262}
+X15 PASS {'ledger_mismatches': 0, 'fixtures_on_original_facilities': 0, 'payment_method': 'pending test pay_at_garage', 'external_ids': 0}
+X16 PASS {'booking_id': '08847dc4-f6af-42e0-92cd-a518873aa511', 'quote_id': '3d3192cf-959a-4618-b8b4-2c145c089b64', 'status': 'cancelled', 'active_qr': 0, 'foreign_cancel': 'denied', 'seed_replay_after_extension_cancel': 'zero changes'}
+X17 PASS {'requests': 2, 'successful_holds': 1, 'loser_codes': ['NO_AVAILABILITY']}
+X18 FAIL foreign booking rows visible
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/consolidation/sprint_02c2/run_validation.py", line 166, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/parkfinder-s02c3/consolidation/sprint_02c2/run_validation.py", line 149, in main
+    check('X18','Availability and RLS negative cases','no full/anonymous/foreign writes',boundaries)
+  File "/workspace/parkfinder-s02c3/consolidation/sprint_02c2/run_validation.py", line 20, in check
+    if row['result']=='FAIL':raise RuntimeError('STOP '+id+'; original result retained')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: STOP X18; original result retained

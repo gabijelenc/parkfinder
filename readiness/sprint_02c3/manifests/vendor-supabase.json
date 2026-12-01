@@ -1,0 +1,7 @@
+{
+  "version": "2.120.0",
+  "npm_integrity": "sha512-OYTEJXaNElU3rx1lyIIsaA2kiGGN0yKDCWRhoYfL528hHyHAjiHaQw8Hulte+xRTaUkYLOCs2USyaGiL9xgRlA==",
+  "source": "https://registry.npmjs.org/@supabase/supabase-js/-/supabase-js-2.120.0.tgz",
+  "file": "vendor/supabase-js-2.120.0.js",
+  "sha256": "41d8bb734a812c41b876a55beb410fe817b5f3910effa2c0cae5199efdd1e474"
+}

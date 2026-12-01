@@ -1,0 +1,1 @@
+X28 PASS {'financial_amount_drift': 'STOP; full rollback; no silent repair', 'final_replays': {'catalog_seed_local.sql': {'public_deletes': 0, 'public_inserts': 0, 'public_updates': 0}, 'occupancy_seed_local.sql': {'public_deletes': 0, 'public_inser

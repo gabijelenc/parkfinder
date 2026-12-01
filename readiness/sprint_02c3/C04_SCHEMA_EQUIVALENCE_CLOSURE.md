@@ -1,0 +1,11 @@
+# C04 — schema equivalence closure and explicit delta
+
+Evidence: reference/C04-records.json, C04-function-1.bin, C04-function-2.bin and evidence/C04-equivalence.json. Definitions were Base64-decoded directly to bytes. Function 1 raw MD5 `c3d38b1b2fcae4a00bd905b69469496b`, LF MD5 `287d6ec598227e72979c34eb5d73ec98`, 167 CR, all CRLF. Function 2 raw MD5 `5e8da26f2d2caad588afca21be889af5`, LF MD5 `12527597ad618d5ac57e804a44f3ca1a`, 191 CR, all CRLF. Normalized byte equality independently PASS.
+
+Both return jsonb, owner postgres, SECURITY DEFINER, search_path pg_catalog/public. Internal quote EXECUTE: postgres only. Public availability EXECUTE: postgres/anon/authenticated. Exact observed ACL arrays were compared before changing semantics. No line-ending migration exists and the original binaries are not automatically installed.
+
+Dependency inventory: evidence/C04-dependencies.json records referenced local functions, owners, ACLs, search paths, definition SHA256, tracked pg_depend edges and lexical PL/pgSQL calls. PostgreSQL does not exhaustively track string-body dependencies; static inventory is paired with functional X/QA/security/financial tests. Extension implementation internals and arbitrary dynamic SQL are not certified identical to a live cloud database; no new remote inspection occurred. The supplied read-only C04 capture establishes the observed-reference equivalence, not whole-project cloud identity.
+
+Additional real authorization defect: anonymous p_include_qa=true exposed three QA rows. Original observation is immutable in C04-baseline-QA-exposure.json. The separate catalog_qa_visibility_local.sql removes only that authorization predicate. qa_quote_hold_access_local.sql closes direct quote/hold access too, while retaining trusted SQL fixture access. Both anonymous and genuine driver manipulated calls are tested after hardening. Final hashes intentionally differ for hardened functions; expected source fingerprints were not merely replaced to bypass a STOP.
+
+**C04: PASS for supplied exact-reference equivalence and tested explicit hardening.** Any future remote migration must compare the then-effective definitions/ACL/dependencies and review this semantic delta; it is not auto-authorized by this result.

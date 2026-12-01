@@ -1,0 +1,15 @@
+{
+  "page": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "http": [
+    {
+      "path": "http://127.0.0.1:3313/api/rest/v1/rpc/pf_get_catalog_availability",
+      "status": 401
+    }
+  ],
+  "failed": [],
+  "external": [],
+  "mock": []
+}

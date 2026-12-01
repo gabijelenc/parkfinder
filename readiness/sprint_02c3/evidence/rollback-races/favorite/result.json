@@ -1,0 +1,33 @@
+{
+  "id": "S3-RACE-favorite",
+  "result": "PASS",
+  "prefix": "pf-s02c3-race-final-8",
+  "system_identifier": "7714158078664110125",
+  "command": "python readiness/sprint_02c3/tests/rollback_races.py --case favorite",
+  "before": {
+    "audit": 15,
+    "events": 15,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 5,
+    "payments": 5,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "after": {
+    "audit": 15,
+    "events": 15,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 5,
+    "payments": 5,
+    "favorites": 1,
+    "facilities": 71
+  },
+  "observed": {
+    "favorite": "preserved",
+    "inverse": "refused",
+    "no_partial_delete": true
+  },
+  "isolation": "fresh own network/volume; local real Auth/REST; no external target"
+}

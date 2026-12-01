@@ -1,0 +1,13 @@
+OK supabase/migrations/20261126000100_profiles_roles.sql
+OK supabase/migrations/20261126000200_auth_user_trigger.sql
+OK supabase/migrations/20261126000300_parking_facilities.sql
+OK supabase/migrations/20261126000400_consolidated_schema.sql
+OK supabase/migrations/20261126000500_driver_security.sql
+OK supabase/sprint_02c/01_backend_migration.sql
+OK supabase/sprint_02c/02_demo_seed.sql
+OK supabase/sprint_02c/04_qa_catalog_isolation.sql
+OK supabase/sprint_02c/05_sprint_02c1_payment_extension_hardening.sql
+OK supabase/sprint_02c/06_sprint_02c1_analytics_grouping_fix.sql
+OK supabase/sprint_02c/08_sprint_02c1_extension_revalidation.sql
+SKIP migration 09: Sprint 2C.3 preserves pre-09 contract
+READY: dedicated internal network; zero published container ports

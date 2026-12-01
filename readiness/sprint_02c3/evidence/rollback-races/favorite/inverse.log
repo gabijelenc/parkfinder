@@ -1,0 +1,5 @@
+
+
+
+ERROR:  ROLLBACK_DEPENDENCIES:favorite_garages_facility_id_fkey:1
+CONTEXT:  PL/pgSQL function inline_code_block line 16 at RAISE

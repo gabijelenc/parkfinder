@@ -1,0 +1,18 @@
+{
+  "id": "X18",
+  "objective": "Availability and RLS negative cases",
+  "expected": "no full/anonymous/foreign writes",
+  "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
+  "command": "python consolidation/sprint_02c2/run_validation.py :: X18",
+  "timestamp": "2026-12-01T02:09:41.702435+00:00",
+  "candidate_sha": "FINAL_FREEZE_PENDING",
+  "lab": {
+    "prefix": "pf-s02c3-online-beta",
+    "database": "parkfinder_sprint02c2_lab",
+    "system_identifier": "7714150324554174508"
+  },
+  "evidence": "evidence/X18.json",
+  "observed": "foreign booking rows visible",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/parkfinder-s02c3/consolidation/sprint_02c2/run_validation.py\", line 17, in check\n    try:row['observed']=fn();row['result']='PASS'\n                        ^^^^\n  File \"/workspace/parkfinder-s02c3/consolidation/sprint_02c2/run_validation.py\", line 147, in boundaries\n    status,rows=lab.api('rest','/bookings?select=id',bearer=tb);assert_(status==200 and rows==[],'foreign booking rows visible')\n                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/parkfinder-s02c3/consolidation/sprint_02c2/run_validation.py\", line 23, in assert_\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: foreign booking rows visible\n",
+  "result": "FAIL"
+}

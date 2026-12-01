@@ -1,0 +1,34 @@
+{
+  "id": "S3-RACE-quote_writer",
+  "result": "PASS",
+  "prefix": "pf-s02c3-race-final-1",
+  "system_identifier": "7714157273435492396",
+  "command": "python readiness/sprint_02c3/tests/rollback_races.py --case quote_writer",
+  "before": {
+    "audit": 2277,
+    "events": 2277,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 2267,
+    "payments": 2267,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "after": {
+    "audit": 2277,
+    "events": 2277,
+    "quotes": 1,
+    "tokens": 5,
+    "bookings": 2267,
+    "payments": 2267,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "observed": {
+    "writer_committed_first": true,
+    "inverse": "refused without mutation",
+    "retry_preserves_dependency": true,
+    "financial_activity": false
+  },
+  "isolation": "fresh own network/volume; local real Auth/REST; no external target"
+}

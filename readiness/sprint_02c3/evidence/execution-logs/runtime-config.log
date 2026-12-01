@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/runtime_config_cases.py", line 17, in <module>
+    p=b.new_page();req=[];p.on('request',lambda r:req.append(r.url));p.goto('http://127.0.0.1:3343/?mode=ACADEMIC_LOCAL&offline=1');p.wait_for_selector('#online-runtime-error');assert expected in p.locator('#online-runtime-error').inner_text();assert p.evaluate('ParkFinderRuntime.valid')==False;assert not any('/api/' in u or 'documentary-project.invalid' in u for u in req);rows.append({'id':'S3-CONFIG-'+id,'result':'PASS','observed':{'explicit_error':expected,'backend_requests':0,'silent_fallback':False}});p.close()
+                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

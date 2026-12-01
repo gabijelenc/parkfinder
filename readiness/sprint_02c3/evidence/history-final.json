@@ -1,0 +1,18 @@
+{
+  "public.bookings": {
+    "original_rows": 5,
+    "original_hashes_preserved": true
+  },
+  "public.payments": {
+    "original_rows": 5,
+    "original_hashes_preserved": true
+  },
+  "public.parking_facilities": {
+    "original_rows": 11,
+    "original_hashes_preserved": true
+  },
+  "public.parking_spaces": {
+    "original_rows": 729,
+    "original_hashes_preserved": true
+  }
+}

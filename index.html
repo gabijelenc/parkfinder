@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="runtime-config.js"></script>
+<script src="runtime-mode.js"></script>
+<script src="vendor/supabase-js-2.120.0.js"></script>
 <script src="integration-preferences.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,6 +33,7 @@
 <script src="vendor/leaflet.js"></script>
 <script src="core-booking.js"></script>
 <script src="supabase-client.js"></script>
+<script src="online-module.js"></script>
 <script src="sprint2c-app.js"></script>
 </head>
 <body>
@@ -2003,7 +2008,7 @@ async function geocodeAddress(rawAddress) {
   }
 
   // 3. Free OSM Nominatim lookup when online
-  if (!state.offline && typeof fetch === 'function') {
+  if (!state.offline && typeof fetch === 'function' && !(window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline)) {
     try {
       const controller = new AbortController();
       const timer = setTimeout(function () { controller.abort(); }, 5000);
@@ -4226,7 +4231,7 @@ function cancelBooking(id) {
   return res;
 }
 
-function openBookingQr(booking) {
+async function openBookingQr(booking) {
   const container = q('#qrModal');
   if (!container) return;
   booking = getBookings().find(b => b.id===booking.id || (b.uuid && b.uuid===booking.uuid)) || booking;
@@ -4234,6 +4239,16 @@ function openBookingQr(booking) {
     state.qrBooking=null;closeModal('qrModal');
     toast(state.lang==='en'?'QR unavailable: this reservation is no longer active.':'QR no disponible: esta reserva ya no está activa.','err');
     return;
+  }
+  let onlineToken=null;
+  if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) {
+    const key='parkfinder.online.qr.'+booking.uuid;
+    onlineToken=sessionStorage.getItem(key);
+    if (!onlineToken) {
+      const result=await window.ParkFinderSupabase.getNativeClient().rpc('pf_driver_issue_qr',{p_booking_id:booking.uuid});
+      if(result.error || !result.data || !result.data.ok){toast(state.lang==='en'?'Could not issue access token. Sign in and retry.':'No se pudo emitir el token de acceso. Ingresá y reintentá.','err');return;}
+      onlineToken=result.data.token;sessionStorage.setItem(key,onlineToken);
+    }
   }
   state.qrBooking = booking;
 
@@ -4243,7 +4258,8 @@ function openBookingQr(booking) {
         '<div><h3 id="bookingQrTitle">' + escapeHtml(t('bookings.qrTitle')) + '</h3><p class="modal-sub">' + escapeHtml(t('bookings.qrSubtitle')) + '</p></div>' +
         '<button class="icon-btn" type="button" data-close="qrModal" aria-label="' + escapeHtml(t('common.close')) + '">×</button>' +
       '</div>' +
-      '<div class="qr-detail">' + qrSvg(booking.id) + '<div class="qr-caption">' + escapeHtml(t('success.qrCaption')) + '</div><code>' + escapeHtml(booking.id) + '</code></div>' +
+      '<div class="qr-detail">' + (onlineToken ? '<p>'+escapeHtml(state.lang==='en'?'Illustrative QR — use the secure token below. No physical scanning is claimed.':'QR ilustrativo: usá el token seguro. No se valida escaneo físico.')+'</p>' : '') + qrSvg(booking.id) + '<div class="qr-caption">' + escapeHtml(t('success.qrCaption')) + '</div><code>' + escapeHtml(booking.id) + '</code></div>' +
+      (onlineToken ? '<label>'+escapeHtml(state.lang==='en'?'Access token (masked)':'Token de acceso (oculto)')+'<input id="onlineQrToken" type="password" readonly value="'+escapeHtml(onlineToken)+'" style="width:100%;box-sizing:border-box"></label>' : '') +
       '<div class="summary-grid">' +
         '<div><span>' + escapeHtml(t('bookings.garage')) + '</span><strong>' + escapeHtml(booking.garage) + '</strong></div>' +
         '<div><span>' + escapeHtml(t('bookings.dateTime')) + '</span><strong>' + escapeHtml(formatIntervalLabel(booking)) + '</strong></div>' +
@@ -4368,7 +4384,7 @@ function renderStatusModal() {
         '<p class="muted small">' + escapeHtml(t('status.qaDesc')) + '</p>' +
         '<label class="qa-toggle-row" for="offlineSwitch">' +
           '<span>' + escapeHtml(t('status.offlineToggle')) + '</span>' +
-          '<input id="offlineSwitch" type="checkbox"' + (state.offline ? ' checked' : '') + ' />' +
+          '<input id="offlineSwitch" type="checkbox"' + (state.offline ? ' checked' : '') + (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline ? ' disabled' : '') + ' />' +
         '</label>' +
         '<div class="qa-actions">' +
           '<button class="btn btn-primary btn-sm" id="runQaSuiteBtn" type="button">' + escapeHtml(t('status.qaRunBtn')) + '</button>' +
@@ -4437,6 +4453,7 @@ function closeModal(id) {
 /* ------------------------- Sandbox & Demo Actions ------------------------- */
 
 function enterSandbox() {
+  if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) return false;
   state.sandboxMode = true;
   q('#sandboxBanner').hidden = false;
   q('#dateInput').value = '2026-12-15';
@@ -4456,6 +4473,7 @@ function enterSandbox() {
 }
 
 function resetSandbox() {
+  if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) return false;
   const adapter = Core.createStorageAdapter(getStorageBackend(), LS.sandboxBookings);
   adapter.write([]);
   state.currentGarage = null;
@@ -4470,6 +4488,7 @@ function resetSandbox() {
 }
 
 function exitSandbox() {
+  if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) return false;
   state.sandboxMode = false;
   q('#sandboxBanner').hidden = true;
   const todayBa = Core.getTodayInBuenosAires();
@@ -4651,6 +4670,7 @@ function applyOfflineUi(isOffline) {
 }
 
 function setOfflineMode(isOffline) {
+  if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) {state.offline=false;return false;}
   state.offline = !!isOffline;
   lsPrefSet(LS.offline, state.offline ? '1' : '0');
   applyOfflineUi(state.offline);

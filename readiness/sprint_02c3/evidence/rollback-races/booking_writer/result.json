@@ -1,0 +1,33 @@
+{
+  "id": "S3-RACE-booking_writer",
+  "result": "PASS",
+  "prefix": "pf-s02c3-race-final-3",
+  "system_identifier": "7714157563665416236",
+  "command": "python readiness/sprint_02c3/tests/rollback_races.py --case booking_writer",
+  "before": {
+    "audit": 15,
+    "events": 15,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 5,
+    "payments": 5,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "after": {
+    "audit": 16,
+    "events": 16,
+    "quotes": 0,
+    "tokens": 5,
+    "bookings": 6,
+    "payments": 6,
+    "favorites": 0,
+    "facilities": 71
+  },
+  "observed": {
+    "legitimate_new_hold": "preserved",
+    "inverse": "refused",
+    "no_partial_delete": true
+  },
+  "isolation": "fresh own network/volume; local real Auth/REST; no external target"
+}

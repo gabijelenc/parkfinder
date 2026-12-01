@@ -1,0 +1,91 @@
+[
+  {
+    "id": "S3-OP-SCOPE",
+    "result": "PASS",
+    "observed": {
+      "assigned": 1,
+      "foreign": "denied",
+      "operators": 2,
+      "role_source": "SQL user_roles + assignment, never metadata"
+    }
+  },
+  {
+    "id": "S3-OP-NEGATIVE",
+    "result": "PASS",
+    "observed": {
+      "anonymous": "denied",
+      "foreign_operator": "denied",
+      "driver_operator_action": "denied",
+      "foreign_driver_qr": "denied",
+      "no_broad_token_or_finance_reads": true
+    }
+  },
+  {
+    "id": "S3-QR-VALIDATE",
+    "result": "PASS",
+    "observed": {
+      "validation_changes_state": false,
+      "opaque_token": "48 random hex characters plus booking code; only SHA256 stored",
+      "raw_token_logged": false
+    }
+  },
+  {
+    "id": "S3-QR-CONCURRENT-CHECKIN",
+    "result": "PASS",
+    "observed": {
+      "requests": 2,
+      "transitions": 1,
+      "replay": "explicit no-op",
+      "token_retained_for_exit": true
+    }
+  },
+  {
+    "id": "S3-QR-CHECKOUT",
+    "result": "PASS",
+    "observed": {
+      "checkout_transitions": 1,
+      "replay": "explicit no-op tied to original token receipt",
+      "active_tokens": 0,
+      "reentry": "denied",
+      "amount_after_extension": 5400,
+      "external_collection": false
+    }
+  },
+  {
+    "id": "S3-QR-EXPIRED-REVOKED-CANCELLED",
+    "result": "PASS",
+    "observed": {
+      "revoked": "denied",
+      "expired": "denied",
+      "cancelled": "denied"
+    }
+  },
+  {
+    "id": "S3-QR-MISMATCH-DUPLICATE",
+    "result": "PASS",
+    "observed": {
+      "wrong_booking_token": "denied",
+      "duplicate_hash": "unique constraint rejected",
+      "physical_scan": "NOT RUN; manual secure token supported"
+    }
+  },
+  {
+    "id": "S3-QA-DIRECT-ACCESS",
+    "result": "PASS",
+    "observed": {
+      "anonymous_manipulated_catalog": 0,
+      "driver_manipulated_catalog": 0,
+      "direct_qa_quote": "denied",
+      "direct_qa_hold": "denied"
+    }
+  },
+  {
+    "id": "S3-AUTH-REFRESH-LOGOUT",
+    "result": "PASS",
+    "observed": {
+      "genuine_refresh": "PASS",
+      "revoked_session_api": 401,
+      "native_contract": "Auth/REST bytes preserved; no identity override"
+    }
+  }
+]

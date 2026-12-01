@@ -33,3 +33,8 @@ Prototipo web interactivo (V1) para buscar, comparar y reservar estacionamientos
 Al ser un sitio estático autocontenido, puede publicarse conectando este repositorio en Netlify con:
 - **Build command:** *(vacío)*
 - **Publish directory:** `.`
+
+
+### Sprint 2C.3 — local online-beta readiness
+
+A separate branch based on751bee6 adds explicit ACADEMIC_LOCAL / local-only ONLINE_BETA modes, genuine GoTrue/PostgREST sessions and scoped operator/manual-token transitions. Reproducible lab, matrix and engineering reports: [readiness/sprint_02c3/README.md](readiness/sprint_02c3/README.md). Main baseline remains pre09; approved09 legacy academic compatibility is separate. Remote release remains NO-GO, real backup recovery blocked, independent Antigravity acceptance pending. Prior candidates are preserved.

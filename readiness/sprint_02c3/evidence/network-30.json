@@ -1,0 +1,272 @@
+[
+  {
+    "request": 1,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 130.58,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 2,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 127.3,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 3,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 145.55,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 4,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 148.45,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 5,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 143.35,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 6,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 143.66,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 7,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 133.42,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 8,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 132.46,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 9,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 153.93,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 10,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 159.69,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 11,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 180.86,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 12,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 139.56,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 13,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 131.99,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 14,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 130.61,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 15,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 133.53,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 16,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 125.21,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 17,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 129.4,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 18,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 138.32,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 19,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 130.29,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 20,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 133.43,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 21,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 149.74,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 22,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 130.55,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 23,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 132.22,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 24,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 144.69,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 25,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 129.44,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 26,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 140.92,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 27,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 152.58,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 28,
+    "service": "auth",
+    "path": "/health",
+    "http_status": 200,
+    "ms": 143.18,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 29,
+    "service": "rest",
+    "path": "/parking_facilities?select=id&limit=1",
+    "http_status": 200,
+    "ms": 136.29,
+    "retries": 0,
+    "dns_errors": 0
+  },
+  {
+    "request": 30,
+    "service": "rest",
+    "path": "/rpc/pf_get_catalog_availability",
+    "http_status": 200,
+    "ms": 136.96,
+    "retries": 0,
+    "dns_errors": 0
+  }
+]

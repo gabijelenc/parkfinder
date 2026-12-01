@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/security_boundaries.py", line 9, in <module>
+    c,b=lab.api('rest','/rpc/pf_get_catalog_availability',{},lab.token('anon',expires=-1));assert c==401
+                                                                                                  ^^^^^^
+AssertionError

@@ -111,6 +111,10 @@ class Handler(suite.TestHttpHandler):
             "/integration.css",
             "/integration-bridge.js",
             "/integration-preferences.js",
+            "/runtime-config.js",
+            "/runtime-mode.js",
+            "/online-module.js",
+            "/online-module.css",
             "/favicon.ico",
         }
         module = path.startswith(

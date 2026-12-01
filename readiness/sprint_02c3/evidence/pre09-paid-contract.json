@@ -1,0 +1,21 @@
+{
+  "id": "S3-PRE09-PAID-CANCEL",
+  "result": "PASS",
+  "observed": {
+    "before": {
+      "booking_amount": 3600.0,
+      "payment_amount": 3600.0,
+      "payment_status": "approved"
+    },
+    "after": {
+      "active_QR": 0,
+      "booking_amount": 3600.0,
+      "booking_status": "cancelled",
+      "payment_amount": 3600.0,
+      "payment_status": "approved"
+    },
+    "replay_code": "ALREADY_CANCELLED",
+    "external_provider_called": false,
+    "scope": "Exact pre09 retains approved simulated payment; NO refund claim. Approved09 academic reversal is a separate compatibility scenario."
+  }
+}

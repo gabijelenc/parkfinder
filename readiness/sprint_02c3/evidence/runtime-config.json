@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S3-CONFIG-MISSING",
+    "result": "PASS",
+    "observed": {
+      "explicit_error": "RUNTIME_CONFIGURATION_REQUIRED",
+      "backend_requests": 0,
+      "silent_fallback": false
+    }
+  },
+  {
+    "id": "S3-CONFIG-INVALID",
+    "result": "PASS",
+    "observed": {
+      "explicit_error": "RUNTIME_CONFIGURATION_REQUIRED",
+      "backend_requests": 0,
+      "silent_fallback": false
+    }
+  },
+  {
+    "id": "S3-CONFIG-CLOUD",
+    "result": "PASS",
+    "observed": {
+      "explicit_error": "LOCAL_BACKEND_REQUIRED",
+      "backend_requests": 0,
+      "silent_fallback": false
+    }
+  },
+  {
+    "id": "S3-CONFIG-SECRET-ROLE",
+    "result": "PASS",
+    "observed": {
+      "explicit_error": "PUBLIC_ANON_KEY_REQUIRED",
+      "backend_requests": 0,
+      "silent_fallback": false
+    }
+  }
+]

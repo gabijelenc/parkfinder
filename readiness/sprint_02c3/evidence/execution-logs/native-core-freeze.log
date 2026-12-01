@@ -1,0 +1,12 @@
+S3-WEB-LOGIN-SEARCH PASS
+S3-WEB-TWO-SESSIONS-CHECKIN PASS
+S3-WEB-EXTEND-CHECKOUT-HISTORY PASS
+S3-WEB-REFRESH-MODE-BOUNDARY PASS
+S3-WEB-SERVICES-10 PASS
+S3-WEB-LOGOUT PASS
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/native_browser.py", line 93, in <module>
+    assert not any(telemetry[k] for k in ['js','console','http','failed','external','mock_requests']),{k:len(v) for k,v in telemetry.items()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'js': 0, 'console': 0, 'http': 0, 'failed': 1, 'external': 0, 'mock_requests': 0}
+

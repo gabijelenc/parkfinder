@@ -1,0 +1,22 @@
+PASS STAB-LOAD-1 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-2 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-3 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-4 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-5 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-6 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-7 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-8 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-9 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-LOAD-10 Rendered; 1 parking read(s); no blank page, JS error or external request
+PASS STAB-RECOVERY 503 rendered an accessible retry panel; manual retry restored Services without automatic write replay
+PASS STAB-AMOUNTS-QR SQL parking 12000 + simulated wash 8500 = 20500; visibly separated on both surfaces
+PASS STAB-EXTENSION Parking 18000 + wash 8500 = 26500; original accepted parking subtotal retained separately
+PASS STAB-OPERATOR-AMOUNTS SQL-linked total 26500; all projected bookings have numeric totals; single row per SQL UUID
+PASS STAB-OPERATOR-CASH-CSV Single-booking KPI and CSV 26500; simulated collection survives refresh; SQL amount unchanged and QR revoked at completion
+PASS STAB-COMPLETED-QR No completed QR button; direct stale modal invocation refused; SQL has zero active access tokens
+PASS STAB-UAT09 Actual My bookings click sent no SQL cancellation; booking confirmed, QR active and financial amount unchanged
+PASS STAB-UAT08B Services rejected ACTIVE_EV_SESSION_IN_PROGRESS; visible My bookings click sent no SQL cancellation; SQL confirmed, EV charging
+PASS STAB-DEMO-SERVICES Confirmed demo_simulated Recoleta booking exposes Services link
+PASS STAB-CANCEL-PENDING My bookings cancelled SQL and requested service, revoked QR, and replay added no event
+PASS STAB-CANCEL-SERVICES Services cancelled SQL and linked wash; demo payment refunded once, original SQL amount 12000 unchanged
+FINAL 21 PASS; 0 FAIL

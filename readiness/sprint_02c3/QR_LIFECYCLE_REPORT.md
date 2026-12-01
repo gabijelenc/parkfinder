@@ -1,0 +1,9 @@
+# QR lifecycle and manual-token scope
+
+Existing confirmation persists only a hash and returns a truncated preview. A preview is not a valid access credential. The explicit owner-only pf_driver_issue_qr operation generates 24 cryptographically random bytes (48 hex), stores SHA256 only, revokes prior active credentials, returns PFQR:bookingCode:raw once and records no raw secret in audit. It requires a live genuine session and ownership; confirmed/checked_in states permit reissue so a lost token does not permanently block a valid exit. Expiry is booking end +2h and accepted UUID extension adjusts the existing token expiry.
+
+The token is masked in driver/operator screenshots and kept only in per-tab sessionStorage for that booking; logout clears it. No raw token is recorded in logs/reports. The illustrative graphic is not certified machine-readable. Physical camera/barrier scan: NOT RUN. Tested alternative: masked manual token with identical SQL authorization.
+
+Validation checks booking match, hashed token, expiry/revocation, state and assigned operator, without changing state. Check-in keeps the credential usable for exit. Repeated check-in is a no-op; checkout atomically completes the booking, revokes tokens and adds one event/audit record. Completed checkout replay requires the original token-record receipt; it cannot allow reentry. Cancelled/completed/expired/revoked/mismatched/duplicate/foreign tokens and unauthorized users are covered. Concurrent check-in/out produce one transition each. Availability excludes completed/cancelled activity according to existing booking contract.
+
+SQL amounts and payment ledger remain unchanged by operator transitions. ARS 3,600→5,400 extension is genuine SQL/UUID; no external payment, refund provider, physical access or commercial settlement is claimed.

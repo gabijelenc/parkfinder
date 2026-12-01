@@ -1,0 +1,27 @@
+LAB_READY pf-s02c3-race-2 parkfinder_sprint02c2_lab system_identifier=7714156017714851883 internal=true; published_ports=0; pre09 reference, no academic operator RPC
+Representative baseline: five cancelled synthetic bookings/payments created through real local Auth and SQL RPC; not remote backup records
+
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/rollback_races.py", line 93, in <module>
+    if '--case' in sys.argv:case(sys.argv[sys.argv.index('--case')+1])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/rollback_races.py", line 48, in case
+    pool,future=prepare_paused_inverse();result=preview() if name=='quote_inverse' else hold();r=future.result(timeout=30);pool.shutdown()
+                                                ^^^^^^^^^
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/rollback_races.py", line 24, in preview
+    def preview():return rpc('pf_preview_booking_extension',{'p_booking_id':bid,'p_new_ends_at':'2026-12-07T15:00:00-03:00'},token)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/rollback_races.py", line 11, in rpc
+    c,b=lab.api('rest','/rpc/'+name,args,token);assert c==200,(c,b.get('code'));return b
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-s02c3/consolidation/sprint_02c2/lab.py", line 63, in api
+    r=docker(*cmd,'--config','-',body=config)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-s02c3/consolidation/sprint_02c2/lab.py", line 17, in docker
+    def docker(*args,**kw):return run(['docker','--host=unix:///var/run/docker.sock',*args],**kw)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-s02c3/consolidation/sprint_02c2/lab.py", line 14, in run
+    if check and r.returncode:raise RuntimeError(r.stderr[-3000:])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: curl: (28) Operation timed out after 20002 milliseconds with 0 bytes received
+

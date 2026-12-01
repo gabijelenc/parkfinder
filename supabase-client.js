@@ -17,11 +17,13 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  var online = typeof window!=='undefined' && window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline;
+  var runtime = typeof window!=='undefined' && window.ParkFinderRuntime;
   var SUPABASE_CONFIG = Object.freeze({
     projectName: 'parkfinder-dev',
     projectRef: 'qerrmfdpxbjwmeprwrbc',
-    url: '',
-    publishableKey: '',
+    url: online && runtime.valid ? runtime.backendUrl : '',
+    publishableKey: online && runtime.valid ? runtime.publishableKey : '',
     storageKey: 'parkfinder.supabase.auth',
     businessTimezone: 'America/Argentina/Buenos_Aires',
     defaultHoldMinutes: 10
@@ -201,8 +203,11 @@
   }
 
   function getClient() {
+    if (online && !runtime.valid) return null;
+    if (!online && runtime && !runtime.isAcademic) return null;
     if (clientOverride) return clientOverride;
     if (client) return client;
+    if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.publishableKey) return null;
     if (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') {
       client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey, {
         auth: {
@@ -218,6 +223,7 @@
   }
 
   function setClientOverride(mockClient, mode) {
+    if (online || (runtime && !runtime.isAcademic)) throw new Error('ACADEMIC_OVERRIDE_DISABLED');
     clientOverride = mockClient || null;
     if (mode) {
       backendMode = mode;
@@ -257,8 +263,9 @@
     var opts = options || {};
     var sb = getClient();
     if (!sb) {
-      backendMode = 'offline_demo';
+      backendMode = online ? 'online_error' : 'offline_demo';
       lastBackendError = 'Supabase SDK unavailable (offline or blocked)';
+      if (online) runtime.failure('ONLINE_BACKEND_UNAVAILABLE');
       return { ok: false, mode: backendMode, reason: lastBackendError };
     }
 
@@ -280,9 +287,10 @@
       session = sessRes && sessRes.data ? sessRes.data.session : null;
     } catch (err) {
       if (isNetworkError(err)) {
-        backendMode = 'offline_demo';
+        backendMode = online ? 'online_error' : 'offline_demo';
         lastBackendError = err.message || 'Network unreachable';
-        return { ok: false, mode: backendMode, reason: lastBackendError, session: null };
+        if (online) runtime.failure('ONLINE_BACKEND_UNAVAILABLE');
+      return { ok: false, mode: backendMode, reason: lastBackendError, session: null };
       }
     }
 
@@ -302,19 +310,22 @@
           var code = String(rpcRes.error.code || '');
           var msg = String(rpcRes.error.message || '');
           if (isNetworkError(rpcRes.error)) {
-            backendMode = 'offline_demo';
+            backendMode = online ? 'online_error' : 'offline_demo';
             lastBackendError = msg;
-            return { ok: false, mode: backendMode, reason: msg, session: session };
+            if (online) runtime.failure('ONLINE_BACKEND_UNAVAILABLE');
+      return { ok: false, mode: backendMode, reason: msg, session: session };
           }
           // PGRST202 / 42883 means Sprint 2C SQL migrations have not yet been executed on remote Supabase
           if (code === 'PGRST202' || code === '42883' || msg.indexOf('Could not find the function') !== -1) {
             backendMode = 'schema_pending';
             lastBackendError = 'Sprint 2C SQL migrations (01_backend_migration.sql & 02_demo_seed.sql) pending execution in Supabase SQL Editor.';
-            return { ok: false, mode: backendMode, reason: lastBackendError, session: session };
+            if (online) runtime.failure('ONLINE_BACKEND_UNAVAILABLE');
+      return { ok: false, mode: backendMode, reason: lastBackendError, session: session };
           }
-          backendMode = 'offline_demo';
+          backendMode = online ? 'online_error' : 'offline_demo';
           lastBackendError = msg;
-          return { ok: false, mode: backendMode, reason: msg, session: session };
+          if (online) runtime.failure('ONLINE_BACKEND_UNAVAILABLE');
+      return { ok: false, mode: backendMode, reason: msg, session: session };
         }
         var data = rpcRes.data;
         if (data && data.ok && Array.isArray(data.facilities) && data.facilities.length > 0) {
@@ -326,12 +337,14 @@
         if (data && data.ok && Array.isArray(data.facilities) && data.facilities.length === 0) {
           backendMode = 'schema_pending';
           lastBackendError = '02_demo_seed.sql has not been executed yet on Supabase (0 facilities seeded).';
-          return { ok: false, mode: backendMode, reason: lastBackendError, session: session };
+          if (online) runtime.failure('ONLINE_BACKEND_UNAVAILABLE');
+      return { ok: false, mode: backendMode, reason: lastBackendError, session: session };
         }
       } catch (err) {
-        backendMode = 'offline_demo';
+        backendMode = online ? 'online_error' : 'offline_demo';
         lastBackendError = err && err.message ? err.message : String(err);
-        return { ok: false, mode: backendMode, reason: lastBackendError, session: session };
+        if (online) runtime.failure('ONLINE_BACKEND_UNAVAILABLE');
+      return { ok: false, mode: backendMode, reason: lastBackendError, session: session };
       }
     }
 
@@ -942,6 +955,7 @@
 
   return {
     CONFIG: SUPABASE_CONFIG,
+    getNativeClient: getClient,
     NOTIFICATION_KINDS: NOTIFICATION_KINDS,
     generateUuidV4: generateUuidV4,
     mapDbAmenitiesToUi: mapDbAmenitiesToUi,

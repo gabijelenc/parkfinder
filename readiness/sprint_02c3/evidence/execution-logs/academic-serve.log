@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/datasets/caba_demo_60/lab.py", line 156, in <module>
+    globals()[a.action]()
+  File "/workspace/parkfinder-s02c3/datasets/caba_demo_60/lab.py", line 108, in serve
+    provision_operators(namespace)
+  File "/workspace/parkfinder-s02c3/datasets/caba_demo_60/lab.py", line 90, in provision_operators
+    namespace['psql'](statement)
+  File "/workspace/parkfinder-s02c3/tools/academic/local_db.py", line 66, in psql
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'exec', '-i', 'pf-s02c3-academic-pg', 'psql', '-XAtq', '-h', '/var/run/postgresql', '-U', 'postgres', '-d', 'parkfinder_caba_demo', '-v', 'ON_ERROR_STOP=1']' returned non-zero exit status 3.

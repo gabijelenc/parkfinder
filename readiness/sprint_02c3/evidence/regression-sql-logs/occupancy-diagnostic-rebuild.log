@@ -1,0 +1,10 @@
+
+
+{"table": "vehicles", "inserted": 2262}
+{"table": "bookings", "inserted": 2262}
+{"table": "payments", "inserted": 2262}
+{"table": "booking_events", "inserted": 2262}
+{"table": "payment_events", "inserted": 2262}
+{"table": "audit_logs", "inserted": 2262}
+{"public_deletes": 0, "public_inserts": 13572, "public_updates": 0}
+

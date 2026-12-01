@@ -1,0 +1,26 @@
+audit_logs|t
+booking_access_tokens|t
+booking_events|t
+bookings|t
+facility_vehicle_types|t
+favorite_destinations|t
+favorite_garages|t
+notification_preferences|t
+notifications|t
+operating_hours|t
+operator_assignments|t
+parking_amenities|t
+parking_facilities|t
+parking_owners|t
+parking_spaces|t
+payment_events|t
+payments|t
+pricing_rules|t
+profiles|t
+reviews|t
+user_roles|t
+vehicles|t
+
+NOTICE:  policy "amenities_select_active" for relation "public.parking_amenities" does not exist, skipping
+NOTICE:  policy "hours_select_active" for relation "public.operating_hours" does not exist, skipping
+NOTICE:  policy "vehicle_types_select_active" for relation "public.facility_vehicle_types" does not exist, skipping

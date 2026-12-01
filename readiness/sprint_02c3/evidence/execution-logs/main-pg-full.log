@@ -1,0 +1,266 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-12-01 02:03:06.169 UTC [67] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01 02:03:06.173 UTC [67] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01 02:03:06.176 UTC [70] LOG:  database system was shut down at 2026-12-01 02:03:05 UTC
+2026-12-01 02:03:06.180 UTC [67] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down...2026-12-01 02:03:06.485 UTC [67] LOG:  received fast shutdown request
+.2026-12-01 02:03:06.485 UTC [67] LOG:  aborting any active transactions
+2026-12-01 02:03:06.487 UTC [67] LOG:  background worker "logical replication launcher" (PID 73) exited with exit code 1
+2026-12-01 02:03:06.489 UTC [68] LOG:  shutting down
+2026-12-01 02:03:06.490 UTC [68] LOG:  checkpoint starting: shutdown immediate
+2026-12-01 02:03:06.594 UTC [68] LOG:  checkpoint complete: wrote 930 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.023 s, sync=0.080 s, total=0.106 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4311 kB, estimate=4311 kB; lsn=0/192EF10, redo lsn=0/192EF10
+2026-12-01 02:03:06.601 UTC [67] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-01 02:03:06.705 UTC [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01 02:03:06.706 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01 02:03:06.706 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01 02:03:06.709 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01 02:03:06.715 UTC [95] LOG:  database system was shut down at 2026-12-01 02:03:06 UTC
+2026-12-01 02:03:06.720 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01 02:03:09.083 UTC [121] ERROR:  relation "schema_migrations" does not exist at character 15
+2026-12-01 02:03:09.083 UTC [121] STATEMENT:  select * from schema_migrations
+2026-12-01 02:07:28.742 UTC [1644] ERROR:  LOCAL_SYNTHETIC_LAB_REQUIRED
+2026-12-01 02:07:28.742 UTC [1644] CONTEXT:  PL/pgSQL function assert_lab() line 7 at RAISE
+2026-12-01 02:07:28.742 UTC [1644] STATEMENT:  SELECT pf_consolidation.assert_lab();
+2026-12-01 02:07:34.123 UTC [1973] ERROR:  LOCAL_SYNTHETIC_LAB_REQUIRED
+2026-12-01 02:07:34.123 UTC [1973] CONTEXT:  PL/pgSQL function assert_lab() line 7 at RAISE
+2026-12-01 02:07:34.123 UTC [1973] STATEMENT:  SELECT pf_consolidation.assert_lab();
+2026-12-01 02:07:40.084 UTC [2300] ERROR:  INJECTED_AFTER_LOAD
+2026-12-01 02:07:40.084 UTC [2300] CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+2026-12-01 02:07:40.084 UTC [2300] STATEMENT:  DO $$ BEGIN RAISE EXCEPTION 'INJECTED_AFTER_LOAD'; END $$;
+2026-12-01 02:08:06.756 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:08:11.014 UTC [3943] ERROR:  CATALOG_COLLISION:parking_facilities
+2026-12-01 02:08:11.014 UTC [3943] CONTEXT:  PL/pgSQL function inline_code_block line 3 at RAISE
+2026-12-01 02:08:11.014 UTC [3943] STATEMENT:  DO $$ BEGIN
+	 IF EXISTS (SELECT FROM public.parking_facilities p JOIN _expected_parking_facilities e ON (p.id=e.id OR p.slug=e.slug) WHERE to_jsonb(p) IS DISTINCT FROM to_jsonb(e)) THEN
+	 RAISE EXCEPTION 'CATALOG_COLLISION:parking_facilities'; END IF;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m LEFT JOIN public.parking_facilities p ON p.id=(m.row_key->>'id')::uuid
+	 WHERE m.batch='caba-catalog-v1' AND m.table_name='parking_facilities' AND (p IS NULL OR to_jsonb(p) IS DISTINCT FROM m.row_data)) THEN
+	 RAISE EXCEPTION 'OWNED_CATALOG_DRIFT:parking_facilities'; END IF;
+	END $$;
+2026-12-01 02:08:30.709 UTC [4960] ERROR:  ROLLBACK_DEPENDENCIES:favorite_garages_facility_id_fkey:1
+2026-12-01 02:08:30.709 UTC [4960] CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE
+2026-12-01 02:08:30.709 UTC [4960] STATEMENT:  DO $guard$ DECLARE t text; n bigint; fk record; join_sql text; BEGIN
+	 FOR t IN SELECT DISTINCT table_name FROM pf_consolidation.inserted_records WHERE batch='caba-catalog-v1' LOOP
+	 EXECUTE format('SELECT count(*) FROM pf_consolidation.inserted_records m LEFT JOIN public.%I p ON to_jsonb(p)=m.row_data WHERE m.batch=''caba-catalog-v1'' AND m.table_name=%L AND p IS NULL',t,t) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'ROLLBACK_OWNED_ROW_CHANGED_OR_MISSING:%',t; END IF;
+	 END LOOP;
+	 FOR fk IN SELECT c.oid,c.conname,c.conrelid::regclass AS child,c.confrelid::regclass AS parent,
+	 (SELECT string_agg(format('ch.%I=pa.%I',a.attname,b.attname),' AND ' ORDER BY k.ord) FROM unnest(c.conkey,c.confkey) WITH ORDINALITY k(ca,pa,ord) JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=k.ca JOIN pg_attribute b ON b.attrelid=c.confrelid AND b.attnum=k.pa) AS joins
+	 FROM pg_constraint c WHERE c.contype='f' AND c.confrelid IN (SELECT format('public.%I',table_name)::regclass FROM pf_consolidation.inserted_records WHERE batch='caba-catalog-v1') LOOP
+	 EXECUTE format('SELECT count(*) FROM %s ch JOIN %s pa ON %s JOIN pf_consolidation.inserted_records m ON m.batch=''caba-catalog-v1'' AND m.table_name=%L AND m.row_data=to_jsonb(pa) WHERE NOT EXISTS (SELECT FROM pf_consolidation.inserted_records own WHERE own.batch=''caba-catalog-v1'' AND own.table_name=%L AND md5(own.row_data::text)=md5(to_jsonb(ch)::text) AND own.row_data=to_jsonb(ch))',fk.child,fk.parent,fk.joins,replace(fk.parent::text,'public.',''),replace(fk.child::text,'public.','')) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'ROLLBACK_DEPENDENCIES:%:%',fk.conname,n; END IF;
+	 END LOOP;
+	 END $guard$;
+2026-12-01 02:08:36.877 UTC [4629] ERROR:  permission denied for table user_roles
+2026-12-01 02:08:36.877 UTC [4629] STATEMENT:  WITH pgrst_source AS (INSERT INTO "public"."user_roles"("role", "user_id") SELECT "pgrst_body"."role", "pgrst_body"."user_id" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "role", "user_id" FROM json_to_record(pgrst_payload.json_data) AS _("role" text, "user_id" uuid) ) pgrst_body  RETURNING 1) SELECT '' AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, array[]::text[] AS header, ''::text AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT * FROM pgrst_source) _postgrest_t
+2026-12-01 02:08:54.165 UTC [5641] LOG:  skipping analyze of "parking_facilities" --- lock not available
+2026-12-01 02:08:54.291 UTC [5641] LOG:  skipping vacuum of "parking_spaces" --- lock not available
+2026-12-01 02:08:54.292 UTC [5641] LOG:  skipping vacuum of "bookings" --- lock not available
+2026-12-01 02:08:54.292 UTC [5641] LOG:  skipping vacuum of "audit_logs" --- lock not available
+2026-12-01 02:08:54.292 UTC [5641] LOG:  skipping vacuum of "booking_events" --- lock not available
+2026-12-01 02:08:54.292 UTC [5641] LOG:  skipping vacuum of "vehicles" --- lock not available
+2026-12-01 02:08:54.292 UTC [5641] LOG:  skipping vacuum of "parking_amenities" --- lock not available
+2026-12-01 02:08:54.293 UTC [5641] LOG:  skipping vacuum of "operating_hours" --- lock not available
+2026-12-01 02:08:54.293 UTC [5641] LOG:  skipping vacuum of "facility_vehicle_types" --- lock not available
+2026-12-01 02:08:54.293 UTC [5641] LOG:  skipping vacuum of "payment_events" --- lock not available
+2026-12-01 02:08:54.293 UTC [5641] LOG:  skipping vacuum of "payments" --- lock not available
+2026-12-01 02:08:54.293 UTC [5641] LOG:  skipping vacuum of "inserted_records" --- lock not available
+2026-12-01 02:09:42.410 UTC [6661] ERROR:  new row violates row-level security policy for table "vehicles"
+2026-12-01 02:09:42.410 UTC [6661] STATEMENT:  WITH pgrst_source AS (INSERT INTO "public"."vehicles"("plate", "user_id", "vehicle_type") SELECT "pgrst_body"."plate", "pgrst_body"."user_id", "pgrst_body"."vehicle_type" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "plate", "user_id", "vehicle_type" FROM json_to_record(pgrst_payload.json_data) AS _("plate" text, "user_id" uuid, "vehicle_type" text) ) pgrst_body  RETURNING 1) SELECT '' AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, array[]::text[] AS header, ''::text AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT * FROM pgrst_source) _postgrest_t
+2026-12-01 02:09:42.570 UTC [7330] ERROR:  permission denied for table vehicles
+2026-12-01 02:09:42.570 UTC [7330] STATEMENT:  WITH pgrst_source AS (INSERT INTO "public"."vehicles"("plate", "user_id", "vehicle_type") SELECT "pgrst_body"."plate", "pgrst_body"."user_id", "pgrst_body"."vehicle_type" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "plate", "user_id", "vehicle_type" FROM json_to_record(pgrst_payload.json_data) AS _("plate" text, "user_id" uuid, "vehicle_type" text) ) pgrst_body  RETURNING 1) SELECT '' AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, array[]::text[] AS header, ''::text AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT * FROM pgrst_source) _postgrest_t
+2026-12-01 02:11:25.370 UTC [7362] ERROR:  new row violates row-level security policy for table "vehicles"
+2026-12-01 02:11:25.370 UTC [7362] STATEMENT:  WITH pgrst_source AS (INSERT INTO "public"."vehicles"("plate", "user_id", "vehicle_type") SELECT "pgrst_body"."plate", "pgrst_body"."user_id", "pgrst_body"."vehicle_type" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "plate", "user_id", "vehicle_type" FROM json_to_record(pgrst_payload.json_data) AS _("plate" text, "user_id" uuid, "vehicle_type" text) ) pgrst_body  RETURNING 1) SELECT '' AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, array[]::text[] AS header, ''::text AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT * FROM pgrst_source) _postgrest_t
+2026-12-01 02:11:25.585 UTC [7361] ERROR:  permission denied for table vehicles
+2026-12-01 02:11:25.585 UTC [7361] STATEMENT:  WITH pgrst_source AS (INSERT INTO "public"."vehicles"("plate", "user_id", "vehicle_type") SELECT "pgrst_body"."plate", "pgrst_body"."user_id", "pgrst_body"."vehicle_type" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "plate", "user_id", "vehicle_type" FROM json_to_record(pgrst_payload.json_data) AS _("plate" text, "user_id" uuid, "vehicle_type" text) ) pgrst_body  RETURNING 1) SELECT '' AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, array[]::text[] AS header, ''::text AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT * FROM pgrst_source) _postgrest_t
+2026-12-01 02:12:36.264 UTC [93] LOG:  checkpoint complete: wrote 2902 buffers (17.7%); 0 WAL file(s) added, 1 removed, 1 recycled; write=269.255 s, sync=0.238 s, total=269.509 s; sync files=1012, longest=0.016 s, average=0.001 s; distance=26752 kB, estimate=26752 kB; lsn=0/6F88D48, redo lsn=0/334F1F0
+2026-12-01 02:13:07.958 UTC [8054] ERROR:  CATALOG_COLLISION:parking_facilities
+2026-12-01 02:13:07.958 UTC [8054] CONTEXT:  PL/pgSQL function inline_code_block line 3 at RAISE
+2026-12-01 02:13:07.958 UTC [8054] STATEMENT:  DO $$ BEGIN
+	 IF EXISTS (SELECT FROM public.parking_facilities p JOIN _expected_parking_facilities e ON (p.id=e.id OR p.slug=e.slug) WHERE to_jsonb(p) IS DISTINCT FROM to_jsonb(e)) THEN
+	 RAISE EXCEPTION 'CATALOG_COLLISION:parking_facilities'; END IF;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m LEFT JOIN public.parking_facilities p ON p.id=(m.row_key->>'id')::uuid
+	 WHERE m.batch='caba-catalog-v1' AND m.table_name='parking_facilities' AND (p IS NULL OR to_jsonb(p) IS DISTINCT FROM m.row_data)) THEN
+	 RAISE EXCEPTION 'OWNED_CATALOG_DRIFT:parking_facilities'; END IF;
+	END $$;
+2026-12-01 02:13:20.015 UTC [8718] ERROR:  CATALOG_COLLISION:parking_spaces
+2026-12-01 02:13:20.015 UTC [8718] CONTEXT:  PL/pgSQL function inline_code_block line 3 at RAISE
+2026-12-01 02:13:20.015 UTC [8718] STATEMENT:  DO $$ BEGIN
+	 IF EXISTS (SELECT FROM public.parking_spaces p JOIN _expected_parking_spaces e ON (p.id=e.id OR (p.facility_id=e.facility_id AND p.label=e.label)) WHERE to_jsonb(p) IS DISTINCT FROM to_jsonb(e)) THEN
+	 RAISE EXCEPTION 'CATALOG_COLLISION:parking_spaces'; END IF;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m LEFT JOIN public.parking_spaces p ON p.id=(m.row_key->>'id')::uuid
+	 WHERE m.batch='caba-catalog-v1' AND m.table_name='parking_spaces' AND (p IS NULL OR to_jsonb(p) IS DISTINCT FROM m.row_data)) THEN
+	 RAISE EXCEPTION 'OWNED_CATALOG_DRIFT:parking_spaces'; END IF;
+	END $$;
+2026-12-01 02:13:51.938 UTC [9375] ERROR:  CATALOG_COLLISION:parking_amenities
+2026-12-01 02:13:51.938 UTC [9375] CONTEXT:  PL/pgSQL function inline_code_block line 3 at RAISE
+2026-12-01 02:13:51.938 UTC [9375] STATEMENT:  DO $$ BEGIN
+	 IF EXISTS (SELECT FROM public.parking_amenities p JOIN _expected_parking_amenities e ON (p.facility_id=e.facility_id AND p.amenity=e.amenity) WHERE to_jsonb(p) IS DISTINCT FROM to_jsonb(e)) THEN
+	 RAISE EXCEPTION 'CATALOG_COLLISION:parking_amenities'; END IF;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m LEFT JOIN public.parking_amenities p ON p.facility_id=(m.row_key->>'facility_id')::uuid AND p.amenity=(m.row_key->>'amenity')
+	 WHERE m.batch='caba-catalog-v1' AND m.table_name='parking_amenities' AND (p IS NULL OR to_jsonb(p) IS DISTINCT FROM m.row_data)) THEN
+	 RAISE EXCEPTION 'OWNED_CATALOG_DRIFT:parking_amenities'; END IF;
+	END $$;
+2026-12-01 02:14:10.380 UTC [10029] ERROR:  OCCUPANCY_LEDGER_MISSING:payments
+2026-12-01 02:14:10.380 UTC [10029] CONTEXT:  PL/pgSQL function inline_code_block line 6 at RAISE
+2026-12-01 02:14:10.380 UTC [10029] STATEMENT:  DO $$ DECLARE t text; n bigint; BEGIN
+	 FOR t IN SELECT unnest(ARRAY['vehicles','bookings','payments','booking_events','payment_events','audit_logs']) LOOP
+	 SELECT count(*) INTO n FROM pf_consolidation.inserted_records WHERE batch='caba-occupancy-v1' AND table_name=t;
+	 IF n<>2262 THEN RAISE EXCEPTION 'OCCUPANCY_MANIFEST_INCOMPLETE:%',t; END IF;
+	 EXECUTE format('SELECT count(*) FROM pf_consolidation.inserted_records m LEFT JOIN public.%I p ON p.id=(m.row_key->>''id'')::uuid WHERE m.batch=''caba-occupancy-v1'' AND m.table_name=%L AND p.id IS NULL',t,t) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'OCCUPANCY_LEDGER_MISSING:%',t; END IF;
+	 END LOOP;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN bookings b ON b.id=(m.row_key->>'id')::uuid WHERE m.batch='caba-occupancy-v1' AND m.table_name='bookings' AND (to_jsonb(b)->'user_id' IS DISTINCT FROM m.row_data->'user_id' OR to_jsonb(b)->'facility_id' IS DISTINCT FROM m.row_data->'facility_id' OR to_jsonb(b)->'space_id' IS DISTINCT FROM m.row_data->'space_id' OR to_jsonb(b)->'vehicle_id' IS DISTINCT FROM m.row_data->'vehicle_id' OR to_jsonb(b)->'starts_at' IS DISTINCT FROM m.row_data->'starts_at')) THEN RAISE EXCEPTION 'OCCUPANCY_IMMUTABLE_RELATIONSHIP_DRIFT'; END IF;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN payments p ON p.id=(m.row_key->>'id')::uuid WHERE m.batch='caba-occupancy-v1' AND m.table_name='payments' AND (to_jsonb(p)->'booking_id' IS DISTINCT FROM m.row_data->'booking_id' OR p.provider_reference IS NOT NULL OR NOT p.is_test OR p.provider<>'pay_at_garage')) THEN RAISE EXCEPTION 'OCCUPANCY_PAYMENT_DRIFT'; END IF;
+	IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN payments p ON p.id=(m.row_key->>'id')::uuid JOIN bookings b ON b.id=p.booking_id WHERE m.batch='caba-occupancy-v1' AND m.table_name='payments' AND (p.amount<>b.total_amount OR p.currency<>b.currency)) THEN RAISE EXCEPTION 'OCCUPANCY_FINANCIAL_MISMATCH'; END IF;
+	END $$;
+2026-12-01 02:14:48.421 UTC [11711] ERROR:  ROLLBACK_POSTERIOR_AUDIT
+2026-12-01 02:14:48.421 UTC [11711] CONTEXT:  PL/pgSQL function inline_code_block line 3 at RAISE
+2026-12-01 02:14:48.421 UTC [11711] STATEMENT:  DO $$ BEGIN
+	 IF EXISTS(SELECT FROM public.audit_logs a JOIN pf_consolidation.inserted_records m ON m.batch='caba-occupancy-v1' AND m.table_name IN ('bookings','parking_facilities') AND a.entity_id=(m.row_key->>'id')::uuid
+	 WHERE NOT EXISTS(SELECT FROM pf_consolidation.inserted_records own WHERE own.batch='caba-occupancy-v1' AND own.table_name='audit_logs' AND own.row_key=jsonb_build_object('id',a.id))) THEN RAISE EXCEPTION 'ROLLBACK_POSTERIOR_AUDIT'; END IF;
+	 END $$;
+2026-12-01 02:14:55.035 UTC [12058] ERROR:  conflicting key value violates exclusion constraint "bookings_no_overlapping_space"
+2026-12-01 02:14:55.035 UTC [12058] DETAIL:  Key (space_id, tstzrange(starts_at, ends_at, '[)'::text))=(cea5b9d2-c8fb-5187-8f80-76c030cd5588, ["2026-12-07 15:00:00+00","2026-12-07 17:00:00+00")) conflicts with existing key (space_id, tstzrange(starts_at, ends_at, '[)'::text))=(cea5b9d2-c8fb-5187-8f80-76c030cd5588, ["2026-12-07 15:00:00+00","2026-12-07 17:00:00+00")).
+2026-12-01 02:14:55.035 UTC [12058] STATEMENT:  INSERT INTO bookings SELECT (jsonb_populate_record(NULL::bookings,to_jsonb(b)||jsonb_build_object('id','4ceadc3c-ed9a-417d-b9f0-24485c82c27c','booking_code','S02C2-OVERLAP-FAIL'))).* FROM bookings b WHERE b.id='fe86160b-a83d-5e58-911f-e131e0c4fda6';
+2026-12-01 02:15:21.509 UTC [13060] ERROR:  OCCUPANCY_FINANCIAL_MISMATCH
+2026-12-01 02:15:21.509 UTC [13060] CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE
+2026-12-01 02:15:21.509 UTC [13060] STATEMENT:  DO $$ DECLARE t text; n bigint; BEGIN
+	 FOR t IN SELECT unnest(ARRAY['vehicles','bookings','payments','booking_events','payment_events','audit_logs']) LOOP
+	 SELECT count(*) INTO n FROM pf_consolidation.inserted_records WHERE batch='caba-occupancy-v1' AND table_name=t;
+	 IF n<>2262 THEN RAISE EXCEPTION 'OCCUPANCY_MANIFEST_INCOMPLETE:%',t; END IF;
+	 EXECUTE format('SELECT count(*) FROM pf_consolidation.inserted_records m LEFT JOIN public.%I p ON p.id=(m.row_key->>''id'')::uuid WHERE m.batch=''caba-occupancy-v1'' AND m.table_name=%L AND p.id IS NULL',t,t) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'OCCUPANCY_LEDGER_MISSING:%',t; END IF;
+	 END LOOP;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN bookings b ON b.id=(m.row_key->>'id')::uuid WHERE m.batch='caba-occupancy-v1' AND m.table_name='bookings' AND (to_jsonb(b)->'user_id' IS DISTINCT FROM m.row_data->'user_id' OR to_jsonb(b)->'facility_id' IS DISTINCT FROM m.row_data->'facility_id' OR to_jsonb(b)->'space_id' IS DISTINCT FROM m.row_data->'space_id' OR to_jsonb(b)->'vehicle_id' IS DISTINCT FROM m.row_data->'vehicle_id' OR to_jsonb(b)->'starts_at' IS DISTINCT FROM m.row_data->'starts_at')) THEN RAISE EXCEPTION 'OCCUPANCY_IMMUTABLE_RELATIONSHIP_DRIFT'; END IF;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN payments p ON p.id=(m.row_key->>'id')::uuid WHERE m.batch='caba-occupancy-v1' AND m.table_name='payments' AND (to_jsonb(p)->'booking_id' IS DISTINCT FROM m.row_data->'booking_id' OR p.provider_reference IS NOT NULL OR NOT p.is_test OR p.provider<>'pay_at_garage')) THEN RAISE EXCEPTION 'OCCUPANCY_PAYMENT_DRIFT'; END IF;
+	IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN payments p ON p.id=(m.row_key->>'id')::uuid JOIN bookings b ON b.id=p.booking_id WHERE m.batch='caba-occupancy-v1' AND m.table_name='payments' AND (p.amount<>b.total_amount OR p.currency<>b.currency)) THEN RAISE EXCEPTION 'OCCUPANCY_FINANCIAL_MISMATCH'; END IF;
+	END $$;
+2026-12-01 02:18:06.325 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:19:03.997 UTC [16419] ERROR:  ACTIVE_REFERENCE:vehicles
+2026-12-01 02:19:03.997 UTC [16419] CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+2026-12-01 02:19:03.997 UTC [16419] STATEMENT:  DO $$ DECLARE r record; n bigint; BEGIN FOR r IN SELECT c.conrelid::regclass t,a.attname col FROM pg_constraint c JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=c.conkey[1] WHERE c.contype='f' AND c.confrelid='public.profiles'::regclass AND c.conrelid NOT IN ('user_roles'::regclass,'notification_preferences'::regclass) LOOP EXECUTE format('SELECT count(*) FROM %s WHERE %I=$1',r.t,r.col) INTO n USING 'c54e9c45-8855-59a9-8f51-a4668435a8fd'::uuid; IF n>0 THEN RAISE EXCEPTION 'ACTIVE_REFERENCE:%',r.t; END IF; END LOOP; END $$;
+2026-12-01 02:19:04.368 UTC [16436] ERROR:  ACTIVE_REFERENCE:vehicles
+2026-12-01 02:19:04.368 UTC [16436] CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+2026-12-01 02:19:04.368 UTC [16436] STATEMENT:  DO $$ DECLARE r record; n bigint; BEGIN FOR r IN SELECT c.conrelid::regclass t,a.attname col FROM pg_constraint c JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=c.conkey[1] WHERE c.contype='f' AND c.confrelid='public.profiles'::regclass AND c.conrelid NOT IN ('user_roles'::regclass,'notification_preferences'::regclass) LOOP EXECUTE format('SELECT count(*) FROM %s WHERE %I=$1',r.t,r.col) INTO n USING '2c31d48b-76c0-59a4-ae2e-55796a2e679c'::uuid; IF n>0 THEN RAISE EXCEPTION 'ACTIVE_REFERENCE:%',r.t; END IF; END LOOP; END $$;
+2026-12-01 02:19:04.737 UTC [16453] ERROR:  ACTIVE_REFERENCE:vehicles
+2026-12-01 02:19:04.737 UTC [16453] CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+2026-12-01 02:19:04.737 UTC [16453] STATEMENT:  DO $$ DECLARE r record; n bigint; BEGIN FOR r IN SELECT c.conrelid::regclass t,a.attname col FROM pg_constraint c JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attnum=c.conkey[1] WHERE c.contype='f' AND c.confrelid='public.profiles'::regclass AND c.conrelid NOT IN ('user_roles'::regclass,'notification_preferences'::regclass) LOOP EXECUTE format('SELECT count(*) FROM %s WHERE %I=$1',r.t,r.col) INTO n USING '7f5a16bc-44ee-5ff9-9425-c77c51b557fa'::uuid; IF n>0 THEN RAISE EXCEPTION 'ACTIVE_REFERENCE:%',r.t; END IF; END LOOP; END $$;
+2026-12-01 02:22:36.041 UTC [93] LOG:  checkpoint complete: wrote 3816 buffers (23.3%); 0 WAL file(s) added, 0 removed, 5 recycled; write=269.687 s, sync=0.023 s, total=269.716 s; sync files=136, longest=0.005 s, average=0.001 s; distance=88474 kB, estimate=88474 kB; lsn=0/8A1F170, redo lsn=0/89B5CF0
+2026-12-01 02:23:02.266 UTC [16573] ERROR:  permission denied for function pf_operator_validate_qr
+2026-12-01 02:23:02.266 UTC [16573] STATEMENT:  WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_booking_id", "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_booking_id" uuid, "p_token" text) LIMIT 1) pgrst_body , LATERAL (SELECT "public"."pf_operator_validate_qr"("p_booking_id" := pgrst_body."p_booking_id", "p_token" := pgrst_body."p_token") pgrst_scalar) pgrst_call) SELECT null::bigint AS total_result_set, 1 AS page_total, coalesce(json_agg(_postgrest_t.pgrst_scalar)->0, 'null') AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT "pf_operator_validate_qr".* FROM "pgrst_source" AS "pf_operator_validate_qr"   ) _postgrest_t
+2026-12-01 02:23:02.566 UTC [16573] ERROR:  permission denied for table booking_access_tokens
+2026-12-01 02:23:02.566 UTC [16573] STATEMENT:  WITH pgrst_source AS ( SELECT "public"."booking_access_tokens".* FROM "public"."booking_access_tokens"    )  SELECT null::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), '[]') AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM ( SELECT * FROM pgrst_source ) _postgrest_t
+2026-12-01 02:23:06.069 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:23:07.212 UTC [16624] ERROR:  duplicate key value violates unique constraint "booking_access_tokens_token_hash_key"
+2026-12-01 02:23:07.212 UTC [16624] DETAIL:  Key (token_hash)=(96c427a8a1969235d2c4b996b9fa8cf275b6b06c15071c7351abad7c00450cee) already exists.
+2026-12-01 02:23:07.212 UTC [16624] STATEMENT:  INSERT INTO booking_access_tokens(booking_id,token_hash,expires_at) SELECT booking_id,token_hash,expires_at FROM booking_access_tokens WHERE booking_id='fb41b6fe-f751-4f30-9832-433af4ca9fb7' LIMIT 1;
+2026-12-01 02:23:09.600 UTC [16597] ERROR:  SESSION_EXPIRED_OR_REVOKED
+2026-12-01 02:23:09.600 UTC [16597] CONTEXT:  PL/pgSQL function pf_beta_private.enforce_session() line 5 at RAISE
+2026-12-01 02:23:09.600 UTC [16597] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 02:23:23.912 UTC [93] LOG:  checkpoint complete: wrote 179 buffers (1.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=17.810 s, sync=0.031 s, total=17.844 s; sync files=116, longest=0.003 s, average=0.001 s; distance=786 kB, estimate=79705 kB; lsn=0/8ABD850, redo lsn=0/8A7A7C0
+2026-12-01 02:28:07.007 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:28:09.030 UTC [93] LOG:  checkpoint complete: wrote 22 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.016 s, sync=0.004 s, total=2.024 s; sync files=14, longest=0.001 s, average=0.001 s; distance=286 kB, estimate=71763 kB; lsn=0/8AC2160, redo lsn=0/8AC20D0
+2026-12-01 02:33:07.130 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:33:07.749 UTC [93] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.613 s, sync=0.003 s, total=0.621 s; sync files=7, longest=0.001 s, average=0.001 s; distance=29 kB, estimate=64590 kB; lsn=0/8AC97C0, redo lsn=0/8AC9768
+2026-12-01 02:43:07.933 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:43:16.114 UTC [93] LOG:  checkpoint complete: wrote 83 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=8.160 s, sync=0.017 s, total=8.182 s; sync files=66, longest=0.001 s, average=0.001 s; distance=270 kB, estimate=58158 kB; lsn=0/8B0D350, redo lsn=0/8B0D2C0
+2026-12-01 02:48:07.214 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:48:10.041 UTC [93] LOG:  checkpoint complete: wrote 29 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.814 s, sync=0.009 s, total=2.828 s; sync files=28, longest=0.001 s, average=0.001 s; distance=74 kB, estimate=52350 kB; lsn=0/8B1FD18, redo lsn=0/8B1FCC0
+2026-12-01 02:53:07.140 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:53:12.189 UTC [93] LOG:  checkpoint complete: wrote 52 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.027 s, sync=0.014 s, total=5.050 s; sync files=51, longest=0.001 s, average=0.001 s; distance=170 kB, estimate=47132 kB; lsn=0/8B4A718, redo lsn=0/8B4A688
+2026-12-01 02:54:03.408 UTC [16890] ERROR:  SESSION_EXPIRED_OR_REVOKED
+2026-12-01 02:54:03.408 UTC [16890] CONTEXT:  PL/pgSQL function pf_beta_private.enforce_session() line 6 at RAISE
+2026-12-01 02:54:03.408 UTC [16890] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 02:55:17.568 UTC [17320] ERROR:  SESSION_EXPIRED_OR_REVOKED
+2026-12-01 02:55:17.568 UTC [17320] CONTEXT:  PL/pgSQL function pf_beta_private.enforce_session() line 6 at RAISE
+2026-12-01 02:55:17.568 UTC [17320] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 02:57:19.538 UTC [17880] ERROR:  permission denied for function pf_operator_validate_qr
+2026-12-01 02:57:19.538 UTC [17880] STATEMENT:  WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_booking_id", "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_booking_id" uuid, "p_token" text) LIMIT 1) pgrst_body , LATERAL (SELECT "public"."pf_operator_validate_qr"("p_booking_id" := pgrst_body."p_booking_id", "p_token" := pgrst_body."p_token") pgrst_scalar) pgrst_call) SELECT null::bigint AS total_result_set, 1 AS page_total, coalesce(json_agg(_postgrest_t.pgrst_scalar)->0, 'null') AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT "pf_operator_validate_qr".* FROM "pgrst_source" AS "pf_operator_validate_qr"   ) _postgrest_t
+2026-12-01 02:57:19.925 UTC [17878] ERROR:  permission denied for table booking_access_tokens
+2026-12-01 02:57:19.925 UTC [17878] STATEMENT:  WITH pgrst_source AS ( SELECT "public"."booking_access_tokens".* FROM "public"."booking_access_tokens"    )  SELECT null::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), '[]') AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM ( SELECT * FROM pgrst_source ) _postgrest_t
+2026-12-01 02:57:21.778 UTC [17879] ERROR:  SESSION_EXPIRED_OR_REVOKED
+2026-12-01 02:57:21.778 UTC [17879] CONTEXT:  PL/pgSQL function pf_beta_private.enforce_session() line 6 at RAISE
+2026-12-01 02:57:21.778 UTC [17879] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 02:58:07.288 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 02:58:18.218 UTC [17880] ERROR:  permission denied for function pf_operator_validate_qr
+2026-12-01 02:58:18.218 UTC [17880] STATEMENT:  WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_booking_id", "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_booking_id" uuid, "p_token" text) LIMIT 1) pgrst_body , LATERAL (SELECT "public"."pf_operator_validate_qr"("p_booking_id" := pgrst_body."p_booking_id", "p_token" := pgrst_body."p_token") pgrst_scalar) pgrst_call) SELECT null::bigint AS total_result_set, 1 AS page_total, coalesce(json_agg(_postgrest_t.pgrst_scalar)->0, 'null') AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM (SELECT "pf_operator_validate_qr".* FROM "pgrst_source" AS "pf_operator_validate_qr"   ) _postgrest_t
+2026-12-01 02:58:18.515 UTC [17878] ERROR:  permission denied for table booking_access_tokens
+2026-12-01 02:58:18.515 UTC [17878] STATEMENT:  WITH pgrst_source AS ( SELECT "public"."booking_access_tokens".* FROM "public"."booking_access_tokens"    )  SELECT null::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), '[]') AS body, nullif(current_setting('response.headers', true), '') AS response_headers, nullif(current_setting('response.status', true), '') AS response_status, '' AS response_inserted FROM ( SELECT * FROM pgrst_source ) _postgrest_t
+2026-12-01 02:58:23.131 UTC [18014] ERROR:  duplicate key value violates unique constraint "booking_access_tokens_token_hash_key"
+2026-12-01 02:58:23.131 UTC [18014] DETAIL:  Key (token_hash)=(905b6f0406fbda88ad0f6b9f0085b2cbe599b5d58d6279c98b13e90665db3bd0) already exists.
+2026-12-01 02:58:23.131 UTC [18014] STATEMENT:  INSERT INTO booking_access_tokens(booking_id,token_hash,expires_at) SELECT booking_id,token_hash,expires_at FROM booking_access_tokens WHERE booking_id='c64b8e7a-cfcc-47e8-afde-2c56f66faeb6' LIMIT 1;
+2026-12-01 02:58:25.286 UTC [17876] ERROR:  SESSION_EXPIRED_OR_REVOKED
+2026-12-01 02:58:25.286 UTC [17876] CONTEXT:  PL/pgSQL function pf_beta_private.enforce_session() line 6 at RAISE
+2026-12-01 02:58:25.286 UTC [17876] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 02:58:31.492 UTC [93] LOG:  checkpoint complete: wrote 242 buffers (1.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=24.169 s, sync=0.030 s, total=24.204 s; sync files=90, longest=0.003 s, average=0.001 s; distance=878 kB, estimate=42506 kB; lsn=0/8C93DE8, redo lsn=0/8C26138
+2026-12-01 02:59:30.172 UTC [18043] ERROR:  permission denied for schema pf_beta_private at character 8
+2026-12-01 02:59:30.172 UTC [18043] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 03:03:07.587 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 03:03:15.244 UTC [93] LOG:  checkpoint complete: wrote 78 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=7.635 s, sync=0.016 s, total=7.658 s; sync files=49, longest=0.003 s, average=0.001 s; distance=474 kB, estimate=38303 kB; lsn=0/8C9C9C8, redo lsn=0/8C9C970
+2026-12-01 03:03:50.818 UTC [18062] ERROR:  permission denied for schema pf_beta_private at character 8
+2026-12-01 03:03:50.818 UTC [18062] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 03:06:21.064 UTC [18139] ERROR:  SESSION_EXPIRED_OR_REVOKED
+2026-12-01 03:06:21.064 UTC [18139] CONTEXT:  PL/pgSQL function pf_beta_private.enforce_session() line 6 at RAISE
+2026-12-01 03:06:21.064 UTC [18139] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 03:06:21.229 UTC [18140] ERROR:  SESSION_EXPIRED_OR_REVOKED
+2026-12-01 03:06:21.229 UTC [18140] CONTEXT:  PL/pgSQL function pf_beta_private.enforce_session() line 6 at RAISE
+2026-12-01 03:06:21.229 UTC [18140] STATEMENT:  select "pf_beta_private"."enforce_session"()
+2026-12-01 03:07:13.369 UTC [18492] ERROR:  OCCUPANCY_FINANCIAL_MISMATCH
+2026-12-01 03:07:13.369 UTC [18492] CONTEXT:  PL/pgSQL function inline_code_block line 10 at RAISE
+2026-12-01 03:07:13.369 UTC [18492] STATEMENT:  DO $$ DECLARE t text; n bigint; BEGIN
+	 FOR t IN SELECT unnest(ARRAY['vehicles','bookings','payments','booking_events','payment_events','audit_logs']) LOOP
+	 SELECT count(*) INTO n FROM pf_consolidation.inserted_records WHERE batch='caba-occupancy-v1' AND table_name=t;
+	 IF n<>2262 THEN RAISE EXCEPTION 'OCCUPANCY_MANIFEST_INCOMPLETE:%',t; END IF;
+	 EXECUTE format('SELECT count(*) FROM pf_consolidation.inserted_records m LEFT JOIN public.%I p ON p.id=(m.row_key->>''id'')::uuid WHERE m.batch=''caba-occupancy-v1'' AND m.table_name=%L AND p.id IS NULL',t,t) INTO n;
+	 IF n<>0 THEN RAISE EXCEPTION 'OCCUPANCY_LEDGER_MISSING:%',t; END IF;
+	 END LOOP;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN bookings b ON b.id=(m.row_key->>'id')::uuid WHERE m.batch='caba-occupancy-v1' AND m.table_name='bookings' AND (to_jsonb(b)->'user_id' IS DISTINCT FROM m.row_data->'user_id' OR to_jsonb(b)->'facility_id' IS DISTINCT FROM m.row_data->'facility_id' OR to_jsonb(b)->'space_id' IS DISTINCT FROM m.row_data->'space_id' OR to_jsonb(b)->'vehicle_id' IS DISTINCT FROM m.row_data->'vehicle_id' OR to_jsonb(b)->'starts_at' IS DISTINCT FROM m.row_data->'starts_at')) THEN RAISE EXCEPTION 'OCCUPANCY_IMMUTABLE_RELATIONSHIP_DRIFT'; END IF;
+	 IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN payments p ON p.id=(m.row_key->>'id')::uuid WHERE m.batch='caba-occupancy-v1' AND m.table_name='payments' AND (to_jsonb(p)->'booking_id' IS DISTINCT FROM m.row_data->'booking_id' OR p.provider_reference IS NOT NULL OR NOT p.is_test OR p.provider<>'pay_at_garage')) THEN RAISE EXCEPTION 'OCCUPANCY_PAYMENT_DRIFT'; END IF;
+	IF EXISTS (SELECT FROM pf_consolidation.inserted_records m JOIN payments p ON p.id=(m.row_key->>'id')::uuid JOIN bookings b ON b.id=p.booking_id WHERE m.batch='caba-occupancy-v1' AND m.table_name='payments' AND (p.amount<>b.total_amount OR p.currency<>b.currency)) THEN RAISE EXCEPTION 'OCCUPANCY_FINANCIAL_MISMATCH'; END IF;
+	END $$;
+2026-12-01 03:08:07.345 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 03:08:30.895 UTC [93] LOG:  checkpoint complete: wrote 235 buffers (1.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=23.507 s, sync=0.039 s, total=23.551 s; sync files=113, longest=0.002 s, average=0.001 s; distance=1080 kB, estimate=34581 kB; lsn=0/8DAABB8, redo lsn=0/8DAAB28
+2026-12-01 03:13:07.900 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 03:13:18.298 UTC [93] LOG:  checkpoint complete: wrote 105 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=10.375 s, sync=0.020 s, total=10.399 s; sync files=68, longest=0.002 s, average=0.001 s; distance=420 kB, estimate=31165 kB; lsn=0/8E23B88, redo lsn=0/8E13D30
+2026-12-01 03:18:07.364 UTC [93] LOG:  checkpoint starting: time
+2026-12-01 03:18:20.203 UTC [93] LOG:  checkpoint complete: wrote 109 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=12.809 s, sync=0.024 s, total=12.840 s; sync files=70, longest=0.002 s, average=0.001 s; distance=436 kB, estimate=28092 kB; lsn=0/8E80FA0, redo lsn=0/8E80F10

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "STAB-LOAD-1",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-2",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-3",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-4",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-5",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-6",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-7",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-8",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-9",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-LOAD-10",
+    "scenario": "Direct Services load without harness mitigations",
+    "status": "PASS",
+    "observed": "Rendered; 1 parking read(s); no blank page, JS error or external request"
+  },
+  {
+    "id": "STAB-RECOVERY",
+    "scenario": "Controlled failure and explicit recovery",
+    "status": "PASS",
+    "observed": "503 rendered an accessible retry panel; manual retry restored Services without automatic write replay"
+  },
+  {
+    "id": "STAB-AMOUNTS-QR",
+    "scenario": "Parking/services breakdown on My bookings and QR",
+    "status": "PASS",
+    "observed": "SQL parking 12000 + simulated wash 8500 = 20500; visibly separated on both surfaces"
+  },
+  {
+    "id": "STAB-EXTENSION",
+    "scenario": "Linked amounts refresh after accepted SQL UUID extension",
+    "status": "PASS",
+    "observed": "Parking 18000 + wash 8500 = 26500; original accepted parking subtotal retained separately"
+  },
+  {
+    "id": "STAB-OPERATOR-AMOUNTS",
+    "scenario": "Canonical totalAmount and no duplicate booking projections",
+    "status": "PASS",
+    "observed": "SQL-linked total 26500; all projected bookings have numeric totals; single row per SQL UUID"
+  },
+  {
+    "id": "STAB-OPERATOR-CASH-CSV",
+    "scenario": "KPIs, simulated collection and CSV use the same numeric total",
+    "status": "PASS",
+    "observed": "Single-booking KPI and CSV 26500; simulated collection survives refresh; SQL amount unchanged and QR revoked at completion"
+  },
+  {
+    "id": "STAB-COMPLETED-QR",
+    "scenario": "Completed/revoked QR cannot be presented for admission",
+    "status": "PASS",
+    "observed": "No completed QR button; direct stale modal invocation refused; SQL has zero active access tokens"
+  },
+  {
+    "id": "STAB-UAT09",
+    "scenario": "Block active wash before SQL mutation",
+    "status": "PASS",
+    "observed": "Actual My bookings click sent no SQL cancellation; booking confirmed, QR active and financial amount unchanged"
+  },
+  {
+    "id": "STAB-UAT08B",
+    "scenario": "Reproduce visible EV-active cancellation from both surfaces",
+    "status": "PASS",
+    "observed": "Services rejected ACTIVE_EV_SESSION_IN_PROGRESS; visible My bookings click sent no SQL cancellation; SQL confirmed, EV charging"
+  },
+  {
+    "id": "STAB-DEMO-SERVICES",
+    "scenario": "Services link independent of extension eligibility",
+    "status": "PASS",
+    "observed": "Confirmed demo_simulated Recoleta booking exposes Services link"
+  },
+  {
+    "id": "STAB-CANCEL-PENDING",
+    "scenario": "Pending-service cancellation is consistent and idempotent",
+    "status": "PASS",
+    "observed": "My bookings cancelled SQL and requested service, revoked QR, and replay added no event"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "S3-WEB-SESSION-LIFECYCLE",
+    "result": "PASS",
+    "observed": {
+      "refresh": "genuine GoTrue",
+      "reload_recovery": true,
+      "logout": true
+    }
+  }
+]

@@ -1,3 +1,4 @@
+if (!window.ParkFinderRuntime || window.ParkFinderRuntime.isAcademic) {
 /* =============================================================================
  * parkFinder — Sprint 3B · Operator Panel (Antigravity Independent Module)
  * operator-app.js — Interactive UI Controller (Urban Minimal v0.2)
@@ -1520,3 +1521,5 @@
   // Boot
   refreshData();
 })();
+
+}

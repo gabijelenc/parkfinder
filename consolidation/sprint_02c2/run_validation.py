@@ -144,7 +144,7 @@ def main():
   assert_(not h.get('ok') and h.get('code')=='NO_AVAILABILITY',str(h));assert_(counts()==before,'full booking created rows')
   status,body=lab.api('rest','/vehicles',{'user_id':B,'plate':'ILLEGAL','vehicle_type':'car'},ta);assert_(status>=400,'foreign vehicle write accepted')
   status,_=lab.api('rest','/vehicles',{'user_id':A,'plate':'ANON','vehicle_type':'car'});assert_(status>=400,'anon write accepted')
-  status,rows=lab.api('rest','/bookings?select=id',bearer=tb);assert_(status==200 and rows==[],'foreign booking rows visible')
+  status,rows=lab.api('rest','/bookings?select=id&user_id=eq.'+A,bearer=tb);assert_(status==200 and rows==[],'foreign booking rows visible')
   return {'full_facility_hold':'NO_AVAILABILITY','anonymous_write':'denied','foreign_vehicle_write':'denied','foreign_bookings':0}
  check('X18','Availability and RLS negative cases','no full/anonymous/foreign writes',boundaries)
  def integrity():

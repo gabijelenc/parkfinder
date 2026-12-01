@@ -1,0 +1,9 @@
+{
+  "id": "S3-QA-TABLE-RLS",
+  "result": "PASS",
+  "observed": {
+    "anonymous_QA_rows": 0,
+    "status": 200,
+    "RLS_enabled": true
+  }
+}

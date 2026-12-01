@@ -1,0 +1,8 @@
+X21 PASS {'public': 68, 'bookable': 58, 'full_caba_excluded': 10, 'qa_exposed': 0, 'method': 'real anonymous local PostgREST RPC; eligible flag from SQL, not hardcoded UI'}
+X22 PASS {'slug': 'refused without mutation', 'child_composite': 'refused without mutation', 'amenity_value': 'refused without mutation'}
+X23 PASS Missing payment detected; no silent financial reconstruction; deliberate deletion rolled back with the failed transaction
+X24 PASS {'observed_fresh_import_differences': {'bookings.quote_snapshot': 2262, 'vehicles.updated_at': 2262}, 'quote_snapshot_only_changed_field': 'quotedAt', 'explanation': 'Fresh imports calculate real SQL quote time/default vehicle timestamp. Sa
+X25 PASS {'fixture_booking': '551ca528-c000-51ba-ab8e-fdebd2f6b6e3', 'state': 'cancelled', 'payment': 'cancelled', 'cancellation_rpc_replay': {'ok': False, 'code': 'ALREADY_CANCELLED', 'mutations': 0}, 'seed_replay': 'zero writes; no resurrection', 
+X26 PASS {'simulated_service_facilities': 15, 'chargers': 5, 'ev_physical_bays': 5, 'capacity_extra_for_ev': 0, 'EV_default': 'OFF', 'payment': 'pay_at_garage test fixtures; no Mercado Pago external IDs; no provider calls', 'scope': 'browser fixture
+X27 PASS {'incompatible_vehicle': 'denied', 'direct_SQL_overlapping_booking': 'GiST exclusion rejected', 'mutation': 0}
+EXTENDED_COMPLETE

@@ -1,0 +1,31 @@
+booking_events|1
+bookings|1
+facility_vehicle_types|1
+favorite_destinations|1
+favorite_garages|1
+notification_preferences|1
+notifications|2
+operating_hours|1
+operator_assignments|1
+parking_amenities|1
+parking_facilities|1
+parking_owners|1
+payments|1
+profiles|2
+reviews|1
+user_roles|1
+vehicles|1
+f|f|f|f
+
+NOTICE:  policy "own_rows" for relation "public.vehicles" does not exist, skipping
+NOTICE:  policy "own_rows" for relation "public.favorite_garages" does not exist, skipping
+NOTICE:  policy "own_rows" for relation "public.favorite_destinations" does not exist, skipping
+NOTICE:  policy "own_rows" for relation "public.notification_preferences" does not exist, skipping
+NOTICE:  policy "bookings_read_own" for relation "public.bookings" does not exist, skipping
+NOTICE:  policy "booking_events_read_own" for relation "public.booking_events" does not exist, skipping
+NOTICE:  policy "payments_read_own" for relation "public.payments" does not exist, skipping
+NOTICE:  policy "notifications_read_own" for relation "public.notifications" does not exist, skipping
+NOTICE:  policy "notifications_mark_own" for relation "public.notifications" does not exist, skipping
+NOTICE:  policy "reviews_public_demo" for relation "public.reviews" does not exist, skipping
+NOTICE:  policy "owners_read_own" for relation "public.parking_owners" does not exist, skipping
+NOTICE:  policy "operators_read_own" for relation "public.operator_assignments" does not exist, skipping

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "datasets/caba_demo_60/catalog.json",
+    "unchanged_from_751bee6": true,
+    "sha256": "e1bfe54aea0256390f9b7e334b6c6fa98d69379cc439387524bcc215da3d0015"
+  },
+  {
+    "file": "consolidation/sprint_02c2/sql/catalog_seed_local.sql",
+    "unchanged_from_751bee6": true,
+    "sha256": "06c98ebf02a3e60426dea4aab25379fd38f4b9ed5a8787eb1ba7faf90c8ff61d"
+  },
+  {
+    "file": "consolidation/sprint_02c2/sql/occupancy_seed_local.sql",
+    "unchanged_from_751bee6": true,
+    "sha256": "0226e66095fc3fd266e8d8b940cd5bf4f99081f194aa9d007d769b6d8f5c9707"
+  }
+]

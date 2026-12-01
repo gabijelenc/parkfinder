@@ -1,0 +1,51 @@
+{
+  "base": "751bee6e4781d9c7e71c01dd6c9260e1ae553393",
+  "base_352_hashes_unchanged": true,
+  "worktrees": [
+    {
+      "path": "/workspace/parkfinder",
+      "sha": "f03355a3da8fb82edfea6b1bb89548d29a3f71e6",
+      "clean": true,
+      "files_byte_identical_to_commit": 160
+    },
+    {
+      "path": "/workspace/parkfinder-caba",
+      "sha": "b91e1d0696442fd4af5720c7021ad4d41ab48504",
+      "clean": true,
+      "files_byte_identical_to_commit": 227
+    },
+    {
+      "path": "/workspace/parkfinder-caba-final",
+      "sha": "29091b5a2ec105edc6d36ad7c8f47b2c011641a9",
+      "clean": true,
+      "files_byte_identical_to_commit": 242
+    },
+    {
+      "path": "/workspace/parkfinder-s02c2",
+      "sha": "751bee6e4781d9c7e71c01dd6c9260e1ae553393",
+      "clean": true,
+      "files_byte_identical_to_commit": 352
+    },
+    {
+      "path": "/workspace/parkfinder-uat",
+      "sha": "62c1c2dc451e89ca907a79e6ef9e1830a2aba228",
+      "clean": true,
+      "files_byte_identical_to_commit": 211
+    },
+    {
+      "path": "/workspace/parkfinder-v3",
+      "sha": "d97469697f5226092052d6927d60b0bcf313bc96",
+      "clean": true,
+      "files_byte_identical_to_commit": 205
+    }
+  ],
+  "prior_container_IDs_preserved": 16,
+  "new_candidate_separate_worktree": true,
+  "V2_and_rollback_objects": {
+    "f03355a": "f03355a3da8fb82edfea6b1bb89548d29a3f71e6",
+    "b1b2653": "b1b265346b92f7f76f53a7dd907ead391a5924fe",
+    "9c0cd8e": "9c0cd8e862363864011490be1e6776528cb439fe",
+    "d974696": "d97469697f5226092052d6927d60b0bcf313bc96"
+  },
+  "diagnostic_and_all_final_race_cold_restore_resources": "removed only owned disposable resources; main and two academic review labs retained"
+}

@@ -1,0 +1,1 @@
+{"status":"CONFIRMED_AND_FIXED_PENDING_RETEST","cause":"querySelector comma selector selected the earlier header, not header-actions; added link enlarged fixed header and intercepted mobile search clicks","fix":"Place operator navigation in existing profile modal body","scope":"ONLINE_BETA only","original_evidence":"native-views-confirmed-header-defect"}

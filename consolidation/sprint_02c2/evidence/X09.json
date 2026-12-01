@@ -4,12 +4,12 @@
   "expected": "refuse destructive inverse",
   "preconditions": "fresh isolated pre09 representative baseline; verified technical/source ZIPs; genuine local GoTrue",
   "command": "python consolidation/sprint_02c2/run_validation.py :: X09",
-  "timestamp": "2026-11-30T23:12:25.685083+00:00",
+  "timestamp": "2026-12-01T02:08:24.816529+00:00",
   "candidate_sha": "FINAL_FREEZE_PENDING",
   "lab": {
-    "prefix": "pf-s02c2",
+    "prefix": "pf-s02c3-online-beta",
     "database": "parkfinder_sprint02c2_lab",
-    "system_identifier": "7714103266574282796"
+    "system_identifier": "7714150324554174508"
   },
   "evidence": "evidence/X09.json",
   "observed": "Favorite from authenticated customer blocks inverse; no row loss; exact dependency reported; forward repair required",

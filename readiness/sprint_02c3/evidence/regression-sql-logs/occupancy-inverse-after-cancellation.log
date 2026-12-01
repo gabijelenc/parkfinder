@@ -1,0 +1,5 @@
+
+
+
+ERROR:  ROLLBACK_POSTERIOR_AUDIT
+CONTEXT:  PL/pgSQL function inline_code_block line 3 at RAISE

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/parkfinder-s02c3/readiness/sprint_02c3/tests/native_browser.py", line 93, in <module>
+    assert not any(telemetry[k] for k in ['js','console','http','failed','external','mock_requests']),{k:len(v) for k,v in telemetry.items()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'js': 0, 'console': 0, 'http': 0, 'failed': 1, 'external': 0, 'mock_requests': 0}

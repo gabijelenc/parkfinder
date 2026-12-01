@@ -1,0 +1,9 @@
+
+
+{"table": "parking_facilities", "inserted": 0}
+{"table": "parking_amenities", "inserted": 0}
+{"table": "operating_hours", "inserted": 0}
+{"table": "facility_vehicle_types", "inserted": 0}
+{"table": "parking_spaces", "inserted": 0}
+{"public_deletes": 0, "public_inserts": 0, "public_updates": 0}
+
