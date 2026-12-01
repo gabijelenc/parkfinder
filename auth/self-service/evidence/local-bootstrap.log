@@ -1,0 +1,6 @@
+C04 byte/ACL equivalence PASS; QA leak reproduced/fixed; 30 direct requests PASS, zero retries
+4 individual synthetic accounts; 2 explicit operator assignments; no credentials printed
+LAB_READY pf-s02c3-mba-auth parkfinder_sprint02c2_lab system_identifier=7714483578931486764 internal=true; published_ports=0; pre09 reference, no academic operator RPC
+Representative baseline: five cancelled synthetic bookings/payments created through real local Auth and SQL RPC; not remote backup records
+CLEAN_INITIAL_COUNTS {"spaces": 4629, "bookings": 2267, "payments": 2267, "facilities": 71}
+LOCAL_BOOTSTRAP_COMPLETE. To provision driver vehicles and execute actual QR/auth tests, run tests/operator_api_cases.py, then frontend/gateway.py. Credentials stay in private local STATE, never in evidence.

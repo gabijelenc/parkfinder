@@ -1,0 +1,96 @@
+{
+  "base_candidate": "a084ef8d44dc342b6e33f0a133a1d1b42dd40933",
+  "scope": "Targeted local Auth validation only; no inherited baseline QA or live hosted acceptance",
+  "unit_tests": 4,
+  "genuine_local_Auth_UI_tests": 6,
+  "counts": {
+    "PASS": 10
+  },
+  "online_signup": "BLOCKED_PENDING_HOSTED_URL_AND_AUTH_CONFIGURATION",
+  "email_delivery": "NOT TESTED",
+  "real_confirmation_setting": "Still requires owner verification/change to immediate registration",
+  "initial_four_hosted_demo_users": "Not deleted or modified; previous administrative creation remains pending",
+  "cases": [
+    {
+      "id": "AUTH-UNIT-SIGNUP-CONTRACT",
+      "result": "PASS",
+      "observed": "confirmation-required response; exact origin callback; no client-controlled role fields"
+    },
+    {
+      "id": "AUTH-UNIT-RECOVERY-REDIRECT",
+      "result": "PASS",
+      "observed": "recovery returns to root, including requests from a module route; delivery not tested"
+    },
+    {
+      "id": "AUTH-UNIT-RECOVERY-GUARD",
+      "result": "PASS",
+      "observed": "no password write without SDK recovery event/session"
+    },
+    {
+      "id": "AUTH-UNIT-RECOVERY-EVENT",
+      "result": "PASS",
+      "observed": "SDK event latched, password-only update, pending state cleared on success/logout"
+    },
+    {
+      "id": "AUTH-NATIVE-REGISTER",
+      "result": "PASS",
+      "observed": {
+        "name_email_password_UI": true,
+        "blank_name_rejected": true,
+        "genuine_GoTrue_signup": true,
+        "server_role": "driver",
+        "local_auto_confirmation": true,
+        "real_email_delivery": "NOT TESTED"
+      }
+    },
+    {
+      "id": "AUTH-NATIVE-PROFILE",
+      "result": "PASS",
+      "observed": {
+        "own_profile_edit_UI_and_SQL": true
+      }
+    },
+    {
+      "id": "AUTH-NATIVE-ROLE-BOUNDARY",
+      "result": "PASS",
+      "observed": {
+        "metadataAccepted": true,
+        "roleInsertDenied": true,
+        "assignmentDenied": true,
+        "operatorDenied": true,
+        "SQL_role_after_metadata_attack": "driver",
+        "trigger_matches_effective_remote_MD5": true
+      }
+    },
+    {
+      "id": "AUTH-NATIVE-LOGOUT",
+      "result": "PASS",
+      "observed": {
+        "UI_and_native_session_cleared": true
+      }
+    },
+    {
+      "id": "AUTH-NATIVE-RECOVERY-CALLBACK",
+      "result": "PASS",
+      "observed": {
+        "genuine_GoTrue_recovery_session": true,
+        "SDK_callback_during_initialization_caught": true,
+        "query_or_localStorage_did_not_grant_identity": true,
+        "email_transport": "not tested; local Admin generated recovery link only"
+      }
+    },
+    {
+      "id": "AUTH-NATIVE-PASSWORD-UPDATE",
+      "result": "PASS",
+      "observed": {
+        "mismatch_rejected": true,
+        "masked_inputs_and_keyboard_390_320": true,
+        "native_updateUser": true,
+        "new_password_login": "PASS",
+        "old_password_login": "denied",
+        "JS_errors": 0,
+        "real_hosted_registration": "NOT RUN"
+      }
+    }
+  ]
+}

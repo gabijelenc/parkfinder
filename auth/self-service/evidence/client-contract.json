@@ -1,0 +1,22 @@
+[
+  {
+    "id": "AUTH-UNIT-SIGNUP-CONTRACT",
+    "result": "PASS",
+    "observed": "confirmation-required response; exact origin callback; no client-controlled role fields"
+  },
+  {
+    "id": "AUTH-UNIT-RECOVERY-REDIRECT",
+    "result": "PASS",
+    "observed": "recovery returns to root, including requests from a module route; delivery not tested"
+  },
+  {
+    "id": "AUTH-UNIT-RECOVERY-GUARD",
+    "result": "PASS",
+    "observed": "no password write without SDK recovery event/session"
+  },
+  {
+    "id": "AUTH-UNIT-RECOVERY-EVENT",
+    "result": "PASS",
+    "observed": "SDK event latched, password-only update, pending state cleared on success/logout"
+  }
+]

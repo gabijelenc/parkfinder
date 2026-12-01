@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/workspace/parkfinder-mba-auth/auth/self-service/native_auth_test.py", line 17, in <module>
+    br=w.chromium.launch(executable_path=os.environ.get('PF_CHROMIUM_PATH') or shutil.which('chromium'),args=['--no-sandbox']);c=br.new_context(viewport={'width':1440,'height':900});p=c.new_page();p.on('pageerror',lambda e:js_errors.append(str(e)));p.goto(BASE);p.wait_for_function("()=>ParkFinderApp.getBackendMode()==='supabase'");p.locator('#profileBtn:visible, #mbnProfile:visible').click();p.wait_for_selector('[data-auth-tab=register]');p.click('[data-auth-tab=register]');p.fill('#authEmail',email);p.fill('#authPassword',pw);p.click('#authSubmitBtn');expect(p.locator('#authError')).to_contain_text('nombre');p.fill('#authFullName','Synthetic MBA Signup');p.fill('#authEmail',email);p.fill('#authPassword',pw);p.click('#authSubmitBtn');p.wait_for_function('()=>ParkFinderApp.state.user!==null');p.wait_for_selector('#authModal.show',state='hidden');p.wait_for_load_state('networkidle');uid=str(uuid.UUID(p.evaluate('ParkFinderApp.state.user.id')));assert lab.sql("SELECT role FROM user_roles WHERE user_id='"+uid+"';").stdout.strip()=='driver';record('AUTH-NATIVE-REGISTER',{'name_email_password_UI':True,'blank_name_rejected':True,'genuine_GoTrue_signup':True,'server_role':'driver','local_auto_confirmation':True,'real_email_delivery':'NOT TESTED'})
+                                                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9033, in wait_for_selector
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 427, in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[data-auth-tab=register]") to be visible
+

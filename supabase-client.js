@@ -44,6 +44,7 @@
   var backendMode = 'initializing'; // 'supabase' | 'offline_demo' | 'schema_pending' | 'initializing'
   var lastBackendError = null;
   var authStateListeners = [];
+  var passwordRecoveryPending = false;
 
   function generateUuidV4() {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -274,6 +275,8 @@
     }
     if (sb.auth && typeof sb.auth.onAuthStateChange === 'function') {
       var subRes = sb.auth.onAuthStateChange(function (event, session) {
+        if (event === 'PASSWORD_RECOVERY') passwordRecoveryPending = true;
+        if (event === 'SIGNED_OUT') passwordRecoveryPending = false;
         notifyAuthListeners(event, session);
       });
       if (subRes && subRes.data && subRes.data.subscription) {
@@ -355,6 +358,13 @@
 
   /* ------------------------- Authentication (Real Supabase Auth Only) ------------------------- */
 
+  function authRedirectUrl() {
+    return typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null'
+      ? window.location.origin + '/' : undefined;
+  }
+
+  function isPasswordRecoveryPending() { return passwordRecoveryPending; }
+
   async function signUp(params) {
     var sb = getClient();
     if (!sb) return { ok: false, code: 'SERVICE_UNAVAILABLE', message: 'Supabase Auth is unavailable offline.' };
@@ -363,6 +373,7 @@
         email: String(params.email || '').trim().toLowerCase(),
         password: String(params.password || ''),
         options: {
+          emailRedirectTo: authRedirectUrl(),
           data: {
             full_name: String(params.fullName || '').trim(),
             preferred_language: params.preferredLanguage === 'en' ? 'en' : 'es',
@@ -424,9 +435,7 @@
     var sb = getClient();
     if (!sb) return { ok: false, code: 'SERVICE_UNAVAILABLE', message: 'Supabase Auth is unavailable offline.' };
     try {
-      var redirectTo = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
-        ? window.location.origin + window.location.pathname
-        : undefined;
+      var redirectTo = authRedirectUrl();
       var res = await sb.auth.resetPasswordForEmail(
         String(email || '').trim().toLowerCase(),
         redirectTo ? { redirectTo: redirectTo } : undefined
@@ -435,6 +444,22 @@
         return { ok: false, code: isNetworkError(res.error) ? 'NETWORK_ERROR' : 'AUTH_ERROR', message: res.error.message };
       }
       return { ok: true, code: 'RECOVERY_EMAIL_SENT' };
+    } catch (err) {
+      return { ok: false, code: isNetworkError(err) ? 'NETWORK_ERROR' : 'AUTH_ERROR', message: err.message || String(err) };
+    }
+  }
+
+  async function updatePassword(password) {
+    var sb = getClient();
+    if (!sb || !passwordRecoveryPending) return { ok: false, code: 'RECOVERY_SESSION_REQUIRED' };
+    if (typeof password !== 'string' || password.length < 6) return { ok: false, code: 'INVALID_PASSWORD' };
+    try {
+      var current = await sb.auth.getSession();
+      if (current.error || !current.data || !current.data.session) return { ok: false, code: 'RECOVERY_SESSION_REQUIRED' };
+      var res = await sb.auth.updateUser({ password: password });
+      if (res.error) return { ok: false, code: isNetworkError(res.error) ? 'NETWORK_ERROR' : 'AUTH_ERROR', message: res.error.message };
+      passwordRecoveryPending = false;
+      return { ok: true, code: 'PASSWORD_UPDATED' };
     } catch (err) {
       return { ok: false, code: isNetworkError(err) ? 'NETWORK_ERROR' : 'AUTH_ERROR', message: err.message || String(err) };
     }
@@ -973,6 +998,8 @@
     signIn: signIn,
     signOut: signOut,
     resetPassword: resetPassword,
+    updatePassword: updatePassword,
+    isPasswordRecoveryPending: isPasswordRecoveryPending,
     fetchCatalogAvailability: fetchCatalogAvailability,
     loadUserBundle: loadUserBundle,
     updateProfile: updateProfile,

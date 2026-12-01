@@ -46,7 +46,14 @@
         signedOutToast: 'Sesión cerrada correctamente.',
         offlineBlocked: 'El servicio de autenticación real (Supabase Auth) no está disponible sin conexión. No se puede simular un inicio de sesión.',
         weakPassword: 'La contraseña debe tener al menos 6 caracteres.',
-        invalidEmail: 'Ingresá un correo electrónico válido.'
+        invalidEmail: 'Ingresá un correo electrónico válido.',
+        nameRequired: 'Ingresá tu nombre completo.',
+        newPassword: 'Nueva contraseña',
+        repeatPassword: 'Repetí la nueva contraseña',
+        savePassword: 'Guardar nueva contraseña',
+        passwordMismatch: 'Las contraseñas no coinciden.',
+        passwordUpdated: 'Contraseña actualizada. Ya podés usarla para iniciar sesión.',
+        recoveryRequired: 'Abrí un enlace de recuperación válido para cambiar tu contraseña.'
       },
       profile2c: {
         tabAccount: 'Cuenta',
@@ -201,7 +208,14 @@
         signedOutToast: 'Signed out successfully.',
         offlineBlocked: 'Real authentication (Supabase Auth) is unavailable offline. Sign-in is never simulated.',
         weakPassword: 'Password must be at least 6 characters long.',
-        invalidEmail: 'Please enter a valid email address.'
+        invalidEmail: 'Please enter a valid email address.',
+        nameRequired: 'Enter your full name.',
+        newPassword: 'New password',
+        repeatPassword: 'Repeat new password',
+        savePassword: 'Save new password',
+        passwordMismatch: 'Passwords do not match.',
+        passwordUpdated: 'Password updated. You can now use it to sign in.',
+        recoveryRequired: 'Open a valid recovery link to change your password.'
       },
       profile2c: {
         tabAccount: 'Account',
@@ -444,7 +458,9 @@
       host.state.session = session || null;
       host.state.user = session && session.user ? session.user : null;
       updateBackendModeUi();
-      if (event === 'SIGNED_IN' && host.state.user && host.state.backendMode === 'supabase') {
+      if (event === 'PASSWORD_RECOVERY' && host.state.user) {
+        openAuthModal('new-password');
+      } else if (event === 'SIGNED_IN' && host.state.user && host.state.backendMode === 'supabase') {
         hydrateSignedInUser(host.state.user.id).then(function () {
           refreshCatalogFromServer();
         });
@@ -458,6 +474,8 @@
       host.state.session = initRes.session;
       host.state.user = initRes.session.user;
     }
+    // SDK may consume the recovery callback while init() is awaiting its session.
+    if (Sb().isPasswordRecoveryPending()) openAuthModal('new-password');
 
     if (host.state.backendMode === 'supabase') {
       // Ensure initial search interval is in the future in BA time so immediate booking works cleanly
@@ -607,7 +625,7 @@
   function renderAuthModal(feedback) {
     var container = host.q('#authModal');
     if (!container) return;
-    var tab = host.state.authTab || 'login';
+    var tab = Sb().isPasswordRecoveryPending() ? 'new-password' : (host.state.authTab || 'login');
     var subText = host.state.pendingReserveGarageName
       ? ts('auth.subtitleForReserve', { garage: host.state.pendingReserveGarageName })
       : ts('auth.subtitle');
@@ -640,6 +658,15 @@
             '<input id="authPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres" /></div>' +
           '<button type="submit" id="authSubmitBtn" class="btn btn-primary">' + host.escapeHtml(ts('auth.registerBtn')) + '</button>' +
         '</form>';
+    } else if (tab === 'new-password') {
+      formHtml =
+        '<form id="authNewPasswordForm" class="auth-form" novalidate>' +
+          '<div class="form-field"><label for="authNewPassword">' + host.escapeHtml(ts('auth.newPassword')) + '</label>' +
+            '<input id="authNewPassword" type="password" autocomplete="new-password" minlength="6" required /></div>' +
+          '<div class="form-field"><label for="authRepeatPassword">' + host.escapeHtml(ts('auth.repeatPassword')) + '</label>' +
+            '<input id="authRepeatPassword" type="password" autocomplete="new-password" minlength="6" required /></div>' +
+          '<button type="submit" id="authSubmitBtn" class="btn btn-primary">' + host.escapeHtml(ts('auth.savePassword')) + '</button>' +
+        '</form>';
     } else {
       formHtml =
         '<form id="authRecoveryForm" class="auth-form" novalidate>' +
@@ -659,11 +686,11 @@
           '<button class="icon-btn" type="button" data-close="authModal" aria-label="' + host.escapeHtml(host.t('common.close')) + '">×</button>' +
         '</div>' +
 
-        '<div class="auth-tabs" role="tablist">' +
+        (tab === 'new-password' ? '' : '<div class="auth-tabs" role="tablist">' +
           '<button type="button" class="auth-tab" role="tab" data-auth-tab="login" aria-selected="' + (tab === 'login') + '">' + host.escapeHtml(ts('auth.tabLogin')) + '</button>' +
           '<button type="button" class="auth-tab" role="tab" data-auth-tab="register" aria-selected="' + (tab === 'register') + '">' + host.escapeHtml(ts('auth.tabRegister')) + '</button>' +
           '<button type="button" class="auth-tab" role="tab" data-auth-tab="recovery" aria-selected="' + (tab === 'recovery') + '">' + host.escapeHtml(ts('auth.tabRecovery')) + '</button>' +
-        '</div>' +
+        '</div>') +
 
         feedbackHtml +
         formHtml +
@@ -730,6 +757,7 @@
         var email = (host.q('#authEmail', container).value || '').trim();
         var password = host.q('#authPassword', container).value || '';
         if (!email || email.indexOf('@') === -1) { renderAuthModal({ error: ts('auth.invalidEmail') }); return; }
+        if (!fullName) { renderAuthModal({ error: ts('auth.nameRequired') }); return; }
         if (password.length < 6) { renderAuthModal({ error: ts('auth.weakPassword') }); return; }
         var btn = host.q('#authSubmitBtn', container);
         btn.disabled = true;
@@ -761,6 +789,23 @@
         } else {
           renderAuthModal({ success: ts('auth.confirmEmailNotice') });
         }
+      });
+    }
+
+    var newPasswordForm = host.q('#authNewPasswordForm', container);
+    if (newPasswordForm) {
+      newPasswordForm.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        var password = host.q('#authNewPassword', container).value || '';
+        var repeat = host.q('#authRepeatPassword', container).value || '';
+        if (password.length < 6) { renderAuthModal({ error: ts('auth.weakPassword') }); return; }
+        if (password !== repeat) { renderAuthModal({ error: ts('auth.passwordMismatch') }); return; }
+        host.q('#authSubmitBtn', container).disabled = true;
+        var res = await Sb().updatePassword(password);
+        if (!res.ok) { renderAuthModal({ error: res.message || ts('auth.recoveryRequired') }); return; }
+        host.state.authTab = 'login';
+        host.closeModal('authModal');
+        host.toast(ts('auth.passwordUpdated'), 'ok');
       });
     }
 

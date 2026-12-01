@@ -1,0 +1,10 @@
+{
+  "prefix": "pf-s02c3-mba-auth",
+  "system_identifier": "7714483578931486764",
+  "transport": "loopback3318, owned Docker --internal, no published container ports",
+  "positive_identity": "genuine GoTrue signup/session",
+  "secrets_scan": "PASS; actual private lab values and JWT patterns absent from new files",
+  "role_trigger_effective_remote_md5": "5b473f0f1aa56651d7ace6646424fb37",
+  "mail_confirmation_decision": "Owner selected immediate registration, hosted Auth setting pending",
+  "hosted_signup_test": "NOT RUN"
+}

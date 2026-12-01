@@ -42,3 +42,8 @@ The candidate on feature/sprint-02c3-online-beta-readiness starts at751bee6. C04
 ## Controlled release preparation — 2026-12-01
 
 Separate local derivative of immutable29c58b4 on release/academic-online-beta. See release/controlled/README.md and RELEASE_GATES.md. Explicit hosted policy and genuine local HTTPS/Auth/REST evidence only; no cloud requests, deployment, push, merge or real backup access. Remote NO-GO; C22 and real M02 remain blocked. Principal financial schema remains pre09; a separate09 lab informs a pending Product Owner decision. New derivative requires focused independent Antigravity review.
+
+
+## MBA self-service driver auth — 2026-12-01
+
+Latest owner scope supersedes the earlier closed-signup requirement: public native Supabase driver signup is authorized; immediate academic registration without email confirmation was explicitly selected. Existing profile/driver trigger and narrow RLS/grants are reused. The recovery password form/callback latch is completed; see auth/self-service/README.md and TEST_RESULTS.json (10 focused local PASS, not hosted acceptance). Four hosted demo accounts remain separate and administratively provisioned; none is deleted or assigned extra privilege by registration. C22 remains DEFERRED — RESIDUAL RISK ACCEPTED FOR ACADEMIC MVP; MP deferred. Cloudflare publication, immediate hosted Auth configuration and online registration still require the previously missing technical access/owner setting. Prior candidates and improvements remain unchanged.

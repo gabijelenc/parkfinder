@@ -8,3 +8,5 @@ vendor/supabase-js-2.120.0.js -whitespace
 release/controlled/evidence/** -whitespace
 # Original independent reference bytes remain unmodified.
 release/controlled/reference/** -whitespace
+# Preserve focused native Auth execution logs.
+auth/self-service/evidence/** -whitespace
