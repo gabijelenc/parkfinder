@@ -1,0 +1,410 @@
+[
+  {
+    "path": "evidence/credential-copy-after-1440.png",
+    "resolution": "1440x900",
+    "scenario": "credential-copy-after-1440",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "885fa3437f64fd5778c13c9bbab44659b843307f1cb310cb53cea62fd0c5f3d0",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/credential-copy-after-320.png",
+    "resolution": "320x640",
+    "scenario": "credential-copy-after-320",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "057a77f31e65bf8b1d46e8df654a266605060cf626925be60a24a53fd15c1c53",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/credential-copy-after-390.png",
+    "resolution": "390x844",
+    "scenario": "credential-copy-after-390",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "08dd1cd0d3ea38dcbc4530ed19c5d1adbecdd9ca011bba0b2540414300717cb6",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/credential-masked-before.png",
+    "resolution": "1280x720",
+    "scenario": "credential-masked-before",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "c80602dab48ff4e1eba631224cebb30887b765901b09cc447a5967c66a677d17",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/credential-operator-masked-paste.png",
+    "resolution": "1280x720",
+    "scenario": "credential-operator-masked-paste",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "5b945ee15993562ce4433016aa8e842a801676dee38533421476e414d4d3e6c4",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-browser/01-checkout-desktop.png",
+    "resolution": "1440x900",
+    "scenario": "01-checkout-desktop",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "af2b87c3f74b745746ed4d77c6875dce2d711ac1900ce29d826569bea196d473",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-browser/02-driver-secure-token-masked.png",
+    "resolution": "1440x900",
+    "scenario": "02-driver-secure-token-masked",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "bc104419f02ad117ac5b38538c656c1f772cd00e331840145d93961f9ef01360",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-browser/03-operator-completed.png",
+    "resolution": "1440x900",
+    "scenario": "03-operator-completed",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "a02d2c9505f048db8f0e95d76100c6601875065e271540348200d6c697319c39",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-browser/04-online-services-scope.png",
+    "resolution": "1440x900",
+    "scenario": "04-online-services-scope",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "2f194927affb662d03c1ff53c05fc155ab4e488a73660370d0d5a828c5981439",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-en-dark-driver.png",
+    "resolution": "1440x900",
+    "scenario": "1440-en-dark-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "2f1a56e5a2dfad6b003cd399eae693b80d6729071b28110b03e86e3d85b23dca",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-en-dark-operator.png",
+    "resolution": "1440x900",
+    "scenario": "1440-en-dark-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "864de956b3097cac504d78dd81839c14988348ddb5e73531755cfd4e51815f4d",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-en-dark-services.png",
+    "resolution": "1440x900",
+    "scenario": "1440-en-dark-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "94266356d7b74a24dac419d481d89fef7d155b0e2cb639a530333c5ef8c3ea1e",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-en-light-driver.png",
+    "resolution": "1440x900",
+    "scenario": "1440-en-light-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "34ed5a8975169a39b73634b85f58824f77fdbaa4457f5087fce9f854f6d7ae95",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-en-light-operator.png",
+    "resolution": "1440x900",
+    "scenario": "1440-en-light-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "d436537210cceb95e845fef7a2ac69498c5e5b5da6c07457b20ca202a42336a5",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-en-light-services.png",
+    "resolution": "1440x900",
+    "scenario": "1440-en-light-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "e2868aaca215398d40800d9f923d568987b8d9b392d0a69cad1f2281c0b8e100",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-es-dark-driver.png",
+    "resolution": "1440x900",
+    "scenario": "1440-es-dark-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "8c046aab1a95786823a36735c7a23bd77194c639decd5f283c87879ccb9b8e2c",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-es-dark-operator.png",
+    "resolution": "1440x900",
+    "scenario": "1440-es-dark-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "93e2296784ba15b7e1c46c2b63e64ddf16daff2e38f393dac7fe525b850e35c2",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-es-dark-services.png",
+    "resolution": "1440x900",
+    "scenario": "1440-es-dark-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "94266356d7b74a24dac419d481d89fef7d155b0e2cb639a530333c5ef8c3ea1e",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-es-light-driver.png",
+    "resolution": "1440x900",
+    "scenario": "1440-es-light-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "c157691e5d473a59ecf0944ac63aa02489773f62be750584da14e4f81b1a047e",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-es-light-operator.png",
+    "resolution": "1440x900",
+    "scenario": "1440-es-light-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "42b884f4c995b21a7e1af392b14294b2f493a431c35ccdc409c922855d76be01",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/1440-es-light-services.png",
+    "resolution": "1440x900",
+    "scenario": "1440-es-light-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "e2868aaca215398d40800d9f923d568987b8d9b392d0a69cad1f2281c0b8e100",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-checkout-total.png",
+    "resolution": "320x640",
+    "scenario": "320-checkout-total",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "145493c13409aaf7efe6ba707c39a6b3967139b15e79d9e129a31e9b2135c094",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-en-dark-driver.png",
+    "resolution": "320x640",
+    "scenario": "320-en-dark-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "62fc0b69c113ac19e9fd46b8f980f6ef7d7bc9151836a498e3752a7c7f090319",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-en-dark-operator.png",
+    "resolution": "320x640",
+    "scenario": "320-en-dark-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "92a617c3d0e7692274fda52017aae714dc4920bf5f1ba3754b4ab0fd2d403942",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-en-dark-services.png",
+    "resolution": "320x640",
+    "scenario": "320-en-dark-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "770e81dbf103633bedae02f78df777dd43f11bd1d2bcd54a4254fb7bc7da700d",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-en-light-driver.png",
+    "resolution": "320x640",
+    "scenario": "320-en-light-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "2d51ecbc86ba512fd03cca0530423d7ae035821808d5e5c3fef1730381c2d37d",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-en-light-operator.png",
+    "resolution": "320x640",
+    "scenario": "320-en-light-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "745447d29a5e01eb0f2ec882b4e1bdc221e58788d521eab0cefb2c61e414cd45",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-en-light-services.png",
+    "resolution": "320x640",
+    "scenario": "320-en-light-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "d55c9fafdd9af035a9dc5a563df7bc0d80786ffc02cbdd5256fdcadca8225919",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-es-dark-driver.png",
+    "resolution": "320x640",
+    "scenario": "320-es-dark-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "c5a16bacafa7f0da3776f114b8d4d5d2009180abfb609b5624b6dbf11df94592",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-es-dark-operator.png",
+    "resolution": "320x640",
+    "scenario": "320-es-dark-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "5e15510cab0ee2953fa75d2ef1968a3dae986b9301c752074123c3d644973848",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-es-dark-services.png",
+    "resolution": "320x640",
+    "scenario": "320-es-dark-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "770e81dbf103633bedae02f78df777dd43f11bd1d2bcd54a4254fb7bc7da700d",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-es-light-driver.png",
+    "resolution": "320x640",
+    "scenario": "320-es-light-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "ec024fef47bbb32500c3c88592d9920d009f2b98996f62eef2f64e4a74b0bafd",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-es-light-operator.png",
+    "resolution": "320x640",
+    "scenario": "320-es-light-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "f9b11868316e5b1bcd287ccc777be71453da5462c9e4198d5cf686ab17556589",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-es-light-services.png",
+    "resolution": "320x640",
+    "scenario": "320-es-light-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "d55c9fafdd9af035a9dc5a563df7bc0d80786ffc02cbdd5256fdcadca8225919",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/320-extension-full-breakdown.png",
+    "resolution": "320x640",
+    "scenario": "320-extension-full-breakdown",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "7b7698d5d47cb093245532250887295db9ca330b64584a4a9219619fb934c2f7",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-checkout-total.png",
+    "resolution": "390x844",
+    "scenario": "390-checkout-total",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "d4a7f2dcadc30f5b16cbac362bb2683df64afeb74bb53a3f2902fd5240791c1e",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-en-dark-driver.png",
+    "resolution": "390x844",
+    "scenario": "390-en-dark-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "d21b212c1e41a453d8d406a90c300d681069f9852aae7eb52b36258aa047c6c6",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-en-dark-operator.png",
+    "resolution": "390x844",
+    "scenario": "390-en-dark-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "335f3138823386ec3e01baa1d74d3fb18298e9b438fd8139e3a3f8d2a2579bd2",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-en-dark-services.png",
+    "resolution": "390x844",
+    "scenario": "390-en-dark-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "a29f50d2f0d6995fbc38345f67f3ee326af9b81397e44fbafee98da7538ba297",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-en-light-driver.png",
+    "resolution": "390x844",
+    "scenario": "390-en-light-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "f5cb2e6831711252e352fb5a779661c53264f85f684354e91738b9c921c5d9ec",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-en-light-operator.png",
+    "resolution": "390x844",
+    "scenario": "390-en-light-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "1a3ac235c8e4d502e2d24f146322ddb7803e12152460a89aff786671f3a178bc",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-en-light-services.png",
+    "resolution": "390x844",
+    "scenario": "390-en-light-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "1d999e31feb1522200d9212a2be5f3c7e9403ea56a7c3ab9d91d679b1ef2ea7f",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-es-dark-driver.png",
+    "resolution": "390x844",
+    "scenario": "390-es-dark-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "b0f70624ecbae216851717c80d127dd23c69c215c69cfe26e7a848a418f1b9c7",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-es-dark-operator.png",
+    "resolution": "390x844",
+    "scenario": "390-es-dark-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "4005ea26c565ba28b07d52bfe1a2b369ac525d69a4c92f1cd0ca8ef21dac9641",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-es-dark-services.png",
+    "resolution": "390x844",
+    "scenario": "390-es-dark-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "a29f50d2f0d6995fbc38345f67f3ee326af9b81397e44fbafee98da7538ba297",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-es-light-driver.png",
+    "resolution": "390x844",
+    "scenario": "390-es-light-driver",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "779faa3dee3715c8a68c35ba506ce460f9d480130baafabca417256089ef2879",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-es-light-operator.png",
+    "resolution": "390x844",
+    "scenario": "390-es-light-operator",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "4b9f0a000bad6704527a1e3183507d3de4681949c990834d0159acc54ebefc6c",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-es-light-services.png",
+    "resolution": "390x844",
+    "scenario": "390-es-light-services",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "1d999e31feb1522200d9212a2be5f3c7e9403ea56a7c3ab9d91d679b1ef2ea7f",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/native-views/390-extension-full-breakdown.png",
+    "resolution": "390x844",
+    "scenario": "390-extension-full-breakdown",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "5c6d40bc97129dabbe7caf11a005d48e320f74c45d38f2afb4ba69bf3646e649",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/rollback-invalid-config-blocked.png",
+    "resolution": "1280x720",
+    "scenario": "rollback-invalid-config-blocked",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "c7675858978df687809208d8c3722a68a88d5171b13d8c4a8daf37be8ff5558a",
+    "capture": "real local Chromium, no physical hardware scan"
+  },
+  {
+    "path": "evidence/rollback-restored-native-history.png",
+    "resolution": "1280x720",
+    "scenario": "rollback-restored-native-history",
+    "version": "Derivative final SHA bound by outer CANDIDATE.json; before image explicitly from base before copy correction",
+    "sha256": "2c9e507650d230cc09b23716b08b26f5e1abe5490465298268d967fa54445c7a",
+    "capture": "real local Chromium, no physical hardware scan"
+  }
+]

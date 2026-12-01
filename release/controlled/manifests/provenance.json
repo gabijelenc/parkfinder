@@ -1,0 +1,16 @@
+{
+  "frozen_code": "29c58b4282dbd1fad2d045b63aa805b8788a562b",
+  "independent_ZIP": {
+    "Drive": "https://drive.google.com/file/d/1ZtLrGA4FwfcJlP-dLxBk13QJt9adZ5pi/view",
+    "sha256": "bfe8814de41f6c25ba27106e86bd96e7e04d3d772ded874ad963bf565a01c5e5",
+    "CRC_entries": 323,
+    "verified_manifest_entries": 322
+  },
+  "Codex_ZIP": {
+    "Drive": "https://drive.google.com/file/d/14_s764OJinXJLH4nq4vl238y5AXsWqEO/view",
+    "sha256": "48940fa853c181cdc7446e801fa2d728dd64d071d924c58928be2aa17ab52a5f",
+    "verified_manifest_entries": 491
+  },
+  "source_files_checked": 956,
+  "scope": "Original reference packages remain unchanged in Drive. Selected original provenance logs/report copied here; independent168 rows are not new local executions."
+}

@@ -1,0 +1,145 @@
+{
+  "candidate_sha": "29c58b4282dbd1fad2d045b63aa805b8788a562b",
+  "base_sha": "751bee6e4781d9c7e71c01dd6c9260e1ae553393",
+  "input_zip": "ParkFinder-Sprint-02C3-Online-Beta-Readiness-29c58b4-portable.zip",
+  "input_zip_sha256": "48940fa853c181cdc7446e801fa2d728dd64d071d924c58928be2aa17ab52a5f",
+  "executed_utc": "2026-12-01T20:45:27Z",
+  "executor": "Antigravity Independent QA (Linux Devbox)",
+  "labs_executed": [
+    {
+      "prefix": "pf-s02c3-ag-indep-01",
+      "system_identifier": "7714432056849948716",
+      "purpose": "Gates B, C, E, G, H, I, J, K, L, N source"
+    },
+    {
+      "prefix": "pf-s02c3-recovery",
+      "system_identifier": "7714437335435853867",
+      "purpose": "Gate N synthetic PG-only consistent restore target"
+    },
+    {
+      "prefix": "pf-s02c3-ag-clean-01",
+      "system_identifier": "7714437749821501484",
+      "purpose": "Gate B clean 2267/2267 baseline without --regression"
+    },
+    {
+      "prefix": "pf-s02c3-ag-academic09",
+      "port": 3333,
+      "purpose": "Gate M separate legacy academic09 regression (migration 09 SHA256 913a4347...)"
+    },
+    {
+      "prefix": "pf-s02c3-cold-1",
+      "system_identifier": "7714437493376667691",
+      "seconds": 10.148,
+      "purpose": "Gate D cold boot"
+    },
+    {
+      "prefix": "pf-s02c3-cold-2",
+      "system_identifier": "7714437545259286571",
+      "seconds": 10.103,
+      "purpose": "Gate D cold boot"
+    },
+    {
+      "prefix": "pf-s02c3-cold-3",
+      "system_identifier": "7714437596082184235",
+      "seconds": 9.946,
+      "purpose": "Gate D cold boot"
+    },
+    {
+      "prefix": "pf-s02c3-cold-4",
+      "system_identifier": "7714437645983133739",
+      "seconds": 10.149,
+      "purpose": "Gate D cold boot"
+    },
+    {
+      "prefix": "pf-s02c3-cold-5",
+      "system_identifier": "7714437698019725355",
+      "seconds": 10.133,
+      "purpose": "Gate D cold boot"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-7",
+      "system_identifier": "7714438739766345771",
+      "case": "audit",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-4",
+      "system_identifier": "7714438373805813804",
+      "case": "booking_inverse",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-3",
+      "system_identifier": "7714438275120402474",
+      "case": "booking_writer",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-8",
+      "system_identifier": "7714438854068789289",
+      "case": "favorite",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-5",
+      "system_identifier": "7714438521374056491",
+      "case": "finance",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-6",
+      "system_identifier": "7714438633525813292",
+      "case": "qr",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-2",
+      "system_identifier": "7714438100493672492",
+      "case": "quote_inverse",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-1",
+      "system_identifier": "7714437931743223851",
+      "case": "quote_writer",
+      "purpose": "Gate F concurrent rollback race"
+    },
+    {
+      "prefix": "pf-s02c3-ag-race-9",
+      "system_identifier": "7714438959169474604",
+      "case": "timeout_retry",
+      "purpose": "Gate F concurrent rollback race"
+    }
+  ],
+  "hygiene": {
+    "text_evidence_files_scanned": 178,
+    "secret_pattern_findings": {
+      "jwt": [],
+      "raw_qr_token": [],
+      "private_key_pem": [],
+      "age_secret_key": [],
+      "supabase_secret_key": [],
+      "pg_conn_with_password": [],
+      "password_env_value": []
+    },
+    "total_secret_pattern_hits": 0,
+    "leftover_pf_containers": [],
+    "leftover_pf_networks": [],
+    "leftover_pf_volumes": [],
+    "workspace_git_head": "6ff02229c2eda99f623adcb0b21769a6f9ac1f20",
+    "workspace_git_dirty": false,
+    "cloud_writes_executed": 0,
+    "git_pushes_or_merges_executed": 0,
+    "deploys_executed": 0,
+    "result": "PASS"
+  },
+  "qa_summary": {
+    "PASS": 162,
+    "BLOCKED_PENDING_OWNER_AUTHORIZATION": 1,
+    "BLOCKED": 1,
+    "PASS_WITH_FINDING": 3,
+    "NOT RUN": 1
+  },
+  "remote_release_verdict": "NO-GO",
+  "c22_status": "BLOCKED_PENDING_OWNER_AUTHORIZATION"
+}

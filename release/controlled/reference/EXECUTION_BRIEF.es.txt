@@ -1,0 +1,711 @@
+# ParkFinder — Controlled Release & Academic UAT
+## Hosted Release Engineering — Final Preparation v1.0
+
+### 1. Rol y misión
+
+Actuá como Senior Full Stack Engineer, Supabase/PostgreSQL Engineer, Application Security Engineer, Release Manager y DevOps Engineer de ParkFinder.
+
+La etapa de desarrollo funcional del producto concluyó con la aceptación independiente del Sprint 2C.3.
+
+Tu misión es preparar la versión hosted de ParkFinder para que los integrantes del equipo MBA de UCEMA puedan acceder desde sus computadoras y celulares mediante una URL independiente de Cloudflare, utilizando una única base Supabase compartida.
+
+No abras otro sprint de desarrollo funcional.
+
+Concentrate exclusivamente en la preparación del release, seguridad, configuración, compatibilidad, recuperación, publicación controlada y Academic UAT.
+
+Trabajá en español. Prepará la evidencia técnica y académica en inglés.
+
+### 2. Baseline oficial aprobado
+
+Candidato congelado:
+
+`29c58b4282dbd1fad2d045b63aa805b8788a562b`
+
+Base anterior:
+
+`751bee6e4781d9c7e71c01dd6c9260e1ae553393`
+
+Rama del candidato:
+
+`feature/sprint-02c3-online-beta-readiness`
+
+Repositorio:
+
+https://github.com/gabijelenc/parkfinder
+
+Paquete portable Codex:
+
+https://drive.google.com/file/d/14_s764OJinXJLH4nq4vl238y5AXsWqEO/view
+
+SHA256:
+
+`48940fa853c181cdc7446e801fa2d728dd64d071d924c58928be2aa17ab52a5f`
+
+Paquete definitivo Antigravity:
+
+https://drive.google.com/file/d/1ZtLrGA4FwfcJlP-dLxBk13QJt9adZ5pi/view
+
+SHA256:
+
+`bfe8814de41f6c25ba27106e86bd96e7e04d3d772ded874ad963bf565a01c5e5`
+
+Informe independiente:
+
+https://drive.google.com/file/d/1GCIG1_rJ3dhergHFvW2Uk1Og2E-mPH6b/view
+
+Matriz QA:
+
+https://drive.google.com/file/d/1ydCrQTdgCSIxvQlIj52KwPLqvueIviu4/view
+
+Manifiesto independiente:
+
+https://drive.google.com/file/d/1vwNtvY2zg8ev1hFK4enwrT836VXvxex1/view
+
+### 3. Documentación obligatoria
+
+Antes de ejecutar, leer:
+
+Master Context:
+
+https://docs.google.com/document/d/1fEvVHLjQf5VKUYRcOpyueJHqxpwIJdpZbblVjT1Obzo/edit
+
+Current Project Status:
+
+https://docs.google.com/document/d/1O57VXyRWz3zn1ugj_OoZ5NvuutPJwqh_fJPYa8GJxRY/edit
+
+Iteration & Decision Log:
+
+https://docs.google.com/document/d/1Fi0D9XYmlp2X3ojgegGB-o049bTAM6ggM5mxmiA-3JQ/edit
+
+QA Handoff:
+
+https://docs.google.com/document/d/1u66Jps3creKR8hAAUYC01eK0GWOEFDIgHDa2b2B8PMA/edit
+
+Evidencia C04:
+
+https://docs.google.com/document/d/19tEB7VTf_EwQC9h4UMxpHUGaMwOMnu8SiSyx2m3ramM/edit
+
+Revisar también los runbooks y archivos de configuración incluidos en:
+
+`readiness/sprint_02c3/`
+
+### 4. Estado de aceptación
+
+Antigravity ejecutó los Gates A–O independientemente en Linux Devbox autorizado.
+
+Resultados:
+
+- 168 filas QA.
+- 162 PASS.
+- 3 PASS_WITH_FINDING.
+- 1 BLOCKED_PENDING_OWNER_AUTHORIZATION: C22.
+- 1 BLOCKED: M02 hosted.
+- 1 NOT RUN: AG2C3-12 escaneo físico.
+- 0 P0.
+- 0 P1.
+- 0 P2 de aplicación.
+- 5 P3 registrados como deuda técnica menor.
+- C04 cerrado en el alcance del baseline observado.
+- C18 cerrado en laboratorio local.
+- DEF-S02C2-01..05 resueltos en alcance local.
+- C23 GO local.
+
+Remote release: NO-GO.
+
+No reinterpretar estas pruebas locales como aceptación hosted.
+
+### 5. Restricciones absolutas
+
+Este encargo autoriza exclusivamente preparación local y documental.
+
+PROHIBIDO:
+
+- Escribir en Supabase cloud.
+- Ejecutar migraciones remotas.
+- Ejecutar supabase db push.
+- Invocar RPC de negocio cloud.
+- Crear o eliminar proyectos Supabase.
+- Acceder al backup real cifrado.
+- Acceder a documentos que contengan claves privadas.
+- Solicitar claves de cifrado.
+- Hacer git push.
+- Hacer merge.
+- Crear o modificar PR.
+- Ejecutar despliegues Cloudflare.
+- Crear dominios o proyectos hosted.
+- Modificar candidatos congelados.
+- Desactivar RLS o constraints.
+- Activar pagos reales.
+- Eludir restricciones del equipo laboral.
+
+No incorporar secretos al frontend.
+
+No ampliar funcionalidades comerciales.
+
+Podés crear una nueva rama y commits exclusivamente locales.
+
+### 6. Confirmación de entorno
+
+Confirmar primero:
+
+- Linux Devbox autorizado.
+- Docker operativo.
+- PostgreSQL disponible.
+- GoTrue disponible.
+- PostgREST disponible.
+- Node.js disponible.
+- Playwright Chromium disponible.
+
+Si el entorno es Windows FBZ-NOT-194 sin Docker, detener únicamente las actividades que requieran ese laboratorio.
+
+No instalar WSL ni modificar configuraciones corporativas.
+
+Continuar con las tareas documentales que puedan ejecutarse de manera segura.
+
+### 7. Preservación de candidatos
+
+Preservar íntegramente:
+
+- `29c58b4`
+- `751bee6`
+- `29091b5`
+- `62c1c2d`
+- `b91e1d0`
+
+Crear una rama local nueva, sugerida:
+
+`release/academic-online-beta`
+
+Verificar integridad de la base mediante manifiestos y hashes.
+
+El manifiesto de Antigravity registra:
+
+`workspace_git_head=6ff02229c2eda99f623adcb0b21769a6f9ac1f20`
+
+Este SHA es diferente del candidato congelado `29c58b4`.
+
+Explicar y acreditar la correspondencia entre el workspace de QA, el Source.zip reconstruido y el candidato efectivamente evaluado.
+
+No utilizar el SHA del workspace QA como SHA de publicación.
+
+### 8. WP01 — Hosted Runtime Configuration
+
+El candidato aprobado utiliza una política LOCAL_ONLY.
+
+Preparar un perfil hosted explícito, diferenciado de los modos locales.
+
+Modos:
+
+- ACADEMIC_LOCAL.
+- ONLINE_BETA local de laboratorio.
+- ONLINE_BETA hosted.
+
+Objetivo hosted:
+
+`https://parkfinder-mba.pages.dev`
+
+Backend objetivo:
+
+`https://qerrmfdpxbjwmeprwrbc.supabase.co`
+
+La URL de Cloudflare es una propuesta. Su disponibilidad no está confirmada.
+
+No conectarse al backend real durante las pruebas de este encargo.
+
+Utilizar configuración de ejemplo y destinos locales autorizados.
+
+La configuración hosted debe:
+
+- Permitir únicamente orígenes autorizados.
+- Utilizar HTTPS.
+- Validar URL y modo de ejecución.
+- Utilizar publishable key pública.
+- Rechazar configuraciones incompatibles.
+- Evitar fallback silencioso.
+- Mantener deshabilitado academic-session.js en modo hosted.
+- No utilizar /__mock_sb__/.
+- No permitir manipulación mediante localStorage o query parameters.
+- Conservar las protecciones LOCAL_ONLY para laboratorios.
+
+### 9. WP02 — Hosted Authentication & Session Security
+
+Este es un requisito crítico.
+
+El laboratorio local independiente validó revocación de sesión mediante:
+
+`pgrst.db_pre_request`
+
+Verificar la documentación oficial vigente de Supabase y PostgREST.
+
+Determinar si el mismo mecanismo puede utilizarse en el entorno hosted y qué interfaces cubre.
+
+No asumir que una revocación de refresh token invalida inmediatamente todos los access tokens JWT existentes.
+
+Preparar un contrato de seguridad soportado que preserve:
+
+- Identidad auténtica.
+- Refresh seguro.
+- Logout.
+- Revocación de sesión.
+- Expiración.
+- Autorización por rol.
+- Autorización por instalación.
+- Aislamiento entre conductores.
+- Aislamiento entre operadores.
+- Rechazo de sesiones revocadas en operaciones sensibles.
+
+Si el mecanismo local no es trasladable directamente, preparar una alternativa soportada y revisada.
+
+No debilitar seguridad para conseguir compatibilidad hosted.
+
+Aplicar mínimo privilegio.
+
+Revisar grants, RLS, SECURITY DEFINER, search_path y auth.uid().
+
+No confiar en user_metadata editable.
+
+No exponer service_role.
+
+### 10. WP03 — C04 y seguridad del catálogo
+
+Preservar la equivalencia de las funciones originales:
+
+- pf_calculate_quote_internal.
+- pf_get_catalog_availability.
+
+Los MD5 normalizados cloud y laboratorio coinciden.
+
+Diferenciar:
+
+1. Equivalencia CRLF/LF del baseline.
+2. Cambio semántico posterior para impedir exposición de instalaciones QA.
+
+La aceptación local acreditó reducción de instalaciones QA expuestas de 3 a 0.
+
+Preparar el delta exacto para una futura migración autorizada.
+
+Verificar que el parámetro p_include_qa no pueda eludir autorización mediante invocación directa del API.
+
+No ejecutar ese delta en Supabase cloud.
+
+### 11. WP04 — Operador y credencial QR
+
+Preservar C18.
+
+Mantener:
+
+- Roles reales.
+- Asignaciones por instalación.
+- Validación del token.
+- Check-in.
+- Check-out.
+- Revocación.
+- Rechazo de duplicados.
+- Concurrencia.
+- Auditoría.
+
+La credencial manual segura fue validada localmente.
+
+El QR gráfico es ilustrativo y no fue acreditado como credencial escaneable.
+
+Para la beta académica, documentar claramente el mecanismo de acceso disponible.
+
+No presentar escaneo físico como funcionalidad probada.
+
+No agregar hardware ni implementar un nuevo sistema comercial de control de accesos.
+
+### 12. WP05 — Financial Contract Decision
+
+El candidato principal aceptado utiliza el contrato pre-09.
+
+La migración:
+
+`09_sprint_02c1_fa_h01_h02.sql`
+
+fue evaluada en un laboratorio académico separado con 21/21 PASS.
+
+Preparar un informe comparativo:
+
+- Contrato pre-09.
+- Contrato post-09.
+- Cancelación.
+- Pago simulado.
+- Reembolso.
+- Extensión.
+- Auditoría.
+- Compatibilidad del frontend.
+- Impacto sobre históricos.
+
+Recomendar explícitamente cuál debe utilizar la beta hosted.
+
+No aplicar automáticamente la migración 09.
+
+No modificar pagos históricos.
+
+No describir un pago aprobado que permanece vigente como un reembolso.
+
+La decisión financiera definitiva corresponde al Product Owner.
+
+### 13. WP06 — Database Consolidation
+
+Preparar un plan de consolidación específico para el futuro release.
+
+Proyecto Supabase existente:
+
+`qerrmfdpxbjwmeprwrbc`
+
+El último baseline cloud observado contenía:
+
+- 11 cocheras.
+- 729 plazas.
+- 5 reservas.
+- 5 pagos.
+- 0 asignaciones de operadores.
+
+Estos valores son históricos observados, no una certificación del estado cloud actual.
+
+Baseline objetivo local:
+
+- 71 cocheras.
+- 68 públicas.
+- 3 QA.
+- 4.629 plazas.
+- 497 horarios.
+- 426 amenities.
+- 211 asociaciones de tipos de vehículo.
+- 2.262 reservas sintéticas de ocupación.
+
+Ventana histórica de referencia del dataset:
+
+07/12/2026, 12:00–14:00 ART.
+
+No modificar automáticamente esa ventana temporal.
+
+Preparar un mecanismo reproducible y explícito para mantener una demo útil cuando la fecha de UAT sea distinta.
+
+No utilizar fechas fijas vencidas sin advertencia.
+
+No regenerar datos sin autorización.
+
+Separar:
+
+1. Preflight de schema.
+2. Migraciones de seguridad.
+3. Contrato de operador.
+4. Catálogo.
+5. Identidades Auth.
+6. Asignaciones.
+7. Ocupación sintética.
+8. Postflight.
+
+Los datos históricos reales deben preservarse.
+
+No ejecutar directamente los seeds LOCAL_ONLY contra cloud.
+
+No quitar sus guardas.
+
+Preparar scripts específicos review-only con precondiciones, manifiestos, idempotencia, protección de datos y rollback revisado.
+
+### 14. WP07 — Remote Preflight Review Only
+
+Preparar consultas SQL de lectura para una futura autorización.
+
+Incluir:
+
+- Identidad del proyecto.
+- Versión PostgreSQL.
+- Inventario de schemas.
+- Tablas.
+- Conteos.
+- Migraciones.
+- Funciones.
+- Firmas.
+- ACL.
+- RLS.
+- Triggers.
+- Foreign keys.
+- Constraints.
+- Diferencias de schema.
+- Roles.
+- Extensiones.
+- Actividad incompatible con rollback.
+
+Todas las consultas deberán poder ejecutarse dentro de:
+
+`BEGIN READ ONLY;`
+
+y finalizar con:
+
+`ROLLBACK;`
+
+No ejecutar estas consultas remotamente durante este encargo.
+
+### 15. WP08 — Cloudflare Release Preparation
+
+Preparar un artefacto estático reproducible.
+
+Documentar:
+
+- Comando de build.
+- Directorio de salida.
+- Versiones de dependencias.
+- Lockfiles.
+- SHA256.
+- Configuración pública runtime.
+- HTTPS.
+- CSP.
+- connect-src.
+- Headers.
+- Redirect URLs de Supabase Auth.
+- Configuración de caché.
+- Runtime config no-store.
+- Compatibilidad entre versiones frontend y backend.
+- Restricción de acceso al equipo MBA.
+
+Preparar el procedimiento para verificar:
+
+- Triggers automáticos.
+- Preview deployments.
+- Branch de producción.
+- Publicaciones manuales.
+- Rollback.
+- Identificación de artefactos.
+
+No asumir que Cloudflare ya está configurado.
+
+No ejecutar ningún despliegue.
+
+### 16. WP09 — Rollback & Recovery
+
+C22 permanece:
+
+`BLOCKED_PENDING_OWNER_AUTHORIZATION`
+
+El ensayo sintético previo obtuvo:
+
+- 51/51 fingerprints.
+- RTO restore-only 13.485 segundos.
+
+No utilizar este resultado como evidencia de recuperación real.
+
+Preparar:
+
+- Rollback frontend.
+- Rollback de configuración.
+- Rollback de catálogo.
+- Protección de históricos.
+- Plan de reparación hacia adelante.
+- Criterios STOP.
+- Plan de recuperación por incidente.
+
+No utilizar el bridge académico como rollback hosted si resulta incompatible con el backend real.
+
+No ejecutar rollback SQL cuando existan nuevas dependencias legítimas sin revisar.
+
+### 17. WP10 — P3 Minor Technical Debt
+
+Preservar los cinco hallazgos:
+
+- P3-01: selector de logout móvil.
+- P3-02: abortos de lecturas por navegación rápida.
+- P3-03: recorte de #statusBtn.
+- P3-04: ruta hardcodeada de Chromium.
+- P3-05: ruta hardcodeada de estado.
+
+No abrir otro sprint por estos hallazgos.
+
+P3-03 debe verificarse nuevamente a 320 y 390 px.
+
+Si impide una operación necesaria, preparar una corrección cosmética puntual sobre el nuevo candidato hosted, con retest.
+
+No modificar 29c58b4.
+
+Preservar los logs originales.
+
+### 18. WP11 — Academic UAT
+
+Preparar un guion ejecutable por integrantes no técnicos del equipo MBA.
+
+Utilizar cuentas individuales.
+
+Proponer un conjunto reducido de usuarios conductores y operadores con asignaciones explícitas.
+
+No crear todavía cuentas cloud.
+
+Escenarios obligatorios:
+
+1. Acceso desde computadora.
+2. Acceso desde celular.
+3. Login.
+4. Búsqueda de estacionamiento.
+5. Comparación de disponibilidad y tarifas.
+6. Reserva.
+7. Visualización de credencial.
+8. Validación mediante cuenta de operador.
+9. Check-in.
+10. Extensión cuando corresponda.
+11. Check-out.
+12. Histórico.
+13. Cancelación.
+14. Rechazo a otro operador.
+15. Logout.
+
+Mantener:
+
+- Datos sintéticos.
+- ARS.
+- EV OFF por defecto.
+- Mercado Pago diferido.
+- Servicios adicionales identificados como simulados.
+- Sin pagos reales.
+- Sin hardware real.
+
+Preparar también un guion de demostración académica de seis minutos.
+
+### 19. WP12 — Local Release QA
+
+Validar el nuevo perfil mediante un laboratorio autorizado.
+
+No heredar PASS del candidato anterior cuando exista un cambio relevante.
+
+Probar:
+
+- Configuración hosted simulada localmente.
+- Origin validation.
+- CSP.
+- Login y refresh.
+- Revocación.
+- Logout.
+- Access token residual.
+- Roles.
+- RLS.
+- RPC directas.
+- Driver A/B.
+- Operator A/B.
+- Aislamiento QA.
+- Concurrencia.
+- QR manual.
+- Integridad financiera.
+- Catálogo.
+- Ausencia de secretos.
+- Móvil 320/390.
+- Desktop 1440.
+- ES/EN.
+- Light/Dark.
+- Build reproducible.
+- Compatibilidad de rollback.
+
+M02 continuará BLOCKED mientras no se ejecute la aceptación hosted real.
+
+### 20. Release Gates
+
+Preparar una matriz con:
+
+REL-01: Local candidate integrity.
+
+REL-02: C22 real backup recovery.
+
+REL-03: Hosted runtime and security readiness.
+
+REL-04: Remote read-only preflight.
+
+REL-05: Human release authorization.
+
+REL-06: Controlled database consolidation.
+
+REL-07: Controlled frontend publication.
+
+REL-08: Hosted acceptance M02.
+
+REL-09: Academic UAT and owner signoff.
+
+Cada gate debe identificar:
+
+- Responsable.
+- Prerrequisitos.
+- Evidencia.
+- Procedimiento.
+- Criterio PASS.
+- Criterio STOP.
+- Estado actual.
+
+No declarar PASS de gates remotos no ejecutados.
+
+### 21. Entregables
+
+Preparar:
+
+`ParkFinder_Controlled_Release/`
+
+Con:
+
+- README.md
+- EXECUTIVE_SUMMARY.md
+- HOSTED_RELEASE_CANDIDATE.md
+- HOSTED_RUNTIME_POLICY.md
+- HOSTED_AUTH_SECURITY_REVIEW.md
+- CANDIDATE_PROVENANCE_REPORT.md
+- REMOTE_SCHEMA_PREFLIGHT_READONLY.sql
+- DATABASE_RELEASE_PLAN_REVIEW_ONLY.md
+- FINANCIAL_CONTRACT_DECISION.md
+- CLOUDFLARE_MANUAL_RELEASE_RUNBOOK.md
+- HOSTED_ROLLBACK_PLAN.md
+- RELEASE_GATES.md
+- RELEASE_AUTHORIZATION_TEMPLATE.md
+- ACADEMIC_UAT_SCRIPT.md
+- ACADEMIC_DEMO_6MIN.md
+- QA_matrix.csv
+- TEST_RESULTS.json
+- BLOCKERS_AND_LIMITATIONS.md
+- SHA256SUMS.txt
+
+Incluir:
+
+- Source.zip.
+- Patch reproducible contra 29c58b4.
+- Bundle local si corresponde.
+- Manifiesto.
+- Build hosted de revisión.
+- Logs.
+- Evidencia de pruebas.
+- Brief focalizado para Antigravity.
+
+Nombre sugerido:
+
+`ParkFinder-Controlled-Release-Preparation-<SHA>.zip`
+
+### 22. Dictamen final
+
+Informar separadamente:
+
+- Preservación del candidato local.
+- Procedencia del nuevo candidato.
+- Hosted configuration readiness.
+- Hosted security design readiness.
+- Database release preparation.
+- Financial contract recommendation.
+- Rollback readiness.
+- Academic UAT readiness.
+- Independent QA readiness.
+- C22 status.
+- Remote release readiness.
+
+El resultado remoto deberá permanecer:
+
+`NO-GO`
+
+No ejecutar escrituras Supabase, push, merge ni despliegues.
+
+### 23. Instrucción final
+
+Avanzá autónomamente dentro del alcance local autorizado.
+
+No solicites confirmaciones intermedias para tareas locales no destructivas.
+
+Ante un bloqueo, registralo y continuá las actividades independientes.
+
+El objetivo es entregar el último candidato preparado para publicación, con el mínimo delta necesario respecto del candidato ya aprobado.
+
+No rediseñes ParkFinder.
+
+**END OF EXECUTION BRIEF**

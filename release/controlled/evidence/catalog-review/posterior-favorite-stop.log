@@ -1,0 +1,5 @@
+
+NOTICE:  schema "pf_release_private" already exists, skipping
+NOTICE:  relation "catalog_rows" already exists, skipping
+ERROR:  POSTERIOR_DEPENDENCY:favorite_garages_facility_id_fkey:1
+CONTEXT:  PL/pgSQL function inline_code_block line 5 at RAISE

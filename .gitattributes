@@ -3,3 +3,8 @@ readiness/sprint_02c3/reference/*.bin -text -diff
 # Raw execution evidence and official vendor bytes retain their supplied whitespace.
 readiness/sprint_02c3/evidence/** -whitespace
 vendor/supabase-js-2.120.0.js -whitespace
+
+# Keep sanitized native execution evidence byte-for-byte.
+release/controlled/evidence/** -whitespace
+# Original independent reference bytes remain unmodified.
+release/controlled/reference/** -whitespace

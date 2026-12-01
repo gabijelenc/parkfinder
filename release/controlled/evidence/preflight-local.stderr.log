@@ -1,0 +1,29 @@
+NOTICE:  {"kind": "count", "count": 71, "table": "public.parking_facilities"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.parking_facilities", "MD5_multiset": "b009c8564d52629d8592debdef582091", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 4629, "table": "public.parking_spaces"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.parking_spaces", "MD5_multiset": "fd908a5747dbccf529487bdbac4c2fee", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 497, "table": "public.operating_hours"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.operating_hours", "MD5_multiset": "cbc8d94a73c18050d4f5390fc3d4eb38", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 426, "table": "public.parking_amenities"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.parking_amenities", "MD5_multiset": "2c3c195f0f705bbde2ef8e08ddbb5063", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 211, "table": "public.facility_vehicle_types"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.facility_vehicle_types", "MD5_multiset": "8daab7664e3c67994468a9aaccce83d8", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 2269, "table": "public.bookings"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.bookings", "MD5_multiset": "134b65c12dd0806aa43c41283235b857", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 2269, "table": "public.payments"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.payments", "MD5_multiset": "a6a2d20e4aae3baf3ca9c365238ccb5f", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 1, "table": "public.booking_extension_quotes"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.booking_extension_quotes", "MD5_multiset": "36fd2515eb3dc7344caaa3fbafd98934", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 9, "table": "public.booking_access_tokens"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.booking_access_tokens", "MD5_multiset": "5e13af3f0ba3c9c0d1829b9e86c93688", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 2284, "table": "public.booking_events"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.booking_events", "MD5_multiset": "d8b5f8698c0439fc35110ab437d102cb", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 2270, "table": "public.payment_events"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.payment_events", "MD5_multiset": "bb960113d78e516121313a50da89411b", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 2287, "table": "public.audit_logs"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.audit_logs", "MD5_multiset": "4ce69b4131d0bb164a65c417d9b34e92", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 2, "table": "public.operator_assignments"}
+NOTICE:  {"kind": "aggregate_fingerprint", "table": "public.operator_assignments", "MD5_multiset": "c5d895c4fabc8a2f27a6a89f433a9756", "no_row_values_exported": true}
+NOTICE:  {"kind": "count", "count": 7, "table": "auth.users"}
+NOTICE:  {"kind": "count", "count": 4, "table": "auth.sessions"}
+NOTICE:  {"kind": "migration_history", "present": false, "do_not_assume_schema_unmigrated": true}

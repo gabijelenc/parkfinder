@@ -1,21 +1,33 @@
 (function () {
   'use strict';
-  const c=window.ParkFinderRuntimeConfig;
+  const c=window.ParkFinderRuntimeConfig, policy=window.ParkFinderBuildPolicy;
   let error=null, backendUrl=null, key=null;
-  const mode=c && c.mode;
+  const mode=c && c.mode, deployment=c && (c.deployment || 'LOCAL');
+  if(policy && Array.isArray(policy.allowedOrigins))Object.freeze(policy.allowedOrigins);
+  const loopback=host=>['127.0.0.1','localhost','[::1]'].includes(host);
   if (!c || c.version!==1 || !['ACADEMIC_LOCAL','ONLINE_BETA'].includes(mode)) error='RUNTIME_CONFIGURATION_REQUIRED';
-  if (mode==='ONLINE_BETA') {
+  if (!policy || policy.version!==1 || !['LOCAL_ONLY','HOSTED'].includes(policy.profile)) error='BUILD_POLICY_REQUIRED';
+  if (!error && !['LOCAL','HOSTED'].includes(deployment)) error='INVALID_DEPLOYMENT_PROFILE';
+  if (!error && mode==='ACADEMIC_LOCAL' && (policy.profile!=='LOCAL_ONLY' || deployment!=='LOCAL')) error='ACADEMIC_MODE_NOT_ALLOWED';
+  if (!error && mode==='ONLINE_BETA') {
     try {
       const u=new URL(c.backendUrl);
-      // Fixed LOCAL_ONLY build policy for this sprint. No runtime flag relaxes it.
-      if (!['127.0.0.1','localhost','[::1]'].includes(u.hostname) || !['http:','https:'].includes(u.protocol) || u.username || u.password || u.search || u.hash || u.pathname!='/api') throw new Error('LOCAL_BACKEND_REQUIRED');
+      if (u.username || u.password || u.search || u.hash) throw new Error('INVALID_BACKEND_URL');
+      if (policy.profile==='LOCAL_ONLY') {
+        if (deployment!=='LOCAL' || !loopback(u.hostname) || !loopback(location.hostname) || !['http:','https:'].includes(u.protocol) || u.pathname!='/api') throw new Error('LOCAL_BACKEND_REQUIRED');
+      } else {
+        if (deployment!=='HOSTED' || u.protocol!=='https:' || location.protocol!=='https:') throw new Error('HOSTED_HTTPS_REQUIRED');
+        if (!Array.isArray(policy.allowedOrigins) || !policy.allowedOrigins.includes(location.origin)) throw new Error('FRONTEND_ORIGIN_NOT_ALLOWED');
+        if (u.href.replace(/\/$/,'')!==policy.backendUrl) throw new Error('BACKEND_ORIGIN_NOT_ALLOWED');
+      }
       backendUrl=u.href.replace(/\/$/,'');key=c.publishableKey;
-      if (typeof key!=='string' || !key) throw new Error('PUBLIC_KEY_REQUIRED');
+      if (typeof key!=='string' || !key || key.includes('REPLACE_BEFORE_RELEASE') || key.includes('REVIEW_ONLY')) throw new Error('PUBLIC_KEY_REQUIRED');
+      if(key.startsWith('sb_secret_'))throw new Error('PUBLIC_PUBLISHABLE_KEY_REQUIRED');
       if (!key.startsWith('sb_publishable_')) {
         const p=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
         if (p.role!=='anon' || p.sub) throw new Error('PUBLIC_ANON_KEY_REQUIRED');
       }
-    } catch (e) { error=e.message || 'INVALID_RUNTIME_CONFIGURATION'; }
+    } catch(e) { error=e.message || 'INVALID_RUNTIME_CONFIGURATION'; }
   }
   function failure(code) {
     function show() {
@@ -27,6 +39,6 @@
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});else show();
   }
-  Object.defineProperty(window,'ParkFinderRuntime',{value:Object.freeze({mode,valid:!error,error,isOnline:mode==='ONLINE_BETA',isAcademic:mode==='ACADEMIC_LOCAL'&&!error,backendUrl,publishableKey:key,evEnabled:false,mercadoPagoEnabled:false,onlineServicesEnabled:false,failure}),writable:false,configurable:false});
+  Object.defineProperty(window,'ParkFinderRuntime',{value:Object.freeze({mode,deployment,buildProfile:policy&&policy.profile,valid:!error,error,isOnline:mode==='ONLINE_BETA',isAcademic:mode==='ACADEMIC_LOCAL'&&!error,backendUrl,publishableKey:key,evEnabled:false,mercadoPagoEnabled:false,onlineServicesEnabled:false,failure}),writable:false,configurable:false});
   if(error)failure(error);
 })();

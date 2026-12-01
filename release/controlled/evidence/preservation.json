@@ -1,0 +1,20 @@
+{
+  "id": "REL-PRESERVATION",
+  "result": "PASS",
+  "checked_at_UTC": "2026-12-01T22:44:35.152866+00:00",
+  "base_sha": "29c58b4282dbd1fad2d045b63aa805b8788a562b",
+  "immutable_files_checked": 956,
+  "mismatches": [],
+  "frozen_worktree_clean": true,
+  "preserved_commit_refs": {
+    "29c58b4": "29c58b4282dbd1fad2d045b63aa805b8788a562b",
+    "751bee6": "751bee6e4781d9c7e71c01dd6c9260e1ae553393",
+    "29091b5": "29091b5a2ec105edc6d36ad7c8f47b2c011641a9",
+    "62c1c2d": "62c1c2dc451e89ca907a79e6ef9e1830a2aba228",
+    "b91e1d0": "b91e1d0696442fd4af5720c7021ad4d41ab48504",
+    "f03355a": "f03355a3da8fb82edfea6b1bb89548d29a3f71e6",
+    "b1b2653": "b1b265346b92f7f76f53a7dd907ead391a5924fe"
+  },
+  "existing_container_IDs_preserved": true,
+  "remote_requests_or_writes": 0
+}

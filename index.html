@@ -2,6 +2,7 @@
 <html lang="es" data-theme="light">
 <head>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="runtime-policy.js"></script>
 <script src="runtime-config.js"></script>
 <script src="runtime-mode.js"></script>
 <script src="vendor/supabase-js-2.120.0.js"></script>
@@ -4260,6 +4261,7 @@ async function openBookingQr(booking) {
       '</div>' +
       '<div class="qr-detail">' + (onlineToken ? '<p>'+escapeHtml(state.lang==='en'?'Illustrative QR — use the secure token below. No physical scanning is claimed.':'QR ilustrativo: usá el token seguro. No se valida escaneo físico.')+'</p>' : '') + qrSvg(booking.id) + '<div class="qr-caption">' + escapeHtml(t('success.qrCaption')) + '</div><code>' + escapeHtml(booking.id) + '</code></div>' +
       (onlineToken ? '<label>'+escapeHtml(state.lang==='en'?'Access token (masked)':'Token de acceso (oculto)')+'<input id="onlineQrToken" type="password" readonly value="'+escapeHtml(onlineToken)+'" style="width:100%;box-sizing:border-box"></label>' : '') +
+      (onlineToken ? '<button type="button" class="btn btn-secondary" id="copyOnlineQrToken">'+escapeHtml(state.lang==='en'?'Copy secure token':'Copiar token seguro')+'</button><p id="onlineQrCopyStatus" role="status" aria-live="polite"></p>' : '') +
       '<div class="summary-grid">' +
         '<div><span>' + escapeHtml(t('bookings.garage')) + '</span><strong>' + escapeHtml(booking.garage) + '</strong></div>' +
         '<div><span>' + escapeHtml(t('bookings.dateTime')) + '</span><strong>' + escapeHtml(formatIntervalLabel(booking)) + '</strong></div>' +
@@ -4274,6 +4276,15 @@ async function openBookingQr(booking) {
     '</div>';
 
   openModal('qrModal');
+  const copyToken = q('#copyOnlineQrToken');
+  if(copyToken)copyToken.addEventListener('click',async function () {
+    const status=q('#onlineQrCopyStatus');
+    try {
+      if(!window.isSecureContext || !navigator.clipboard)throw new Error('CLIPBOARD_UNAVAILABLE');
+      await navigator.clipboard.writeText(onlineToken);
+      status.textContent=state.lang==='en'?'Copied. Paste only into the assigned operator access-token field.':'Copiado. Pegalo únicamente en el campo de acceso del operador asignado.';
+    } catch(e) { status.textContent=state.lang==='en'?'Could not copy. Check clipboard permission and retry. No token was displayed.':'No se pudo copiar. Revisá el permiso del portapapeles y reintentá. El token no se mostró.'; }
+  });
   const back = q('#qrBackBtn');
   if (back) back.addEventListener('click', function () {
     closeModal('qrModal');

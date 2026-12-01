@@ -1,0 +1,2 @@
+ERROR:  REVIEW_ONLY_REMOTE_EXECUTION_NOT_AUTHORIZED
+CONTEXT:  PL/pgSQL function inline_code_block line 2 at RAISE

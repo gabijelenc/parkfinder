@@ -1,0 +1,162 @@
+[
+  {
+    "id": "REL-POLICY-HOSTED-PINNED",
+    "result": "PASS",
+    "expected": "valid exact profile",
+    "observed": {
+      "error": null,
+      "valid": true,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-HTTP",
+    "result": "PASS",
+    "expected": "HOSTED_HTTPS_REQUIRED",
+    "observed": {
+      "error": "HOSTED_HTTPS_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-FOREIGN-ORIGIN",
+    "result": "PASS",
+    "expected": "FRONTEND_ORIGIN_NOT_ALLOWED",
+    "observed": {
+      "error": "FRONTEND_ORIGIN_NOT_ALLOWED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-FOREIGN-BACKEND",
+    "result": "PASS",
+    "expected": "BACKEND_ORIGIN_NOT_ALLOWED",
+    "observed": {
+      "error": "BACKEND_ORIGIN_NOT_ALLOWED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-USERINFO",
+    "result": "PASS",
+    "expected": "INVALID_BACKEND_URL",
+    "observed": {
+      "error": "INVALID_BACKEND_URL",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-ACADEMIC",
+    "result": "PASS",
+    "expected": "ACADEMIC_MODE_NOT_ALLOWED",
+    "observed": {
+      "error": "ACADEMIC_MODE_NOT_ALLOWED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-WRONG-DEPLOYMENT",
+    "result": "PASS",
+    "expected": "HOSTED_HTTPS_REQUIRED",
+    "observed": {
+      "error": "HOSTED_HTTPS_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-SECRET-ROLE",
+    "result": "PASS",
+    "expected": "PUBLIC_ANON_KEY_REQUIRED",
+    "observed": {
+      "error": "PUBLIC_ANON_KEY_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-SECRET-PREFIX",
+    "result": "PASS",
+    "expected": "PUBLIC_PUBLISHABLE_KEY_REQUIRED",
+    "observed": {
+      "error": "PUBLIC_PUBLISHABLE_KEY_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-HOSTED-PLACEHOLDER",
+    "result": "PASS",
+    "expected": "PUBLIC_KEY_REQUIRED",
+    "observed": {
+      "error": "PUBLIC_KEY_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-LOCAL-CLOUD-DENIAL",
+    "result": "PASS",
+    "expected": "LOCAL_BACKEND_REQUIRED",
+    "observed": {
+      "error": "LOCAL_BACKEND_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-LOCAL-HOSTED-RELAXATION",
+    "result": "PASS",
+    "expected": "LOCAL_BACKEND_REQUIRED",
+    "observed": {
+      "error": "LOCAL_BACKEND_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-LOCAL-VALID",
+    "result": "PASS",
+    "expected": "valid exact profile",
+    "observed": {
+      "error": null,
+      "valid": true,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-ACADEMIC-VALID",
+    "result": "PASS",
+    "expected": "valid exact profile",
+    "observed": {
+      "error": null,
+      "valid": true,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-MISSING-CONFIG",
+    "result": "PASS",
+    "expected": "RUNTIME_CONFIGURATION_REQUIRED",
+    "observed": {
+      "error": "RUNTIME_CONFIGURATION_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  },
+  {
+    "id": "REL-POLICY-MISSING-POLICY",
+    "result": "PASS",
+    "expected": "BUILD_POLICY_REQUIRED",
+    "observed": {
+      "error": "BUILD_POLICY_REQUIRED",
+      "valid": false,
+      "network_or_SDK_present": false
+    }
+  }
+]

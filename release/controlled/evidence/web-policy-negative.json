@@ -1,0 +1,54 @@
+[
+  {
+    "id": "REL-WEB-PUBLIC-CORS-BOUNDARY",
+    "result": "PASS",
+    "observed": {
+      "private_paths": 6,
+      "private_paths_status": 404,
+      "local_Auth_admin": 403,
+      "foreign_preflight": 403,
+      "pinned_frontend_preflight": 204,
+      "native_forwarding": "no identity/business interceptors"
+    }
+  },
+  {
+    "id": "REL-WEB-HEADERS",
+    "result": "PASS",
+    "observed": {
+      "native_TLS_CA_verified_in_HTTP": true,
+      "runtime_config_policy": "no-store",
+      "CSP": "served on actual local HTTPS",
+      "real_public_certificate": "NOT VERIFIED"
+    }
+  },
+  {
+    "id": "REL-WEB-FAIL-CLOSED-BACKEND",
+    "result": "PASS",
+    "observed": {
+      "error": "BACKEND_ORIGIN_NOT_ALLOWED",
+      "API_requests": 0,
+      "query_override": "rejected",
+      "academic_bridge_active": false
+    }
+  },
+  {
+    "id": "REL-WEB-FAIL-CLOSED-MODE",
+    "result": "PASS",
+    "observed": {
+      "error": "ACADEMIC_MODE_NOT_ALLOWED",
+      "API_requests": 0,
+      "query_override": "rejected",
+      "academic_bridge_active": false
+    }
+  },
+  {
+    "id": "REL-WEB-FAIL-CLOSED-KEY",
+    "result": "PASS",
+    "observed": {
+      "error": "PUBLIC_PUBLISHABLE_KEY_REQUIRED",
+      "API_requests": 0,
+      "query_override": "rejected",
+      "academic_bridge_active": false
+    }
+  }
+]

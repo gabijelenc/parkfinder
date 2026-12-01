@@ -1,0 +1,71 @@
+[
+  {
+    "id": "REL-FIN09-HISTORY-SCHEMA",
+    "result": "PASS",
+    "observed": {
+      "existing_bookings_payments": 2267,
+      "existing_amounts_statuses_old_fields_fingerprints_equal": true,
+      "new_breakdown_columns": "NULL, no backfill",
+      "UUID_extension_definition_unchanged": true,
+      "separate_prefix": "pf-s02c3-release-financial09",
+      "system_identifier": "7714460298071744556",
+      "main_pre09_untouched": true
+    }
+  },
+  {
+    "id": "REL-FIN09-FULL",
+    "result": "PASS",
+    "observed": {
+      "amount": 13000.0,
+      "events": 1,
+      "status": "refunded",
+      "currency": "ARS",
+      "retained": 0.0,
+      "reversed": 13000.0,
+      "active_QR": 0,
+      "internal_simulation_only": true,
+      "external_calls": 0,
+      "replay_no_duplicate": true
+    }
+  },
+  {
+    "id": "REL-FIN09-PARTIAL",
+    "result": "PASS",
+    "observed": {
+      "amount": 13000.0,
+      "events": 1,
+      "status": "refunded",
+      "currency": "ARS",
+      "retained": 2600.0,
+      "reversed": 10400.0,
+      "active_QR": 0,
+      "internal_simulation_only": true,
+      "external_calls": 0,
+      "replay_no_duplicate": true
+    }
+  },
+  {
+    "id": "REL-FIN09-CLIENT-COMPATIBILITY",
+    "result": "PASS",
+    "observed": {
+      "old_client": "CLIENT_UPDATE_REQUIRED, booking unchanged",
+      "updated_client": "accepted quote_id UUID",
+      "amounts": [
+        3600,
+        1800,
+        5400
+      ],
+      "UUID_function_MD5_unchanged": true
+    }
+  },
+  {
+    "id": "REL-FIN09-SECURITY-PAIRING",
+    "result": "PASS",
+    "observed": {
+      "revoked_sensitive_call": 401,
+      "booking_unchanged": "confirmed",
+      "main_pre09_MD5_same": true,
+      "no_default09_application": true
+    }
+  }
+]

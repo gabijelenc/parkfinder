@@ -1,0 +1,30 @@
+[
+  {
+    "tag": "postgres:17.12-bookworm",
+    "id": "sha256:850a2f036953dbe09006295666ee46737e4a15f9ede370bf3bf5718ec0a9e087",
+    "repo_digests": [
+      "postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7"
+    ]
+  },
+  {
+    "tag": "supabase/gotrue:v2.183.0",
+    "id": "sha256:cbabb0c48680f08954ce46d074d21ae6a46d036fcd22d40d0c5dcbe0ffd50833",
+    "repo_digests": [
+      "supabase/gotrue@sha256:9e067aef92d24f02ccd4415293cf6cbba23fb1172fc3c2209249ebbbcf3250d0"
+    ]
+  },
+  {
+    "tag": "postgrest/postgrest:v14.1",
+    "id": "sha256:b2072864bba245c4c3aca1cab56612e7142c5a98c09f80528f70235ca443f3a3",
+    "repo_digests": [
+      "postgrest/postgrest@sha256:e9490aa503a5fb07d8e8c80da46e5c0c193894e583b59ed9077e74c4101ffae2"
+    ]
+  },
+  {
+    "tag": "curlimages/curl:8.17.0",
+    "id": "sha256:8b6d9746a2db43a95695c08b5c455407364660ea21d58745c3d3085873542ee3",
+    "repo_digests": [
+      "curlimages/curl@sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40"
+    ]
+  }
+]

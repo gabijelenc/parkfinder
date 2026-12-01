@@ -1,0 +1,84 @@
+[
+  {
+    "id": "REL-NATIVE-WEB-LOGIN-SEARCH",
+    "result": "PASS",
+    "observed": {
+      "native_login": true,
+      "public_cards": 68,
+      "bookable": 58,
+      "qa_cards": 0,
+      "no_session_override": true
+    }
+  },
+  {
+    "id": "REL-NATIVE-WEB-TWO-SESSIONS-CHECKIN",
+    "result": "PASS",
+    "observed": {
+      "independent_browser_contexts": 2,
+      "driver_and_operator_distinct": true,
+      "native_qr_validation": "PASS",
+      "SQL_status": "checked_in",
+      "physical_scan": "NOT RUN; masked manual token"
+    }
+  },
+  {
+    "id": "REL-NATIVE-WEB-EXTEND-CHECKOUT-HISTORY",
+    "result": "PASS",
+    "observed": {
+      "original": 3600,
+      "increment": 1800,
+      "final": 5400,
+      "quote_contract": "UUID",
+      "SQL_status": "completed",
+      "active_tokens": 0,
+      "completed_QR_buttons": 0,
+      "availability_released": true
+    }
+  },
+  {
+    "id": "REL-NATIVE-WEB-REFRESH-MODE-BOUNDARY",
+    "result": "PASS",
+    "observed": {
+      "denied": true,
+      "sandbox": false,
+      "offline": false,
+      "bridge": "undefined",
+      "native_refresh": true,
+      "reload_session": true
+    }
+  },
+  {
+    "id": "REL-NATIVE-WEB-SERVICES-10",
+    "result": "PASS",
+    "observed": {
+      "loads": 10,
+      "parking_reads_per_load": 1,
+      "blank_pages": 0,
+      "retries": 0,
+      "scope": "No shared simulated service orders offered online; academic services preserved separately"
+    }
+  },
+  {
+    "id": "REL-NATIVE-WEB-LOGOUT",
+    "result": "PASS",
+    "observed": {
+      "user": null,
+      "session_removed": true
+    }
+  },
+  {
+    "id": "REL-NATIVE-WEB-TELEMETRY",
+    "result": "PASS",
+    "observed": {
+      "js_errors": 0,
+      "console_errors": 0,
+      "HTTP_errors": 0,
+      "aborted": 0,
+      "logout_HTTP204": 1,
+      "observation": "Chromium logout requestfailed after successful HTTP204 remains explicitly recorded; no write retry",
+      "external_requests": 0,
+      "academic_bridge_requests": 0,
+      "scope": "Browser pages and gateway under test, not whole-host packet capture"
+    }
+  }
+]

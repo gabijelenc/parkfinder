@@ -1,0 +1,8 @@
+{"table": "parking_facilities", "inserted": 0}
+{"table": "parking_amenities", "inserted": 0}
+{"table": "operating_hours", "inserted": 0}
+{"table": "facility_vehicle_types", "inserted": 0}
+{"table": "parking_spaces", "inserted": 0}
+
+NOTICE:  schema "pf_release_private" already exists, skipping
+NOTICE:  relation "catalog_rows" already exists, skipping

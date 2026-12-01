@@ -111,6 +111,7 @@ class Handler(suite.TestHttpHandler):
             "/integration.css",
             "/integration-bridge.js",
             "/integration-preferences.js",
+            "/runtime-policy.js",
             "/runtime-config.js",
             "/runtime-mode.js",
             "/online-module.js",

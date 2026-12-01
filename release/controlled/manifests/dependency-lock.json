@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "playwright": "1.62.0",
+  "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+  "vendored_assets": {
+    "vendor/leaflet.css": "337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303",
+    "vendor/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+    "vendor/supabase-js-2.120.0.js": "41d8bb734a812c41b876a55beb410fe817b5f3910effa2c0cae5199efdd1e474",
+    "vendor/supabase-js-LICENSE.txt": "334dd6820e2eaeab2064e7c59001b810566728a28a41a7c1dbf69bbee17d0936"
+  },
+  "node_install_required": false,
+  "browser_test_dependencies": "python -m pip install playwright==1.62.0; use authorized installed Chromium or set PF_CHROMIUM_PATH",
+  "image_lock": "runtime-images.json",
+  "build_uses_network": false
+}

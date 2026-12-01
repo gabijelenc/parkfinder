@@ -1,0 +1,16 @@
+{
+  "id": "REL-CATALOG-FINAL-COUNTS",
+  "result": "PASS",
+  "observed": {
+    "QA": 3,
+    "hours": 497,
+    "public": 68,
+    "spaces": 4629,
+    "amenities": 426,
+    "facilities": 71,
+    "physical_mismatch": 0,
+    "vehicle_associations": 211,
+    "data_only_catalog_sha256_unchanged": true,
+    "future_remote_counts": "not verified"
+  }
+}

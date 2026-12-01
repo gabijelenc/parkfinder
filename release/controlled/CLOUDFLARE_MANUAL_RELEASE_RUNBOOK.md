@@ -1,0 +1,32 @@
+# Cloudflare manual release runbook — NOT EXECUTED
+
+Proposed independent site parkfinder-mba.pages.dev; existence/availability/account/project/permissions/production branch/trigger/preview state are UNVERIFIED. No project, hostname, DNS record or deployment was created. Existing stable Worker historical reference2856d7ff/448dfe0/VersionIDe23f8c1f-873c-4b03-b6e6-d19c43efe787 is not a current attestation. Do not retarget or overwrite the stable Worker.
+
+## Reproducible preparation
+
+From Source.zip root, Python3.12+ (standard library only):
+
+```bash
+python release/controlled/frontend/build.py --config release/controlled/frontend/runtime.hosted.review.json --out work/hosted-review --review-only
+```
+
+Output must not exist. The exact public allowlist excludes SQL, tests, evidence, private state/journals and credentials. Vendored Supabase2.120.0/Leaflet bytes and licenses are locked by SHA256; no npm install or network access is needed during build. BUILD_MANIFEST/public SHA manifest binds build ID, source assets, exact origins and CSP hashes. There is no package-lock because no npm dependency resolution occurs; manifests/dependency-lock.json is the vendored lock record. The key placeholder intentionally prevents API access. Do not deploy the full source/evidence ZIP.
+
+## Future controlled sequence (all remote steps pending)
+
+1. Complete REL02 real recovery and separately authorize REL04 read-only project/schema and Cloudflare metadata checks. Verify target/account/roles, Pages name availability, existing pipeline state and rollback references; record current settings/build/version, not historical assumptions.
+2. Obtain named human executors and written REL05 authorization with exact SHA, public artifact hashes, proposed SQL, target identity, financial decision, window, STOP and rollback plan. Approval to prepare is not approval to publish.
+3. Prefer an independent manual-artifact Pages project without Git integration. Verify Preview Builds/deployments and automatic production/improvements triggers/build hooks cannot overwrite the manual release. Record old values before any owner-authorized change. Preview OFF is historical user information, not freshly checked here. A success GitHub check is not proof of what is deployed. No push is needed or authorized in this task.
+4. Owner creates/configures the exact approved Pages target only in the authorized window. Do not buy a domain or assume the proposed name exists. Configure approved team-only access (e.g. existing owner-managed Cloudflare Access), disable public signup as approved, provision individual accounts privately and verify API RLS/roles. Edge access is not a replacement for API authorization.
+5. Execute only the approved database sequence after fresh preflight and backup; pause on any unexpected effective function/ACL/schema/row drift. Apply financial semantics only after PO approval. Keep original histories and exact batch provenance.
+6. Owner supplies a public publishable key via an owner-controlled build input. Rebuild the hosted public directory, verify exact origin/backend/role/type and absence of secrets. Do not use service_role, private access tokens or a local test anon JWT. A different hosted origin requires a newly reviewed policy/artifact; no wildcard preview origin.
+7. Configure Supabase Auth Site URL and exact allowed redirects to the approved HTTPS origin/paths (root and existing entry routes actually required by reviewed flows). Do not use broad *.pages.dev wildcards. Password login is the tested flow; email deliverability/recovery/OAuth and real callbacks are not certified here.
+8. Review _headers on the actual provider: script hashes, connect-src self+approved API HTTPS only, no unneeded wss/Storage/Edge destinations; frame-ancestors none, nosniff, referrer policy and permissions restrictions. Runtime config/policy no-store; unversioned HTML/assets no-cache/revalidate. Verify HTTPS certificate/redirects and approved HSTS settings. Existing inline styles need unsafe-inline; scripts do not. Local TLS trust pins are never deployed.
+9. Discover installed Cloudflare CLI/version/help under the verified account. The future command shape is an owner-reviewed `wrangler pages deploy <verified-public-output> --project-name <verified-project> --branch <approved-manual-branch>`; placeholders are not an executable instruction now. Pin the approved CLI version/account/project and capture its actual build/deployment/version ID and source/public manifests. Never run project creation, auth or deploy from this preparation automatically.
+10. Verify the actual URL/config/build ID with fresh and cached clients. Close stale tabs, force revalidation/reopen, logout/login when required; removing site data loses browser-local academic state and needs user notice. Any owner-authorized edge purge must target only the verified project after a coherent full artifact upload. No purge occurred here. Old timestamp clients must receive CLIENT_UPDATE_REQUIRED under the recommended09 contract, never implicit consent or financial mutation.
+11. Execute explicitly authorized synthetic hosted smoke/M02: real password login/refresh/logout/residual-token401; driverA/B, operatorA/B, QA invisibility, current quotes/holds/UUID extensions/cancel/check-in/out/token revocation/history and ledger/audit;320/390/1440, ES/EN/themes and actual mobile clipboard/device tests. Check CSP/CORS/HTTP/cache/redirect errors and unexpected provider traffic. Stop on a P0/P1, wrong target/key/build, mixed assets, broken scope, financial drift, exposed QA or missing rollback.
+12. Only after M02 PASS begin the human Academic UAT script and record signoff. Then prepare separately authorized GitHub reconciliation: compare exact deployed source/public SHA to the local full commit, review the intended branch/patch, request the distinct push/PR/merge permission if desired. Until then record deliberate local/GitHub divergence. Do not let a later improvements build overwrite the approved manual version.
+
+## Incident path
+
+Freeze new changes/traffic under owner authority, retain sanitized evidence, restore the sealed native-compatible artifact/config or enter approved maintenance, preserve the database ledger, and repair forward where dependencies exist. Never revert the backend blindly or replace the native frontend with an academic bridge. See HOSTED_ROLLBACK_PLAN. No remote execution gate is PASS in this engagement.

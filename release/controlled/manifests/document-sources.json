@@ -1,0 +1,64 @@
+{
+  "checked_at_UTC": "2026-12-01T22:41:09.882723+00:00",
+  "official_documents": [
+    {
+      "url": "https://supabase.com/docs/guides/api/securing-your-api",
+      "sha256_of_retrieved_text": "40cb5fa789bc3ebe51dd2a413341f7590b96597f8006797a8167cc6e2ae67da4"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/auth/sessions",
+      "sha256_of_retrieved_text": "a524e55d14264955115fcd3fa3c09c56ab392c5790f85bdfdd80984b09923aa3"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/auth/signout",
+      "sha256_of_retrieved_text": "76a1e0a738e5fb2382983a37d378ea5c502e162428cd556c4232222f387b6b81"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PostgREST/postgrest/v14.1/docs/references/configuration.rst",
+      "sha256_of_retrieved_text": "73ef584c86b690a309c47d86eb9dd571a40195574411628ac65cfa1898dccfc2"
+    }
+  ],
+  "support_scope": "PostgREST Data API only; not blanket JWT invalidation; no project endpoints requested",
+  "source_documents": [
+    {
+      "drive_ordinal": 0,
+      "text_sha256": "874b5c380e4e93fea46bb63368a37d35f5570cdcb1bc9eb4e853d7b8ea45f2ac",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    },
+    {
+      "drive_ordinal": 1,
+      "text_sha256": "3b0306952585a10d88cdc6dc76fef4737c182f85de2e0f3dd6f19f8db2fd3d96",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    },
+    {
+      "drive_ordinal": 2,
+      "text_sha256": "8a6764090e529e7034e56a805922ad64b2648ff38329ea7e264a9dfa707dccf3",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    },
+    {
+      "drive_ordinal": 3,
+      "text_sha256": "363d36021d67dd14238907de188194aab3c181d45ff278de4e0e6a07f4bb54fa",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    },
+    {
+      "drive_ordinal": 4,
+      "text_sha256": "940ed7150045d192834681f8d9ac7c7e272c7f8360521a59c43fce00535a3d4d",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    },
+    {
+      "drive_ordinal": 5,
+      "text_sha256": "53dc158df2330fca2ad85fa382c51a0e22e0400da543b1d98e89830258b7acc8",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    },
+    {
+      "drive_ordinal": 6,
+      "text_sha256": "44a6c46a7f1dcf52532a0a48dca407d434d87fb180fb2bf9ef36538a5c79c13e",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    },
+    {
+      "drive_ordinal": 7,
+      "text_sha256": "00f0318dc9b46e9328b1f8b6cd45ad0c13d90e6a91b1e531d3fc867c78565f6a",
+      "not_republished": "Full project context texts excluded from public-source artifacts"
+    }
+  ]
+}

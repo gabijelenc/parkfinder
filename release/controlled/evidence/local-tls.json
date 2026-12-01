@@ -1,0 +1,10 @@
+{
+  "frontend": "https://localhost:3443",
+  "API": "https://localhost:3444/api",
+  "TLS": "ephemeral self-signed local certificate, explicitly SPKI-pinned only in local browser tests; not public CA acceptance",
+  "public_SPKI_SHA256": "P5KekcpZ3ifqVSyopFwAHHPvt/XtkGE29P2MYv8RIw4=",
+  "real_backend_contacted": false,
+  "Auth_REST_passthrough": true,
+  "browser_identity_mock": false,
+  "public_anon_compatibility_key": "local PostgreSQL test transport uses public anon JWT; proposed hosted build requires public publishable key; hosted key gateway not certified"
+}

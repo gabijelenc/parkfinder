@@ -1,0 +1,14 @@
+{
+  "js": [],
+  "console": [],
+  "http": [],
+  "failed": [],
+  "external": [],
+  "mock_requests": [],
+  "logout204": [
+    {
+      "url": "https://localhost:3444/api/auth/v1/logout?scope=global",
+      "status": 204
+    }
+  ]
+}

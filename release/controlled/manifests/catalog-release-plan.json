@@ -1,0 +1,16 @@
+{
+  "source_catalog_sha256": "e1bfe54aea0256390f9b7e334b6c6fa98d69379cc439387524bcc215da3d0015",
+  "projection_sha256": "feebc8ffd4de6c0aff5d605a95f93c9fad7dbbc9e607f951e79900761cce9382",
+  "projection_byte_identical": true,
+  "new_envelope": "review-only LOCAL_REHEARSAL; no cloud execution path",
+  "scope": {
+    "facilities": 60,
+    "spaces": 3900,
+    "hours": 420,
+    "amenities": 360,
+    "vehicle_associations": 177
+  },
+  "ownership": "Only rows actually inserted by this exact batch are recorded; matching preexisting rows are not adopted",
+  "original_local_seed_guards_removed": false,
+  "committed_remote_rows": 0
+}

@@ -1,0 +1,19 @@
+{
+  "recorded_at_UTC": "2026-12-01T22:43:35.331049+00:00",
+  "OS": "Linux 6.18.64",
+  "Docker": "29.9.2",
+  "main_prefix": "pf-s02c3-release-01",
+  "secondary_financial09_prefix": "pf-s02c3-release-financial09",
+  "catalog_prefix": "pf-s02c3-release-catalog-review",
+  "lab_networks": "Docker --internal; no published container ports; gateway bound127.0.0.1",
+  "lab_primary_schema": "pre09",
+  "cloud_contacted": false,
+  "pf-s02c3-release-01": {
+    "system_identifier": "7714454909719461932",
+    "DB": "parkfinder_sprint02c2_lab"
+  },
+  "pf-s02c3-release-financial09": {
+    "system_identifier": "7714460298071744556",
+    "DB": "parkfinder_sprint02c2_lab"
+  }
+}

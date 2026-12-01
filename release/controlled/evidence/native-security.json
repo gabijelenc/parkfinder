@@ -1,0 +1,78 @@
+[
+  {
+    "id": "REL-SEC-DRIVER-A-B-RLS",
+    "result": "PASS",
+    "observed": {
+      "own_profiles_only": true,
+      "metadata_admin_ignored": true,
+      "direct_role_escalation": "denied"
+    }
+  },
+  {
+    "id": "REL-SEC-OPERATOR-A-B",
+    "result": "PASS",
+    "observed": {
+      "operators": 2,
+      "assigned_facilities_each": 1,
+      "foreign_driver_anonymous": "denied",
+      "role_source": "server SQL and genuine JWT"
+    }
+  },
+  {
+    "id": "REL-SEC-QA-ISOLATION",
+    "result": "PASS",
+    "observed": {
+      "anonymous_and_driver_manipulated_include_qa": 0,
+      "direct_QA_quote": "denied",
+      "table_QA_rows": 0,
+      "public": 68
+    }
+  },
+  {
+    "id": "REL-SEC-UUID-EXTENSION-CONCURRENT",
+    "result": "PASS",
+    "observed": {
+      "original": 3600,
+      "increment": 1800,
+      "accepted_total": 5400,
+      "two_requests_one_event": true,
+      "foreign_driver_QR": "denied",
+      "quote_id_is_UUID": true
+    }
+  },
+  {
+    "id": "REL-SEC-CANCEL-CONCURRENT",
+    "result": "PASS",
+    "observed": {
+      "state": "cancelled",
+      "amount": 5400.0,
+      "payment": 5400.0,
+      "active_QR": 0,
+      "cancel_events": 1,
+      "one_success_one_explicit_replay_rejection": true,
+      "external_provider": false
+    }
+  },
+  {
+    "id": "REL-SEC-RESIDUAL-ACCESS-TOKEN",
+    "result": "PASS",
+    "observed": {
+      "genuine_refresh": "PASS",
+      "JWT_still_unexpired_at_logout": true,
+      "retained_access_read": 401,
+      "retained_access_sensitive_cancel": 401,
+      "booking_unchanged": true,
+      "refresh_after_logout": "denied",
+      "mechanism": "documented PostgREST pre-request + live auth.sessions; not a claim of global JWT invalidation"
+    }
+  },
+  {
+    "id": "REL-SEC-EXPIRY-AND-RLS",
+    "result": "PASS",
+    "observed": {
+      "expired_JWT": 401,
+      "public_tables_without_RLS": 0,
+      "schema_constraints_disabled": false
+    }
+  }
+]

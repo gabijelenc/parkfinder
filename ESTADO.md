@@ -38,3 +38,7 @@ Pasaron persistencia, cambio entre dos cuentas driver sin exposición de vehícu
 ## Sprint 2C.3 — 2026-12-01, local engineering handoff
 
 The candidate on feature/sprint-02c3-online-beta-readiness starts at751bee6. C04 observed-reference equivalence and explicit QA restrictions, C18 native scoped operator/QR, cold boot, network, inverse races and Auth compensation have local measured retests. See readiness/sprint_02c3 for the authoritative new matrix and limitations; previous sections describe historical deployments and are not refreshed remote attestations. Main cancellation stays pre09; separate legacy09 DEF compatibility passed. C22 real recovery remains BLOCKED_PENDING_OWNER_AUTHORIZATION; synthetic restore is separate. GO to independent local Antigravity retest, acceptance pending; mandatory remote NO-GO. No push/merge/PR/deploy/cloud DB execution.
+
+## Controlled release preparation — 2026-12-01
+
+Separate local derivative of immutable29c58b4 on release/academic-online-beta. See release/controlled/README.md and RELEASE_GATES.md. Explicit hosted policy and genuine local HTTPS/Auth/REST evidence only; no cloud requests, deployment, push, merge or real backup access. Remote NO-GO; C22 and real M02 remain blocked. Principal financial schema remains pre09; a separate09 lab informs a pending Product Owner decision. New derivative requires focused independent Antigravity review.

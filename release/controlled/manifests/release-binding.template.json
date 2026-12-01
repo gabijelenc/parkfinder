@@ -1,0 +1,17 @@
+{
+  "status": "UNBOUND_REVIEW_ONLY",
+  "proposed_project_ref": "qerrmfdpxbjwmeprwrbc",
+  "proposed_frontend_origin": "https://parkfinder-mba.pages.dev",
+  "actual_remote_system_identifier": null,
+  "actual_cloudflare_project_id": null,
+  "actual_live_schema_and_history_fingerprints": null,
+  "real_backup_recovery_C22": false,
+  "owner_financial_decision": null,
+  "public_publishable_key_bound": false,
+  "remote_readonly_preflight_authorized": false,
+  "remote_write_window_authorized": false,
+  "named_database_executor": null,
+  "named_cloudflare_executor": null,
+  "approved_SQL_and_artifact_SHA256": null,
+  "remote_verdict": "NO-GO"
+}

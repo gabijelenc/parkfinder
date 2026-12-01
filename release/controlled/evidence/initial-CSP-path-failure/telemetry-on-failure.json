@@ -1,0 +1,11 @@
+{
+  "js": [],
+  "console": [
+    "Connecting to 'https://localhost:3444/api/rest/v1/rpc/pf_get_catalog_availability' violates the following Content Security Policy directive: \"connect-src 'self' https://localhost:3444/api\". The action has been blocked.",
+    "Fetch API cannot load https://localhost:3444/api/rest/v1/rpc/pf_get_catalog_availability. Refused to connect because it violates the document's Content Security Policy."
+  ],
+  "http": [],
+  "failed": [],
+  "external": [],
+  "mock_requests": []
+}

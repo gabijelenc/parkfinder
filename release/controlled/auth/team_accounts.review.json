@@ -1,0 +1,56 @@
+{
+  "status": "PROPOSAL_ONLY; no cloud accounts created",
+  "individual_accounts": [
+    {
+      "proposed_id": "2f8d7017-838c-5d45-8811-42266519b07b",
+      "synthetic_email": "online-driver-1@example.invalid",
+      "display_alias": "MBA driver-1",
+      "role": "driver",
+      "facility_id": null,
+      "facility_name": null,
+      "cloud_created": false,
+      "password": "NOT_INCLUDED_OWNER_PRIVATE_CHANNEL",
+      "authorization_source": "Server Admin provisioning journal, SQL user_roles and operator_assignments; never editable user_metadata"
+    },
+    {
+      "proposed_id": "fae2ca3b-1068-57c5-a27a-0f4c91cfd145",
+      "synthetic_email": "online-driver-2@example.invalid",
+      "display_alias": "MBA driver-2",
+      "role": "driver",
+      "facility_id": null,
+      "facility_name": null,
+      "cloud_created": false,
+      "password": "NOT_INCLUDED_OWNER_PRIVATE_CHANNEL",
+      "authorization_source": "Server Admin provisioning journal, SQL user_roles and operator_assignments; never editable user_metadata"
+    },
+    {
+      "proposed_id": "66f13bf7-895e-5d1c-970d-f110d7af9a7d",
+      "synthetic_email": "online-operator-1@example.invalid",
+      "display_alias": "MBA operator-1",
+      "role": "operator",
+      "facility_id": "9277bbf9-ff44-55d9-90cd-d0f05e6c51ad",
+      "facility_name": "Demo \u00c1mbar 01 \u00b7 Agronomia",
+      "cloud_created": false,
+      "password": "NOT_INCLUDED_OWNER_PRIVATE_CHANNEL",
+      "authorization_source": "Server Admin provisioning journal, SQL user_roles and operator_assignments; never editable user_metadata"
+    },
+    {
+      "proposed_id": "67f400be-01bf-5835-9c94-d3e76be4b52f",
+      "synthetic_email": "online-operator-2@example.invalid",
+      "display_alias": "MBA operator-2",
+      "role": "operator",
+      "facility_id": "b307cb52-3d67-5263-b54a-45f45d34d521",
+      "facility_name": "Demo Brisa 02 \u00b7 Almagro",
+      "cloud_created": false,
+      "password": "NOT_INCLUDED_OWNER_PRIVATE_CHANNEL",
+      "authorization_source": "Server Admin provisioning journal, SQL user_roles and operator_assignments; never editable user_metadata"
+    }
+  ],
+  "fleet_owner": {
+    "id": "c54e9c45-8855-59a9-8f51-a4668435a8fd",
+    "purpose": "separate synthetic occupancy fleet, not a shared MBA login",
+    "cloud_exists_verified": false,
+    "supported_Admin_UUID_mapping_required": true
+  },
+  "delivery": "Owner-controlled private channel; no passwords, service keys or private tokens in ChatGPT/Drive/frontend"
+}

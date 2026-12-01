@@ -1,0 +1,13 @@
+# Focused independent hosted-preparation review
+
+Preserve accepted29c58b4 and old candidates. Verify the new full SHA/base/source/patch/bundle/CRC/SHA manifests and all old956 byte hashes in the preserved checkout. Explain the prior6ff0222 workspace metadata using the source956/956/patch/bundle evidence; never substitute it for code identity.
+
+Do not inherit the old168 PASS rows. Rebuild the review artifact twice, inspect its exact allowlist/public key placeholders/origin/CSP/cache and compare hashes. Test offline policy positives/negatives, then the same hosted validator/assets against genuine loopback HTTPS GoTrue/PostgREST using the supplied conventional native proxy. No identity/business response interceptors, academic override or CSP unsafe-eval/script unsafe-inline. The local certificate pin is explicit, not public TLS certification.
+
+Retest driverA/B and operatorA/B, genuine refresh/logout and a still-unexpired retained JWT denied on sensitive REST/RPC without mutation; inspect all24 RLS/grants/definer paths and alternate-interface limitations. Verify QA manipulation, UUID/concurrent extension/cancellation, manual credential validation/check-in/out/revocation and financial invariants. Explicitly reproduce the newly fixed human copy defect: masked field Ctrl+C failed before; after, user gesture copies and another browser context pastes via OS clipboard without extracting the secret in automation. Test permission denial without displaying/logging a token. Physical scan is NOT RUN.
+
+Run320/390/1440 ES/EN light/dark; price scrolling and keyboard confirmation; remeasure/click/keyboard statusBtn. Preserve the five P3 originals and report any changed severity; do not redesign or patch frozen29c58b4. Distinguish navigation-read aborts from business-write uncertainty and keep all telemetry/raw first failures.
+
+Review/rehearse readonly preflight, exact catalogue/private-ledger envelope (new volume, zero-write replay/history-preserving inverse and posterior-dependency STOP), Admin-journal assignment proof and read-only occupancy plan. Original dataset/LOCAL_ONLY guards stay byte-identical; no cloud seed binding or real preflight is authorized. Inspect the explicit separate09 scenario, old/new client distinction, full/partial internal reversals and preserved old amounts/UUID function; principal lab remains pre09. PO financial choice is still pending.
+
+Reproduce native known-good config recovery and financial/event preservation. C22 stays blocked; never access encrypted backup/key/phrase documents. All actual hosted gates/M02/owner window/UAT are NOT RUN/BLOCKED, regardless of local results. Return full SHA, precise lab IDs/commands/timestamps, findings/evidence and scoped verdict. No cloud calls, push, merge, PR or deploy.

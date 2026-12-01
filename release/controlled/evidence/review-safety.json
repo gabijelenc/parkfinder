@@ -1,0 +1,47 @@
+[
+  {
+    "id": "REL-REVIEW-DEFAULT-STOP-SECURITY_DELTA_REVIEW_ONLY",
+    "result": "PASS",
+    "observed": {
+      "without_explicit_local_context": "STOP",
+      "state_and_role_settings_unchanged": true,
+      "remote_execution": false
+    }
+  },
+  {
+    "id": "REL-REVIEW-DEFAULT-STOP-CATALOG_RELEASE_REVIEW_ONLY",
+    "result": "PASS",
+    "observed": {
+      "without_explicit_local_context": "STOP",
+      "state_and_role_settings_unchanged": true,
+      "remote_execution": false
+    }
+  },
+  {
+    "id": "REL-REVIEW-DEFAULT-STOP-CATALOG_INVERSE_REVIEW_ONLY",
+    "result": "PASS",
+    "observed": {
+      "without_explicit_local_context": "STOP",
+      "state_and_role_settings_unchanged": true,
+      "remote_execution": false
+    }
+  },
+  {
+    "id": "REL-REVIEW-DEFAULT-STOP-OPERATOR_ASSIGNMENTS_REVIEW_ONLY",
+    "result": "PASS",
+    "observed": {
+      "without_explicit_local_context": "STOP",
+      "state_and_role_settings_unchanged": true,
+      "remote_execution": false
+    }
+  },
+  {
+    "id": "REL-REVIEW-UNKNOWN-HOOK-STOP",
+    "result": "PASS",
+    "observed": {
+      "unknown_effective_hook": "STOP before replacement",
+      "transaction_aborted": true,
+      "original_role_setting_unchanged": true
+    }
+  }
+]

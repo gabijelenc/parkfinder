@@ -1,0 +1,16 @@
+{
+  "id": "REL-ROLLBACK-NATIVE-CONFIG",
+  "result": "PASS",
+  "observed": {
+    "known_good_native_artifact_restored": true,
+    "bad_configuration_explicitly_blocked": true,
+    "bad_configuration_API_requests": 0,
+    "cached_browser_session_recovered": true,
+    "financial_and_payment_event_fingerprint_equal": true,
+    "restored_config_byte_identical": true,
+    "UUID_native_code_same_as_tested_candidate": true,
+    "academic_bridge_used": false,
+    "old_historical_hosted_version_tested": false,
+    "scope": "Recovery to sealed known-good hosted-native artifact/config; no SQL inverse, no historic payment rewrite. There is no prior accepted Pages release to roll back to."
+  }
+}

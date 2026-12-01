@@ -1,0 +1,5 @@
+
+NOTICE:  schema "pf_release_private" already exists, skipping
+NOTICE:  relation "catalog_rows" already exists, skipping
+ERROR:  OWNED_ROW_DRIFT:parking_facilities
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE

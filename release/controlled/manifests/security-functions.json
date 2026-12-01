@@ -1,0 +1,185 @@
+[
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "anon=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_get_catalog_availability",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "schema": "public",
+    "secdef": true,
+    "signature": "pf_get_catalog_availability(timestamp with time zone,timestamp with time zone,text,numeric,boolean)",
+    "definition_sha256": "3a6e1c9839716a4c301a644a9e0868cd8408864725472a7c56bb8d2005f9c494"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "anon=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_get_facility_quote",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "schema": "public",
+    "secdef": true,
+    "signature": "pf_get_facility_quote(text,timestamp with time zone,timestamp with time zone,text,numeric)",
+    "definition_sha256": "deb84788697b269be1b2ffe165594845522f39b55c4f70cbb7a9874b255206fc"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_create_booking_hold",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog, public, extensions"
+    ],
+    "schema": "public",
+    "secdef": true,
+    "signature": "pf_create_booking_hold(uuid,uuid,timestamp with time zone,timestamp with time zone,text,uuid)",
+    "definition_sha256": "cf915b503603db392f8d208dfa31cbd6001acf89f81ad6108bded5619919fe7c"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "live_session",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog"
+    ],
+    "schema": "pf_beta_private",
+    "secdef": true,
+    "signature": "pf_beta_private.live_session()",
+    "definition_sha256": "f74da4f16a1e0b659e4487586c89164fb5ae904776f1a49a24a5f594c3b260db"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "operator_action",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "schema": "pf_beta_private",
+    "secdef": true,
+    "signature": "pf_beta_private.operator_action(text,uuid,text)",
+    "definition_sha256": "a25d50f7ad5f0c72ca4c5f9cfc7638c8ff13c8c87ec684bb7d88dd3e44dcd65a"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_operator_validate_qr",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog"
+    ],
+    "schema": "public",
+    "secdef": false,
+    "signature": "pf_operator_validate_qr(uuid,text)",
+    "definition_sha256": "3266a67c0250e95f0515c47ae877e6c56d7a6ba83fd5c592f3955f213fe3d0db"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_operator_check_in",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog"
+    ],
+    "schema": "public",
+    "secdef": false,
+    "signature": "pf_operator_check_in(uuid,text)",
+    "definition_sha256": "44732cf9d0e66af571d9e8dd1e4ef1e315426c880cb37ef1f227bdb245748aff"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_operator_check_out",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog"
+    ],
+    "schema": "public",
+    "secdef": false,
+    "signature": "pf_operator_check_out(uuid,text)",
+    "definition_sha256": "c351ff9e980f929c413b7697b7be00ac23e86f4017755e48cbb92f45090ebb86"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_operator_context",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "schema": "public",
+    "secdef": true,
+    "signature": "pf_operator_context()",
+    "definition_sha256": "fceafe13e55a6021ba19cefe1fd84375a5acb9293864eae43caa64d03871d4b4"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_operator_list_bookings",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "schema": "public",
+    "secdef": true,
+    "signature": "pf_operator_list_bookings(uuid)",
+    "definition_sha256": "b27c2feeb28bb2c976941f8b86d5f301ca55cff1cdb0a73cf1798aa5d6293837"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "pf_driver_issue_qr",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "schema": "public",
+    "secdef": true,
+    "signature": "pf_driver_issue_qr(uuid)",
+    "definition_sha256": "8599a0776b4240d8c4891d93e037d5c24c9f70b28b6f1d6004f02a89a1878349"
+  },
+  {
+    "ACL": [
+      "postgres=X/postgres",
+      "anon=X/postgres",
+      "authenticated=X/postgres"
+    ],
+    "name": "enforce_session",
+    "owner": "postgres",
+    "config": [
+      "search_path=pg_catalog"
+    ],
+    "schema": "pf_beta_private",
+    "secdef": true,
+    "signature": "pf_beta_private.enforce_session()",
+    "definition_sha256": "007bfd993f1f2ca033d27f9ec7652ea52989ad3cc9a84d363db9d982b7d4a413"
+  }
+]

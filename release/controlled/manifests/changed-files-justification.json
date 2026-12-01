@@ -1,0 +1,23 @@
+{
+  "existing_files": {
+    ".gitattributes": "Preserve raw sanitized release evidence whitespace",
+    "ESTADO.md": "Current preparation status and persistent remote STOP",
+    "runtime-mode.js": "Explicit build-pinned deployment validation and immutable flags",
+    "index.html": "Load runtime policy and minimal masked credential-copy usability fix",
+    "addons-module/index.html": "Load policy before runtime validation",
+    "operator-panel/index.html": "Load policy before runtime validation",
+    "readiness/sprint_02c3/frontend/build.py": "Include policy in existing explicit public allowlist",
+    "tools/academic/server.py": "Allow only the new public policy file"
+  },
+  "new_files": {
+    "runtime-policy.js": "Immutable LOCAL_ONLY source policy",
+    "release/controlled/**": "Review-only build/SQL plans, new local QA evidence, provenance, handoff, recovery and authorization gates"
+  },
+  "unchanged_contracts": [
+    "Business pricing/availability/cancellation/UUID extension SQL",
+    "Original CABA dataset and all LOCAL_ONLY seed/inverse guards",
+    "Native Supabase client and vendor code",
+    "Accepted Antigravity original source/test evidence"
+  ],
+  "scope": "No functional sprint or cloud action; final changed-file bytes and full SHA bound in outer artifact manifest"
+}
