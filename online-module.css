@@ -17,3 +17,5 @@
 @media(max-width:500px){.op-header{gap:13px}.op-tools{width:100%;justify-content:space-between;margin:0}.op-header-nav{justify-content:flex-start}.op-compare-grid{grid-template-columns:1fr}.op-brand-text>small{font-size:10px}.op-theme{min-height:44px}.op-language button{min-height:38px;min-width:38px}.op-compare-amount{font-size:26px}.op-language{border-radius:24px}.op-compare-card .op-section-heading{gap:10px}}
 
 .op-heading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+
+.op-tabs{flex-wrap:wrap;column-gap:clamp(8px,2vw,24px)}

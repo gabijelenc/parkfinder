@@ -1762,6 +1762,16 @@
     return 'upcoming';
   }
 
+  function extensionShortcuts(b) {
+    if (!['confirmed','checked_in'].includes(b.status) || b.paymentMethod === 'mercado_pago' ||
+        b.paymentMethod === 'demo_simulated' || b.paymentStatus === 'approved') return '';
+    return [30,60].map(function (minutes) {
+      var label = minutes === 30 ? '+30 min' : (host.state.lang === 'en' ? '+1 hour' : '+1 hora');
+      return '<button class="btn btn-secondary btn-sm" type="button" data-extend-booking="' + host.escapeHtml(b.id) +
+        '" data-extension-minutes="' + minutes + '">' + host.escapeHtml(ts('bookings2c.extendBtn')) + ' ' + label + '</button>';
+    }).join('');
+  }
+
   function renderBookingsModal2C() {
     var container = host.q('#bookingsModal');
     if (!container) return;
@@ -1793,7 +1803,7 @@
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             '<button type="button" class="btn btn-primary btn-sm" data-view-qr="' + host.escapeHtml(activeItem.id) + '">' + host.escapeHtml(host.t('bookings.viewQr')) + '</button>' +
-            (activeItem.paymentMethod !== 'mercado_pago' && activeItem.paymentMethod !== 'demo_simulated' && activeItem.paymentStatus !== 'approved' ? '<button type="button" class="btn btn-secondary btn-sm" data-extend-booking="' + host.escapeHtml(activeItem.id) + '">' + host.escapeHtml(ts('bookings2c.extendBtn')) + '</button>' : '') +
+            extensionShortcuts(activeItem) +
           '</div>' +
         '</div>';
     }
@@ -1873,7 +1883,7 @@
           : (dirUrl ? '<a class="btn btn-ghost btn-sm" href="' + host.escapeHtml(dirUrl) + '" target="_blank" rel="noopener noreferrer">' + host.escapeHtml(host.t('map.directionsShort')) + '</a>' : '') +
             '<button class="btn btn-ghost btn-sm" type="button" data-ics-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.icsBtn')) + '</button>' +
             '<button class="btn btn-ghost btn-sm" type="button" data-share-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.shareBtn')) + '</button>' +
-            (canMutate && !isPending && b.paymentMethod !== 'mercado_pago' && b.paymentMethod !== 'demo_simulated' && b.paymentStatus !== 'approved' ? '<button class="btn btn-secondary btn-sm" type="button" data-extend-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.extendBtn')) + '</button>' : '') +
+            extensionShortcuts(b) +
             (!isCompleted ? '<button class="btn btn-secondary btn-sm" type="button" data-view-qr="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(host.t('bookings.viewQr')) + '</button>' : '') +
             (canMutate ? '<button class="btn btn-danger-ghost btn-sm" type="button" data-cancel-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(host.t('bookings.cancel')) + '</button>' : '');
 
@@ -1971,7 +1981,7 @@
       btn.addEventListener('click', function () {
         var id = btn.getAttribute('data-extend-booking');
         var booking = host.getBookings().find(function (b) { return b.id === id; });
-        if (booking) openExtendModal(booking);
+        if (booking) openExtendModal(booking, Number(btn.dataset.extensionMinutes));
       });
     });
 
@@ -2002,8 +2012,8 @@
 
   /* ------------------------- Booking Extension Modal ------------------------- */
 
-  function openExtendModal(booking) {
-    var nextMs = booking.endMs + 3600000; // default +1h
+  function openExtendModal(booking, minutes) {
+    var nextMs = booking.endMs + (minutes || 60) * 60000;
     var parts = Core().getBuenosAiresLocalParts(nextMs);
     extendState = {
       booking: booking,
@@ -2020,6 +2030,11 @@
   async function previewExtensionNow() {
     var b = extendState.booking;
     if (!b) return;
+    var request = {};
+    extendState.request = request;
+    extendState.preview = null;
+    extendState.error = null;
+    renderExtendModal();
     var depMins = Core().parseTimeMinutes(extendState.newTime, false);
     if (depMins === null) { extendState.error = host.t('validation.INVALID_DEPARTURE_TIME'); renderExtendModal(); return; }
     var newEndIso = Core().toBuenosAiresIso(extendState.newDate, depMins);
@@ -2033,6 +2048,7 @@
 
     if (b.persistenceScope === 'supabase_centralized' && isServerMode()) {
       var res = await Sb().previewBookingExtension(b.uuid, newEndIso);
+      if (extendState.request !== request) return;
       if (!res.ok) {
         extendState.error = mapServerError(res);
         extendState.preview = null;
@@ -2079,10 +2095,13 @@
   async function confirmExtensionNow() {
     var b = extendState.booking;
     var p = extendState.preview;
-    if (!b || !p || !p.ok) return;
+    if (!b || !p || !p.ok || extendState.confirming) return;
 
     if (b.persistenceScope === 'supabase_centralized' && isServerMode()) {
+      extendState.confirming = true;
+      host.q('#extendModal').querySelectorAll('input,button').forEach(function (el) { el.disabled = true; });
       var res = await Sb().extendBooking(b.uuid, p.quoteId);
+      extendState.confirming = false;
       if (!res.ok) {
         extendState.error = mapServerError(res);
         if (['QUOTE_EXPIRED', 'QUOTE_STALE', 'QUOTE_CHANGED', 'QUOTE_REQUIRED', 'CLIENT_UPDATE_REQUIRED', 'EXTENSION_CONTRACT_UNAVAILABLE'].indexOf(res.code) !== -1) {
@@ -2196,8 +2215,8 @@
       });
     });
 
-    host.q('#extDate', container).addEventListener('change', function (ev) { extendState.newDate = ev.target.value; extendState.preview = null; extendState.error = null; renderExtendModal(); });
-    host.q('#extTime', container).addEventListener('change', function (ev) { extendState.newTime = ev.target.value; extendState.preview = null; extendState.error = null; renderExtendModal(); });
+    host.q('#extDate', container).addEventListener('change', function (ev) { extendState.request = null; extendState.newDate = ev.target.value; extendState.preview = null; extendState.error = null; renderExtendModal(); });
+    host.q('#extTime', container).addEventListener('change', function (ev) { extendState.request = null; extendState.newTime = ev.target.value; extendState.preview = null; extendState.error = null; renderExtendModal(); });
     host.q('#extPreviewBtn', container).addEventListener('click', previewExtensionNow);
     host.q('#extConfirmBtn', container).addEventListener('click', confirmExtensionNow);
   }
