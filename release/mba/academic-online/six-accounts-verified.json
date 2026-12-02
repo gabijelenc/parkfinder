@@ -1,0 +1,57 @@
+{
+  "genuine_online_logins": 6,
+  "drivers": 3,
+  "operators": 3,
+  "administrative_assignments": 5,
+  "accounts": [
+    {
+      "username": "conductor01",
+      "id": "c39f4d11-b2db-49c3-87d7-0dd813d5c8ad",
+      "role": "driver",
+      "native_login": "PASS",
+      "sql_role": "PASS",
+      "assigned_facilities": 0
+    },
+    {
+      "username": "conductor02",
+      "id": "23b6b2ca-7414-4a0f-82d9-694387ee7f4b",
+      "role": "driver",
+      "native_login": "PASS",
+      "sql_role": "PASS",
+      "assigned_facilities": 0
+    },
+    {
+      "username": "operador01",
+      "id": "3d721709-0b61-4ed8-a525-c8beb226985c",
+      "role": "operator",
+      "native_login": "PASS",
+      "sql_role": "PASS",
+      "assigned_facilities": 1
+    },
+    {
+      "username": "operador02",
+      "id": "4f8ad8b3-0a94-4ae7-8190-b536d3bdf357",
+      "role": "operator",
+      "native_login": "PASS",
+      "sql_role": "PASS",
+      "assigned_facilities": 1
+    },
+    {
+      "username": "profesor_conductor",
+      "id": "c2eeae15-4f7a-447d-a4d2-3d43fa70a064",
+      "role": "driver",
+      "native_login": "PASS",
+      "sql_role": "PASS",
+      "assigned_facilities": 0
+    },
+    {
+      "username": "profesor_operador",
+      "id": "e4c51064-76bb-4d79-a18c-afca1236c4da",
+      "role": "operator",
+      "native_login": "PASS",
+      "sql_role": "PASS",
+      "assigned_facilities": 3
+    }
+  ],
+  "passwords_included": false
+}

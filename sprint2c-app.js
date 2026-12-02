@@ -741,6 +741,11 @@
         host.state.session = res.session;
         host.state.user = res.user;
         await hydrateSignedInUser(res.user.id);
+        // UI routing uses SQL-loaded roles; the operator RPCs enforce live role/facility permissions.
+        if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && (host.state.roles || []).indexOf('operator') !== -1) {
+          location.assign('/operator-panel/');
+          return;
+        }
         await refreshCatalogFromServer();
         host.closeModal('authModal');
         host.toast(ts('auth.signedInToast', { email: res.user.email || email }), 'ok');

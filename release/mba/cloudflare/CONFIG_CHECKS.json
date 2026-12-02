@@ -1,6 +1,6 @@
 {
   "functional_base": "6b8e58e24dc7fbb26d56c4004d83da169d523857",
-  "build_id": "dd504d6a30d5df8b",
+  "build_id": "97b92c6d9d3fbcf2",
   "origin": "https://icy-truth-4a11.gjelenc.workers.dev",
   "source_asset_hashes_identical": false,
   "public_hashes_verified": 53,
@@ -21,5 +21,6 @@
     "supabase-client.js"
   ],
   "map_browser_validation": "MAP_CHECKS.json",
-  "integrated_services_results": "../integrated-services/TEST_MATRIX.csv"
+  "integrated_services_results": "../integrated-services/TEST_MATRIX.csv",
+  "operator_visual_results": "../academic-online/operator-visual-results.json"
 }

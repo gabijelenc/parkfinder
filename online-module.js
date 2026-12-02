@@ -29,6 +29,7 @@
    if(isServices){const r=await rpc('pf_get_my_bookings');if(!r.ok)throw new Error(r.code);shell('<h1>'+text('Servicios simulados','Simulated services')+'</h1><p>'+text('Lavado y EV se mantienen disponibles únicamente en ACADEMIC_LOCAL. En la beta online no se contratan ni se comparten estados simulados. La reserva de estacionamiento permanece en SQL.','Wash and EV remain available only in ACADEMIC_LOCAL. The online beta does not sell services or share simulated states. Parking reservations remain in SQL.')+'</p><ul>'+((r.bookings||[]).map(b=>'<li>'+esc(b.bookingCode)+' · ARS '+esc(b.totalAmount)+' · '+esc(b.status)+'</li>').join(''))+'</ul>');return;}
    context=await rpc('pf_operator_context');
    if(!context.ok){shell('<h1>'+text('Acceso no autorizado','Access denied')+'</h1><p>'+text('Esta cuenta no tiene permisos de operador.','This account has no operator permission.')+'</p>');return;}
+   if(!context.facilities.length){shell('<h1>'+text('Panel de operador','Operator panel')+'</h1><p>'+text('Tu cuenta es de operador, pero todavía no tiene cocheras asignadas. Contactá al administrador.','Your operator account has no assigned garages yet. Contact the administrator.')+'</p>');return;}
    selected=selected || (context.facilities[0]&&context.facilities[0].id);
    const r=await rpc('pf_operator_list_bookings',{p_facility_id:selected});if(!r.ok)throw new Error(r.code);bookings=r.bookings;
    const serviceData=await rpc('pf_my_booking_services',{p_facility_id:selected});if(!serviceData.ok)throw new Error(serviceData.code);

@@ -1,0 +1,40 @@
+{
+  "build_id": "97b92c6d9d3fbcf2",
+  "PASS": 6,
+  "cases": [
+    {
+      "id": "VIS-01-CARD",
+      "status": "PASS",
+      "observed": "Enabled SQL catalog produces wash and EV badges in the real reservation card"
+    },
+    {
+      "id": "VIS-02-MAP",
+      "status": "PASS",
+      "observed": "Lightning is present only for an enabled charger offer; no lightning on Chacarita"
+    },
+    {
+      "id": "VIS-03-MOBILE",
+      "status": "PASS",
+      "observed": "390px layout has no horizontal document overflow"
+    },
+    {
+      "id": "OP-01-LOGIN-ROUTE",
+      "status": "PASS",
+      "observed": "Genuine online operator login redirects from main page to assigned native panel; 3 scoped facilities"
+    },
+    {
+      "id": "OP-02-DRIVER-DENIED",
+      "status": "PASS",
+      "observed": "Genuine driver stays in main flow and cannot access native operator panel"
+    },
+    {
+      "id": "OP-VIS-TELEMETRY",
+      "status": "PASS",
+      "observed": "0 uncaught JS errors"
+    }
+  ],
+  "scope": "Candidate static assets with genuine remote Auth/SQL read responses; not yet live Cloudflare acceptance",
+  "business_response_mocks": false,
+  "browser_tls_limit": "ignore_https_errors in this test context for managed proxy CA; production TLS unchanged, not certified by this check",
+  "tile_images": "intercepted local fixture, no OSM availability claim"
+}

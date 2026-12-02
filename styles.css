@@ -4409,3 +4409,14 @@ body:has(#toast.show) .modal.show {
 .booking-service-summary { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
 .booking-service-badge { font-size: 12px; margin: 6px 0; }
 #bookingEvProfileField[hidden] { display: none; }
+
+/* Service capabilities are sourced from the enabled server catalog. */
+.service-capabilities { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.service-capability { display: inline-flex; align-items: center; gap: 5px; border: 1px solid currentColor; border-radius: 999px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
+.service-capability svg { width: 15px; height: 15px; }
+.service-capability-wash { color: #087eaa; }
+.service-capability-ev { color: #087954; }
+.service-capability-note { font-size: 11px; color: var(--muted); }
+.ev-map-bolt { color: #ffe169; margin-right: 3px; font-size: 14px; }
+[data-theme="dark"] .service-capability-wash { color: #76d9ff; }
+[data-theme="dark"] .service-capability-ev { color: #63eebd; }

@@ -2610,6 +2610,7 @@ function buildCard(garage, evalRes) {
         '</div>' +
       '</div>' +
 
+      (window.ParkFinderBookingServices ? window.ParkFinderBookingServices.badgesHtml(garage) : '') +
       '<div class="stats">' +
         walkHtml +
         statusIndicatorHtml +
@@ -2941,11 +2942,12 @@ function renderMap(recenter) {
       '</div>';
 
     const unavailGlyph = !eligible ? '✕ ' : '';
+    const evServiceIcon = window.ParkFinderBookingServices ? window.ParkFinderBookingServices.evMarkerHtml(garage) : '';
     const priceIcon = L.divIcon({
       className: 'price-marker-icon',
-      html: '<div class="price-marker' + (!eligible ? ' is-zero' : '') + (isSel ? ' is-selected' : '') + '" data-pin-garage="' + escapeHtml(garage.id) + '">' + unavailGlyph + '$' + formatNumber(totalPrice) + '</div>',
-      iconSize: [90, 32],
-      iconAnchor: [45, 16],
+      html: '<div class="price-marker' + (!eligible ? ' is-zero' : '') + (isSel ? ' is-selected' : '') + '" data-pin-garage="' + escapeHtml(garage.id) + '">' + unavailGlyph + evServiceIcon + '$' + formatNumber(totalPrice) + '</div>',
+      iconSize: [evServiceIcon ? 108 : 90, 32],
+      iconAnchor: [evServiceIcon ? 54 : 45, 16],
       popupAnchor: [0, -16]
     });
     const dotIcon = L.divIcon({

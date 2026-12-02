@@ -1,14 +1,14 @@
 {
-  "purpose": "Prepared native booking services integration \u2014 do NOT push until exact additive Supabase migration authorization and success",
+  "purpose": "Owner explicitly authorized additive services migration (applied) and this release; operator direct login plus enabled catalog wash/EV badges and EV price-pin icon",
   "configuration_commit": "67e432a676d04b07395f08c689727eb41b0566af",
   "functional_candidate": "6b8e58e24dc7fbb26d56c4004d83da169d523857",
   "target_worker": "icy-truth-4a11",
   "target_origin": "https://icy-truth-4a11.gjelenc.workers.dev",
-  "expected_build_id": "dd504d6a30d5df8b",
+  "expected_build_id": "97b92c6d9d3fbcf2",
   "root_directory": "release/mba/cloudflare",
   "production_branch": "release/mba-academic-final",
   "functional_changes": "Map background restoration only; booking/Auth/operator/service domains unchanged",
   "stable_worker_modified": false,
-  "deployment_result": "WITHHELD_PENDING_SPECIFIC_REMOTE_SCHEMA_AUTHORIZATION",
+  "deployment_result": "AUTHORIZED_FOR_GITHUB_AUTOMATIC_BUILD",
   "online_smoke": "NOT_VERIFIED"
 }
