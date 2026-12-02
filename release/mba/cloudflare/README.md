@@ -1,7 +1,7 @@
 # Separate academic Worker — GitHub release deployment
 
 Repository: gabijelenc/parkfinder. Branch: release/mba-academic-final.
-Target existing Worker: icy-truth-4a11. Exact origin: https://icy-truth-4a11.gjelen.workers.dev.
+Target existing Worker: icy-truth-4a11. Exact origin: https://icy-truth-4a11.gjelenc.workers.dev.
 Root directory: release/mba/cloudflare. Build command: python3 build.py. Deploy command: npx wrangler deploy.
 Production branch: release/mba-academic-final. Leave Preview Builds disabled. Use the owner's Cloudflare build token with access to this Worker; never commit or send its value.
 
