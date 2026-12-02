@@ -79,3 +79,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { 
 }
 .sf-label[hidden],#profileVehicleSel[hidden] { display:none !important; }
 #resultsList .card-icon-pill { min-width:44px; min-height:44px; }
+
+/* Role-aware navigation; the hidden attribute must override flex navigation styles. */
+#operatorNavLink[hidden]{display:none!important}
+#operatorNavLink{text-decoration:none}
+
+#operatorMobileLink[hidden]{display:none!important}
+#operatorMobileLink{text-decoration:none}
+
+@media(max-width:959px){.mobile-bottom-nav.has-operator{grid-template-columns:repeat(5,minmax(0,1fr))}.mobile-bottom-nav.has-operator .mbn-item{min-width:0;font-size:.6rem}}

@@ -83,6 +83,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
         <span data-i18n="nav.profile">Mi perfil</span>
       </button>
+      <a class="nav-item" id="operatorNavLink" href="/operator-panel/" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10h4v10m4 0V4h4v16m4 0V8"/></svg>
+        <span data-i18n="nav.operator">Panel operador</span>
+      </a>
     </nav>
 
     <div class="header-actions">
@@ -94,7 +98,7 @@
         <button class="lang-btn active" type="button" data-lang="es" aria-pressed="true">ES</button>
         <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <button class="btn btn-ghost btn-sm btn-pill" id="statusBtn" type="button" data-i18n="header.statusBtn" aria-label="Información y QA">Info · QA</button>
+      <button class="btn btn-ghost btn-sm btn-pill" id="statusBtn" type="button" data-i18n="header.statusBtn" data-i18n-aria="header.statusBtn" aria-label="Acerca de esta demostración">Acerca de</button>
     </div>
   </div>
 </header>
@@ -386,8 +390,8 @@
   </div>
 
   <footer class="footer">
-    <div data-i18n="footer.text">© 2026 parkFinder · Tu lugar, antes de llegar. · Buenos Aires (UTC-3) · Demo comercial con datos sintéticos locales</div>
-    <button type="button" class="footer-link" id="footerInfoBtn" data-i18n="footer.infoLink">Alcance técnico y panel QA</button>
+    <div data-i18n="footer.text">© 2026 parkFinder · Tu lugar, antes de llegar. · Buenos Aires (UTC-3) · Prototipo académico con datos sintéticos</div>
+    <button type="button" class="footer-link" id="footerInfoBtn" data-i18n="footer.infoLink">Acerca de esta demostración</button>
   </footer>
 </main>
 
@@ -426,6 +430,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
     <span data-i18n="nav.profile">Mi perfil</span>
   </button>
+  <a class="mbn-item" id="operatorMobileLink" href="/operator-panel/" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10h4v10m4 0V4h4v16m4 0V8"/></svg>
+    <span data-i18n="nav.operatorShort">Operador</span>
+  </a>
 </nav>
 
 <!-- Slide-Over Detail Panel (Desktop Side Panel / Mobile Full Screen) -->
@@ -693,6 +701,8 @@ const I18N = {
     meta: { title: 'parkFinder · Tu lugar, antes de llegar.' },
     brand: { tagline: 'Tu lugar, antes de llegar.' },
     nav: {
+      operator: 'Panel operador',
+      operatorShort: 'Operador',
       aria: 'Navegación principal',
       mobileAria: 'Navegación móvil',
       explore: 'Explorar',
@@ -743,7 +753,7 @@ const I18N = {
     },
     header: {
       city: 'Buenos Aires',
-      statusBtn: 'Info · QA',
+      statusBtn: 'Acerca de',
       bookingsBtn: 'Mis reservas ({n})'
     },
     sandbox: {
@@ -1103,14 +1113,16 @@ const I18N = {
       minShort: 'min'
     },
     footer: {
-      text: '© 2026 parkFinder · Tu lugar, antes de llegar. · Buenos Aires (UTC-3) · Demo comercial con datos sintéticos locales',
-      infoLink: 'Alcance técnico y panel QA'
+      text: '© 2026 parkFinder · Tu lugar, antes de llegar. · Buenos Aires (UTC-3) · Prototipo académico con datos sintéticos',
+      infoLink: 'Acerca de esta demostración'
     }
   },
   en: {
     meta: { title: 'parkFinder · Your spot, before you arrive.' },
     brand: { tagline: 'Your spot, before you arrive.' },
     nav: {
+      operator: 'Operator panel',
+      operatorShort: 'Operator',
       aria: 'Primary navigation',
       mobileAria: 'Mobile navigation',
       explore: 'Explore',
@@ -1161,7 +1173,7 @@ const I18N = {
     },
     header: {
       city: 'Buenos Aires',
-      statusBtn: 'Info · QA',
+      statusBtn: 'About',
       bookingsBtn: 'My bookings ({n})'
     },
     sandbox: {
@@ -1521,8 +1533,8 @@ const I18N = {
       minShort: 'min'
     },
     footer: {
-      text: '© 2026 parkFinder · Your spot, before you arrive. · Buenos Aires (UTC-3) · Commercial demo with synthetic local data',
-      infoLink: 'Technical scope & QA panel'
+      text: '© 2026 parkFinder · Your spot, before you arrive. · Buenos Aires (UTC-3) · Academic prototype with synthetic data',
+      infoLink: 'About this demo'
     }
   }
 };
@@ -4399,6 +4411,22 @@ function copyText(text) {
 function renderStatusModal() {
   const container = q('#statusModal');
   if (!container) return;
+  if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) {
+    const eng = state.lang === 'en';
+    const copy = eng ? {
+      title: 'About this demo', sub: 'ParkFinder · Academic prototype',
+      intro: 'Explore parking, book a space and manage your stay with demonstration data.',
+      points: ['Garages, availability and bookings use synthetic data for this demonstration.', 'Payments, washing and EV charging are simulated. No money is charged and no physical service is provided.', 'Email ownership is not verified. If you cannot access your account, contact the prototype administrator.'],
+      close: 'Understood'
+    } : {
+      title: 'Acerca de esta demostración', sub: 'ParkFinder · Prototipo académico',
+      intro: 'Explorá cocheras, reservá un lugar y gestioná tu estadía con datos de demostración.',
+      points: ['Las cocheras, la disponibilidad y las reservas utilizan datos sintéticos para esta demostración.', 'Los pagos, el lavado y la carga EV son simulados. No se realizan cobros ni se prestan servicios físicos.', 'No se verifica la titularidad del correo. Si no podés acceder a tu cuenta, contactá al administrador del prototipo.'],
+      close: 'Entendido'
+    };
+    container.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="statusTitle"><div class="modal-head"><div><h3 id="statusTitle">'+escapeHtml(copy.title)+'</h3><p class="modal-sub">'+escapeHtml(copy.sub)+'</p></div><button class="icon-btn" type="button" data-close="statusModal" aria-label="'+escapeHtml(copy.close)+'">×</button></div><p>'+escapeHtml(copy.intro)+'</p><div class="status-section"><ul>'+copy.points.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div><div class="modal-actions"><button class="btn btn-primary" type="button" data-close="statusModal">'+escapeHtml(copy.close)+'</button></div></div>';
+    return;
+  }
 
   function list(items) {
     return '<ul>' + items.map(function (key) { return '<li>' + escapeHtml(t(key)) + '</li>'; }).join('') + '</ul>';

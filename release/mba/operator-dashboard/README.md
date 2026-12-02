@@ -27,3 +27,20 @@ reconciled counts and monetary totals; filters, ART dates, state controls, keybo
 UI fixtures with all mutation requests intercepted; no new claim of a remote payment or physical service.
 Backend transition invariants retain prior evidence; no historical SQL suite was repeated.
 Runtime reads refresh manually; no realtime analytics, financial ledger or physical sensor was added.
+
+## Home navigation and service comparison
+
+The hosted About dialog replaces public QA controls with plain-language demo limitations. QA tools
+remain in the offline laboratory. SQL-hydrated operator roles expose a desktop main-nav link and
+a fifth mobile-nav entry; guests/drivers do not get those links. Operator/service shortcuts were
+removed from Profile. Booking-time wash/EV selection is unchanged. The operator header reuses
+the actual home brand artwork and tagline, with pill links, theme control and ES/EN segments.
+
+The first dashboard KPI counts assigned garages with eligible auto availability (1.55 m height),
+using pf_get_catalog_availability for an explicit future one-hour window. Available spaces and ART
+window are shown separately from history filters. Missing/failed availability reads display unknown,
+not zero. Filtering or switching views never creates additional availability queries.
+
+Wash vs. EV compares original, retained and reversed service amounts returned by native orders,
+scoped to assigned garages and selected arrival date. Retained amounts are not proof of collection,
+real income or completed physical work. No payment or booking histories were changed.

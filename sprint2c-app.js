@@ -416,6 +416,18 @@
       }
     }
 
+    // Navigation visibility uses SQL-loaded roles, never user-editable metadata.
+    var operatorLink = host.q('#operatorNavLink');
+    if (operatorLink) {
+      operatorLink.hidden = !(window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && host.state.user && (host.state.roles || []).indexOf('operator') !== -1);
+    }
+
+    var mobileOperatorLink = host.q('#operatorMobileLink');
+    if (mobileOperatorLink) {
+      mobileOperatorLink.hidden = !operatorLink || operatorLink.hidden;
+      mobileOperatorLink.parentElement.classList.toggle('has-operator', !mobileOperatorLink.hidden);
+    }
+
     // Update profile nav indicator when signed in
     var profBtn = host.q('#profileBtn');
     if (profBtn) {
@@ -1043,8 +1055,6 @@
 
         tabContent +
 
-        ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && window.ParkFinderRuntime.onlineServicesEnabled) ? '<a id="onlineServicesLink" class="btn btn-secondary" href="/#results">' + (host.state.lang === 'en' ? 'Wash and EV: select them when booking' : 'Lavado y EV: elegilos al reservar') + '</a>' : '') +
-        ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) ? '<a id="onlineOperatorLink" class="btn btn-secondary" href="/operator-panel/">' + (host.state.lang === 'en' ? 'Operator panel' : 'Panel operador') + '</a>' : '') +
         '<div class="modal-actions">' +
           '<button class="btn btn-primary" type="button" data-close="profileModal">' + host.escapeHtml(host.t('common.done')) + '</button>' +
         '</div>' +
