@@ -145,6 +145,7 @@
         tabCompleted: 'Completadas ({n})',
         tabCancelled: 'Canceladas ({n})',
         activeSpotlight: 'Estadía activa',
+        nextReservation: 'Próxima reserva',
         remainingLabel: 'Restante estimado: {rem}',
         completedEmptyNote: 'La estadía finaliza cuando el operador registra tu salida.',
         awaitingClosure: 'Horario transcurrido · pendiente de cierre operativo',
@@ -310,6 +311,7 @@
         tabCompleted: 'Completed ({n})',
         tabCancelled: 'Cancelled ({n})',
         activeSpotlight: 'Active stay',
+        nextReservation: 'Next booking',
         remainingLabel: 'Estimated remaining: {rem}',
         completedEmptyNote: 'Your stay ends when the operator records your departure.',
         awaitingClosure: 'Window elapsed · awaiting operational closure',
@@ -1796,6 +1798,23 @@
         '</div>';
     }
 
+    if (!spotlightHtml && (tab === 'all' || tab === 'upcoming')) {
+      var now = Date.now();
+      var next = all.reduce(function (earliest, booking) {
+        if (booking.status !== 'confirmed' || !(booking.startMs > now)) return earliest;
+        return !earliest || booking.startMs < earliest.startMs ? booking : earliest;
+      }, null);
+      if (next) {
+        spotlightHtml = '<div class="active-spotlight" data-next-booking><div>' +
+          '<span class="badge badge-func">' + host.escapeHtml(ts('bookings2c.nextReservation')) + '</span>' +
+          '<h4>' + host.escapeHtml(next.garage) + '</h4>' +
+          '<div>' + host.escapeHtml(host.formatIntervalLabel(next)) + '</div>' +
+          '<div class="muted small">' + host.escapeHtml(next.plate) + '</div></div>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-view-qr="' + host.escapeHtml(next.id) + '">' +
+          host.escapeHtml(host.t('bookings.viewQr')) + '</button></div>';
+      }
+    }
+
     var bodyHtml = '';
     if (filtered.length === 0) {
       var emptyMsg = tab === 'completed' ? ts('bookings2c.completedEmptyNote') : host.t('bookings.emptyText');
@@ -1926,7 +1945,7 @@
         var booking = host.getBookings().find(function (b) { return b.id === id; });
         btn.disabled=false;
         if (booking) {
-          if (!['confirmed','checked_in'].includes(booking.status)) renderBookingsModal2C();
+          if (!['confirmed','checked_in'].includes(booking.status)) { renderBookingsModal2C(); return; }
           host.openBookingQr(booking);
         }
       });
