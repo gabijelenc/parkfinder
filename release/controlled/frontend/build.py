@@ -4,7 +4,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 H=Path(__file__).resolve().parents[1];ROOT=H.parents[1]
 spec=importlib.util.spec_from_file_location('s03_public_builder',ROOT/'readiness/sprint_02c3/frontend/build.py');legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
-PROPOSED_ORIGIN='https://parkfinder-mba.pages.dev';PROPOSED_BACKEND='https://qerrmfdpxbjwmeprwrbc.supabase.co'
+PROPOSED_ORIGIN='https://parkfinder-mba.pages.dev'
+APPROVED_ORIGINS=frozenset((PROPOSED_ORIGIN,'https://icy-truth-4a11.gjelen.workers.dev'))
+PROPOSED_BACKEND='https://qerrmfdpxbjwmeprwrbc.supabase.co'
 def checked_url(value,origin=False,local=False):
  u=urlsplit(value)
  if u.scheme!='https' or not u.hostname or u.username or u.password or u.query or u.fragment:raise ValueError('HTTPS_CANONICAL_URL_REQUIRED')
@@ -15,7 +17,7 @@ def build(out,config,frontend_origin=PROPOSED_ORIGIN,lab_simulation=False,review
  if out.exists():raise ValueError('EXISTING_OUTPUT_REFUSED')
  if set(config)!={'version','mode','deployment','backendUrl','publishableKey'} or config['version']!=1 or config['mode']!='ONLINE_BETA' or config['deployment']!='HOSTED':raise ValueError('EXPLICIT_HOSTED_PROFILE_REQUIRED')
  origin=checked_url(frontend_origin,origin=True,local=lab_simulation);backend=checked_url(config['backendUrl'],local=lab_simulation)
- if not lab_simulation and (origin!=PROPOSED_ORIGIN or backend!=PROPOSED_BACKEND):raise ValueError('UNAPPROVED_HOSTED_TARGET')
+ if not lab_simulation and (origin not in APPROVED_ORIGINS or backend!=PROPOSED_BACKEND):raise ValueError('UNAPPROVED_HOSTED_TARGET')
  key=config['publishableKey'];placeholder=key=='sb_publishable_REPLACE_BEFORE_RELEASE'
  if placeholder and not review_only:raise ValueError('PUBLIC_KEY_REQUIRED')
  if not isinstance(key,str) or not key.startswith('sb_publishable_'):
