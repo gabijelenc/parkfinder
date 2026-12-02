@@ -12,19 +12,19 @@
   var S2C_I18N = {
     es: {
       mode: {
-        supabase: 'Backend Supabase · Centralizado',
+        supabase: 'En línea · Cuenta sincronizada',
         offline: 'Demo Offline · Solo local',
-        pending: 'Supabase · Migraciones pendientes',
+        pending: 'Servicio en preparación',
         retrying: 'Conectando…',
         retryBtn: 'Reintentar conexión',
-        pendingTitle: 'Backend Supabase detectado · Migraciones Sprint 2C pendientes',
-        pendingText: 'Ejecutá 01_backend_migration.sql y 02_demo_seed.sql en Supabase SQL Editor para activar el catálogo y motor centralizado. Mientras tanto podés explorar en Modo Demo Offline (local).',
-        netErrorTitle: 'Sin conexión con el servidor Supabase',
+        pendingTitle: 'El servicio todavía no está disponible',
+        pendingText: 'Intentá nuevamente más tarde. Si el problema continúa, contactá al administrador.',
+        netErrorTitle: 'Sin conexión con ParkFinder',
         netErrorText: 'No se pudo completar la operación en el servidor. No se confirmó ninguna reserva centralizada. Verificá tu conexión e intentá nuevamente.'
       },
       auth: {
         title: 'Tu cuenta parkFinder',
-        subtitle: 'Autenticación segura con Supabase Auth para reservas, vehículos y favoritos sincronizados.',
+        subtitle: 'Ingresá para guardar tus reservas, vehículos y favoritos.',
         subtitleForReserve: 'Iniciá sesión o creá tu cuenta para reservar en {garage}. Explorar sigue siendo libre.',
         tabLogin: 'Iniciar sesión',
         tabRegister: 'Crear cuenta',
@@ -41,12 +41,12 @@
         googleFuture: 'Google · Próximamente',
         appleFuture: 'Apple · Próximamente',
         confirmEmailNotice: 'Cuenta creada. Revisá tu correo electrónico para confirmar el acceso y luego iniciá sesión.',
-        recoverySent: 'Si el correo está registrado, enviamos un enlace de recuperación mediante Supabase Auth.',
+        recoverySent: 'Si el correo está registrado, enviamos un enlace de recuperación.',
         recoveryContact: 'Ayuda de acceso',
         recoveryUnavailable: 'La recuperación por correo todavía no está operativa. Contactá al administrador del equipo MBA que te compartió esta URL. Indicá tu correo de acceso; no compartas tu contraseña.',
         signedInToast: 'Sesión iniciada como {email}.',
         signedOutToast: 'Sesión cerrada correctamente.',
-        offlineBlocked: 'El servicio de autenticación real (Supabase Auth) no está disponible sin conexión. No se puede simular un inicio de sesión.',
+        offlineBlocked: 'Necesitás conexión para ingresar a tu cuenta.',
         weakPassword: 'La contraseña debe tener al menos 6 caracteres.',
         invalidEmail: 'Ingresá un correo electrónico válido.',
         emailOwnershipNotice: 'Beta académica: el correo se usa como identificador y su titularidad no se verifica. Revisá que esté escrito correctamente. Si perdés el acceso, contactá al administrador del equipo MBA.',
@@ -64,13 +64,13 @@
         tabNotifications: 'Notificaciones',
         tabAnalytics: 'Métricas',
         guestTitle: 'Visitante (sin sesión iniciada)',
-        guestDesc: 'Podés buscar y comparar libremente. Iniciá sesión para sincronizar perfil, vehículos, favoritos y reservas en Supabase.',
+        guestDesc: 'Podés buscar y comparar libremente. Iniciá sesión para guardar tu perfil, vehículos, favoritos y reservas.',
         rolesLabel: 'Roles asignados',
         fullName: 'Nombre completo',
         phone: 'Teléfono (opcional)',
         defaultPayment: 'Preferencia de pago',
         payGarage: 'Pagar en cochera (demo)',
-        payMp: 'Mercado Pago Checkout Pro (prep. Sprint 2D)',
+        payMp: 'Mercado Pago (no disponible)',
         saveProfileBtn: 'Guardar perfil',
         profileSaved: 'Perfil actualizado y sincronizado.',
         vehiclesEmpty: 'Todavía no cargaste vehículos. Agregá uno para reservar más rápido.',
@@ -91,7 +91,7 @@
         cancelEditBtn: 'Cancelar edición',
         vehicleSaved: 'Vehículo guardado correctamente.',
         vehicleDeleted: 'Vehículo eliminado.',
-        vehicleHasBookings: 'No se puede eliminar este vehículo porque tiene reservas históricas asociadas (se preservan sus snapshots).',
+        vehicleHasBookings: 'Este vehículo tiene reservas asociadas y debe conservarse en tu historial.',
         duplicatePlate: 'Ya tenés un vehículo registrado con esa patente.',
         notifTitle: 'Preferencias de notificaciones',
         notifSubtitle: 'Sincronizadas con tu cuenta. Simulación in-app (sin push en segundo plano).',
@@ -107,7 +107,7 @@
           review_prompt: 'Solicitud de reseña'
         },
         analyticsTitle: 'Resumen personal de uso',
-        analyticsNote: 'Distingue montos reservados estimados (demo), pagos simulados y horas estacionadas reales (solo cuando exista evento operativo en Sprint 3).',
+        analyticsNote: 'Consultá tus importes reservados y pagos simulados. Las horas efectivas aparecen solo cuando hay registros de entrada y salida disponibles.',
         kpiBookedArs: 'Reservado estimado (demo)',
         kpiBookingsCount: 'Reservas confirmadas',
         kpiBookedHours: 'Horas reservadas (est.)',
@@ -117,23 +117,23 @@
         csvExported: 'Historial exportado en formato CSV.'
       },
       checkout: {
-        holdActive: 'Reserva temporal activa · Plaza bloqueada en servidor',
+        holdActive: 'Tu plaza está reservada temporalmente',
         holdExpiring: 'Tu reserva temporal vence pronto',
         holdExpired: 'La reserva temporal venció y la plaza fue liberada para evitar sobreventa.',
         reholdBtn: 'Recotizar y crear nueva reserva temporal',
         selectVehicle: 'Vehículo para esta reserva',
         quickAddVehicle: '+ Cargar vehículo rápido',
-        paymentChoiceTitle: 'Medio de pago (Sprint 2C · demostración)',
+        paymentChoiceTitle: 'Medio de pago',
         payGarageTitle: 'Pagar en cochera',
         payGarageDesc: 'Abonás al llegar (sin cobro online).',
-        payMpTitle: 'Mercado Pago (Prep. Sprint 2D)',
+        payMpTitle: 'Mercado Pago (no disponible)',
         payMpDesc: 'Simulación demo · sin tarjeta ni cobro real.',
         mpNotice: 'No se ingresan datos de tarjetas ni se procesan pagos reales. El cliente nunca puede aprobar una transacción.',
-        mpContractBtn: 'Ver contrato técnico Sprint 2D',
-        serverScopeBadge: 'Backend Supabase · Demo',
-        serverScopeNote: 'Disponibilidad, bloqueo de plaza, reserva temporal (10 min propuestos) y precio dinámico calculados con autoridad en PostgreSQL. Pago simulado de demostración.',
+        mpContractBtn: 'Información sobre pagos',
+        serverScopeBadge: 'Reserva sincronizada',
+        serverScopeNote: 'Tu plaza y el importe se reservan durante el tiempo indicado. Revisá el total antes de confirmar.',
         offlineScopeBadge: 'Modo Demo Offline (solo local)',
-        offlineScopeNote: 'Sin conexión con Supabase. Esta reserva se guarda únicamente en localStorage para demostración local y NO constituye una reserva centralizada.',
+        offlineScopeNote: 'Esta reserva se guarda solo en este dispositivo y no se comparte con la cochera.',
         creatingHold: 'Reservando plaza temporalmente…',
         confirming: 'Confirmando reserva…',
         holdCreatedToast: 'Plaza bloqueada temporalmente por {mins} minutos.'
@@ -146,7 +146,7 @@
         tabCancelled: 'Canceladas ({n})',
         activeSpotlight: 'Estadía activa',
         remainingLabel: 'Restante estimado: {rem}',
-        completedEmptyNote: 'Las reservas solo pasan a Completadas mediante un evento operativo válido de check-out (Sprint 3), nunca de forma automática por horario.',
+        completedEmptyNote: 'La estadía finaliza cuando el operador registra tu salida.',
         awaitingClosure: 'Horario transcurrido · pendiente de cierre operativo',
         statusPending: 'Hold temporal',
         statusActive: 'Activa',
@@ -177,19 +177,19 @@
     },
     en: {
       mode: {
-        supabase: 'Supabase Backend · Centralized',
+        supabase: 'Online · Account synced',
         offline: 'Offline Demo · Local only',
-        pending: 'Supabase · Migrations pending',
+        pending: 'Service being prepared',
         retrying: 'Connecting…',
         retryBtn: 'Retry connection',
-        pendingTitle: 'Supabase backend reachable · Sprint 2C migrations pending',
-        pendingText: 'Run 01_backend_migration.sql and 02_demo_seed.sql in Supabase SQL Editor to enable the centralized catalog and booking engine. Meanwhile you can explore in Offline Demo Mode (local).',
-        netErrorTitle: 'Connection lost with Supabase server',
+        pendingTitle: 'The service is not available yet',
+        pendingText: 'Try again later. If the problem continues, contact the administrator.',
+        netErrorTitle: 'Connection lost with ParkFinder',
         netErrorText: 'The server operation could not complete. No centralized booking was confirmed. Check your connection and retry.'
       },
       auth: {
         title: 'Your parkFinder account',
-        subtitle: 'Secure authentication via Supabase Auth for synchronized bookings, vehicles, and favorites.',
+        subtitle: 'Sign in to save your bookings, vehicles and favorites.',
         subtitleForReserve: 'Sign in or create an account to book {garage}. Browsing stays free without login.',
         tabLogin: 'Sign in',
         tabRegister: 'Create account',
@@ -206,12 +206,12 @@
         googleFuture: 'Google · Coming soon',
         appleFuture: 'Apple · Coming soon',
         confirmEmailNotice: 'Account created. Check your inbox to confirm your email and then sign in.',
-        recoverySent: 'If the email is registered, a password recovery link has been sent via Supabase Auth.',
+        recoverySent: 'If the email is registered, a password recovery link has been sent.',
         recoveryContact: 'Account access help',
         recoveryUnavailable: 'Email recovery is not operational yet. Contact the MBA team administrator who shared this URL. Provide your sign-in email; do not share your password.',
         signedInToast: 'Signed in as {email}.',
         signedOutToast: 'Signed out successfully.',
-        offlineBlocked: 'Real authentication (Supabase Auth) is unavailable offline. Sign-in is never simulated.',
+        offlineBlocked: 'You need a connection to sign in.',
         weakPassword: 'Password must be at least 6 characters long.',
         invalidEmail: 'Please enter a valid email address.',
         emailOwnershipNotice: 'Academic beta: email is used as an identifier and ownership is not verified. Check the spelling. If you lose access, contact the MBA team administrator.',
@@ -229,13 +229,13 @@
         tabNotifications: 'Notifications',
         tabAnalytics: 'Analytics',
         guestTitle: 'Guest (not signed in)',
-        guestDesc: 'You can search and compare freely. Sign in to sync profile, vehicles, favorites, and bookings with Supabase.',
+        guestDesc: 'You can search and compare freely. Sign in to save your profile, vehicles, favorites and bookings.',
         rolesLabel: 'Assigned roles',
         fullName: 'Full name',
         phone: 'Phone (optional)',
         defaultPayment: 'Payment preference',
         payGarage: 'Pay at garage (demo)',
-        payMp: 'Mercado Pago Checkout Pro (Sprint 2D prep)',
+        payMp: 'Mercado Pago (unavailable)',
         saveProfileBtn: 'Save profile',
         profileSaved: 'Profile updated and synced.',
         vehiclesEmpty: 'No saved vehicles yet. Add one for faster bookings.',
@@ -272,7 +272,7 @@
           review_prompt: 'Review request'
         },
         analyticsTitle: 'Personal usage analytics',
-        analyticsNote: 'Distinguishes booked estimated totals (demo), simulated payments, and actual parked hours (only counted after operational check-out in Sprint 3).',
+        analyticsNote: 'View your booked amounts and simulated payments. Actual hours appear only when arrival and departure records are available.',
         kpiBookedArs: 'Booked estimated (demo)',
         kpiBookingsCount: 'Confirmed bookings',
         kpiBookedHours: 'Booked hours (est.)',
@@ -282,23 +282,23 @@
         csvExported: 'Booking history exported as CSV.'
       },
       checkout: {
-        holdActive: 'Temporary hold active · Space locked on server',
+        holdActive: 'Your space is temporarily held',
         holdExpiring: 'Your temporary hold is expiring soon',
         holdExpired: 'Temporary hold expired and space was released to prevent overbooking.',
         reholdBtn: 'Re-quote & create new hold',
         selectVehicle: 'Vehicle for this booking',
         quickAddVehicle: '+ Quick-add vehicle',
-        paymentChoiceTitle: 'Payment method (Sprint 2C · demo)',
+        paymentChoiceTitle: 'Payment method',
         payGarageTitle: 'Pay at garage',
         payGarageDesc: 'Pay upon arrival (no online charge).',
-        payMpTitle: 'Mercado Pago (Sprint 2D prep)',
+        payMpTitle: 'Mercado Pago (unavailable)',
         payMpDesc: 'Demo simulation · no card or real charge.',
         mpNotice: 'No card details are collected and no real payments are processed. Clients can never mark a transaction approved.',
-        mpContractBtn: 'View Sprint 2D technical contract',
-        serverScopeBadge: 'Supabase Backend · Demo',
-        serverScopeNote: 'Availability, space locking, temporary hold (10 min proposed) and dynamic price are computed authoritatively in PostgreSQL. Simulated demo payment.',
+        mpContractBtn: 'Payment information',
+        serverScopeBadge: 'Synced booking',
+        serverScopeNote: 'Your space and price are held for the indicated time. Review the total before confirming.',
         offlineScopeBadge: 'Offline Demo Mode (local only)',
-        offlineScopeNote: 'Disconnected from Supabase. Stored in localStorage for local demonstration only — NOT a centralized server booking.',
+        offlineScopeNote: 'This booking is saved only on this device and is not shared with the garage.',
         creatingHold: 'Holding space on server…',
         confirming: 'Confirming booking…',
         holdCreatedToast: 'Space held temporarily for {mins} minutes.'
@@ -311,7 +311,7 @@
         tabCancelled: 'Cancelled ({n})',
         activeSpotlight: 'Active stay',
         remainingLabel: 'Estimated remaining: {rem}',
-        completedEmptyNote: 'Bookings only move to Completed after a valid operational check-out event (Sprint 3), never automatically by elapsed time.',
+        completedEmptyNote: 'Your stay ends when the operator records your departure.',
         awaitingClosure: 'Window elapsed · awaiting operational closure',
         statusPending: 'Temporary hold',
         statusActive: 'Active',
@@ -1573,10 +1573,10 @@
         '</label>' +
         '<label class="payment-option' + (payMethod === 'demo_simulated' ? ' is-selected' : '') + '">' +
           '<input type="radio" name="checkoutPayMethod" value="demo_simulated"' + (payMethod === 'demo_simulated' ? ' checked' : '') + ' />' +
-          '<div><strong>' + host.escapeHtml(host.state.lang === 'en' ? 'Simulated demo payment' : 'Pago simulado de demostración') + '</strong><span>' + host.escapeHtml(host.state.lang === 'en' ? 'Marked as a test simulation; no provider approval or real charge.' : 'Identificado como simulación; sin aprobación de proveedor ni cobro real.') + '</span></div>' +
+          '<div><strong>' + host.escapeHtml(host.state.lang === 'en' ? 'Simulated payment' : 'Pago simulado') + '</strong><span>' + host.escapeHtml(host.state.lang === 'en' ? 'No real charges will be made.' : 'No se realizarán cargos reales.') + '</span></div>' +
         '</label>' +
       '</div>' +
-      '<div class="detail-footer-note" style="margin-bottom:10px">' + host.escapeHtml(host.state.lang === 'en' ? 'Mercado Pago Test is pending Sprint 2D activation. It cannot confirm bookings in this demo.' : 'Mercado Pago Test queda pendiente de activación en Sprint 2D. No confirma reservas en esta demo.') + '</div>';
+      '<div class="detail-footer-note" style="margin-bottom:10px">' + host.escapeHtml(host.state.lang === 'en' ? 'Online card payments are not available in this version.' : 'Los pagos online con tarjeta no están disponibles en esta versión.') + '</div>';
 
     var canConfirm = !!(hold && !holdExpired && !options.errorMessage);
 
@@ -1810,7 +1810,7 @@
                   : '<span class="badge badge-func">' + host.escapeHtml(host.t('bookings.statusConfirmed')) + '</span>'));
 
         var scopeBadge = b.persistenceScope === 'supabase_centralized'
-          ? '<span class="badge badge-func">' + (window.ParkFinderAcademic ? (host.state.lang === 'en' ? 'Local SQL (demo)' : 'SQL local (demo)') : 'Supabase') + '</span>'
+          ? '<span class="badge badge-func">' + (window.ParkFinderAcademic ? (host.state.lang === 'en' ? 'Local SQL (demo)' : 'SQL local (demo)') : (host.state.lang === 'en' ? 'Synced' : 'Sincronizada')) + '</span>'
           : '<span class="badge badge-simulado">Local Demo</span>';
 
         var quoteLine = b.quote

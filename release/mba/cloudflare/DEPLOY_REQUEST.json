@@ -1,13 +1,13 @@
 {
-  "purpose": "Owner explicitly authorized additive services migration (applied) and this release; operator direct login plus enabled catalog wash/EV badges and EV price-pin icon",
+  "purpose": "User-facing copy cleanup and enabled EV/wash filters; no backend change",
   "configuration_commit": "67e432a676d04b07395f08c689727eb41b0566af",
   "functional_candidate": "6b8e58e24dc7fbb26d56c4004d83da169d523857",
   "target_worker": "icy-truth-4a11",
   "target_origin": "https://icy-truth-4a11.gjelenc.workers.dev",
-  "expected_build_id": "97b92c6d9d3fbcf2",
+  "expected_build_id": "8dd949988676b6fd",
   "root_directory": "release/mba/cloudflare",
   "production_branch": "release/mba-academic-final",
-  "functional_changes": "Map background restoration only; booking/Auth/operator/service domains unchanged",
+  "functional_changes": "UI filters and copy only; native booking/payment/service contracts unchanged from d806736",
   "stable_worker_modified": false,
   "deployment_result": "AUTHORIZED_FOR_GITHUB_AUTOMATIC_BUILD",
   "online_smoke": "NOT_VERIFIED"

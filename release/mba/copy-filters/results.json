@@ -1,0 +1,78 @@
+{
+  "build_id": "8dd949988676b6fd",
+  "PASS": 12,
+  "cases": [
+    {
+      "id": "FILTER-01-VISIBLE",
+      "status": "PASS",
+      "observed": "EV and wash/cleaning controls visible in Filters, based on enabled SQL offers"
+    },
+    {
+      "id": "FILTER-02-EV",
+      "status": "PASS",
+      "observed": {
+        "results": 7,
+        "map_same_set": true
+      }
+    },
+    {
+      "id": "FILTER-03-COMBINED",
+      "status": "PASS",
+      "observed": "Both filters use AND, with consistent map/results"
+    },
+    {
+      "id": "FILTER-04-SERVICES",
+      "status": "PASS",
+      "observed": {
+        "results": 17
+      }
+    },
+    {
+      "id": "FILTER-05-EXISTING-FILTERS",
+      "status": "PASS",
+      "observed": "Price filter intersects service filters"
+    },
+    {
+      "id": "FILTER-06-CLEAR",
+      "status": "PASS",
+      "observed": {
+        "restored": 68,
+        "active_count_reset": true
+      }
+    },
+    {
+      "id": "FILTER-07-KEYBOARD",
+      "status": "PASS",
+      "observed": "Space toggles and focus survives immediate results refresh"
+    },
+    {
+      "id": "FILTER-08-LAYOUT-I18N",
+      "status": "PASS",
+      "observed": "320px accessible controls, both themes, English labels; no horizontal overflow"
+    },
+    {
+      "id": "COPY-01-DRIVER",
+      "status": "PASS",
+      "observed": "Home, login and checkout contain no sprint/SQL/provider implementation wording; simulation remains explicit; only temporary test hold cancelled"
+    },
+    {
+      "id": "COPY-02-PROFILE",
+      "status": "PASS",
+      "observed": "Profile/analytics use end-user language"
+    },
+    {
+      "id": "COPY-03-OPERATOR",
+      "status": "PASS",
+      "observed": "Operator page in ES/EN contains no SQL/sprint implementation wording; meaningful demo/no-charge notice retained"
+    },
+    {
+      "id": "COPY-FILTER-TELEMETRY",
+      "status": "PASS",
+      "observed": "0 uncaught JavaScript errors"
+    }
+  ],
+  "scope": "Candidate static assets with genuine existing Supabase Auth/REST; tile fixtures only; not yet Cloudflare live acceptance",
+  "browser_tls_limit": "Managed proxy CA exception in test context only; production settings unchanged",
+  "new_migrations": false,
+  "new_financial_or_booking_logic": false
+}

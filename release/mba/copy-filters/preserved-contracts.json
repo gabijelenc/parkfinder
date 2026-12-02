@@ -1,0 +1,8 @@
+{
+  "baseline": "d806736a669adc344c7402e0ad549d8af1806c96",
+  "backend_schema_RLS_and_functions": "UNCHANGED",
+  "native_auth_and_booking_client": "UNCHANGED",
+  "protected_business_domains": "UNCHANGED",
+  "passwords_and_roles": "UNCHANGED",
+  "PASS": 12
+}

@@ -818,7 +818,7 @@ const I18N = {
       anyDistance: 'Distancia',
       advancedBtn: 'Filtros',
       advancedTitle: 'Filtros avanzados',
-      advancedSub: 'Combiná precio, distancia, puntuación demo y servicios sin alterar la disponibilidad real.',
+      advancedSub: 'Elegí servicios, ubicación, precio y comodidades para encontrar tu cochera.',
       apply: 'Ver {n} resultados',
       clear: 'Limpiar filtros',
       clearCount: 'Limpiar ({n})'
@@ -896,7 +896,7 @@ const I18N = {
       detailsHide: 'Ocultar detalles',
       directionsDemo: 'Cómo llegar (ubicación demo)',
       directionsAria: 'Abrir ruta en Google Maps hacia ubicación demo de {garage}',
-      amenitiesTitle: 'Servicios y comodidades (sintético)',
+      amenitiesTitle: 'Comodidades',
       restrictionsTitle: 'Horarios y restricciones',
       hoursLabel: 'Horario operativo',
       maxHeightLabel: 'Altura máxima',
@@ -1236,7 +1236,7 @@ const I18N = {
       anyDistance: 'Distance',
       advancedBtn: 'Filters',
       advancedTitle: 'Advanced filters',
-      advancedSub: 'Combine price, distance, demo rating and amenities without altering real eligibility.',
+      advancedSub: 'Choose services, location, price and amenities to find your garage.',
       apply: 'Show {n} results',
       clear: 'Clear filters',
       clearCount: 'Clear ({n})'
@@ -1314,7 +1314,7 @@ const I18N = {
       detailsHide: 'Hide details',
       directionsDemo: 'Directions (demo location)',
       directionsAria: 'Open Google Maps directions to demo location of {garage}',
-      amenitiesTitle: 'Amenities & features (synthetic)',
+      amenitiesTitle: 'Amenities',
       restrictionsTitle: 'Hours & restrictions',
       hoursLabel: 'Operating hours',
       maxHeightLabel: 'Max clearance',
@@ -2209,6 +2209,7 @@ function countActiveFilters() {
   Object.keys(state.filters.amenities).forEach(function (k) {
     if (state.filters.amenities[k]) count++;
   });
+  if (state.filters.additionalServices) count++;
   if (state.filters.maxPriceArs) count++;
   if (state.filters.minRating) count++;
   if (state.filters.maxDistanceKm) count++;
@@ -2249,7 +2250,7 @@ function syncFilterUi() {
 }
 
 function clearFilters(silent) {
-  state.filters = { amenities: {}, maxPriceArs: '', minRating: '', maxDistanceKm: '' };
+  state.filters = { amenities: {}, additionalServices: false, maxPriceArs: '', minRating: '', maxDistanceKm: '' };
   state.showAll = true;
   if (q('#onlyAvailable')) q('#onlyAvailable').checked = false;
   if (q('#maxPriceFilter')) q('#maxPriceFilter').value = '';
@@ -2761,13 +2762,15 @@ function renderResults(recenter, fromServer) {
     }
   }
 
+  const requestedAmenities = Object.assign({}, state.filters.amenities);
+  if (window.ParkFinderBookingServices) delete requestedAmenities.evCharging;
   const filtered = Core.filterGarages(garages, state.evaluations, {
     onlyEligible: !state.showAll,
-    amenities: state.filters.amenities,
+    amenities: requestedAmenities,
     maxPriceArs: state.filters.maxPriceArs,
     minRating: state.filters.minRating,
     maxDistanceKm: state.filters.maxDistanceKm
-  }, distanceTo);
+  }, distanceTo).filter(function(g){return !window.ParkFinderBookingServices || window.ParkFinderBookingServices.matchesFilters(g,state.filters);});
 
   const sorted = Core.sortGarages(filtered, state.evaluations, state.sort, distanceTo);
   state.recommendations = Core.computeRecommendations(sorted, state.evaluations, distanceTo);
@@ -3804,11 +3807,12 @@ function renderAdvancedFiltersModal() {
           '<input type="checkbox" id="advOnlyAvail"' + (!state.showAll ? ' checked' : '') + ' />' +
         '</label>' +
         '<div class="detail-section-title" style="margin-top:6px">' + escapeHtml(t('card.amenitiesTitle')) + '</div>' +
-        '<div class="filter-chips">' + Core.AMENITY_KEYS.map(function (k) {
+        '<div class="filter-chips">' + Core.AMENITY_KEYS.filter(function(k){return !window.ParkFinderBookingServices || k!=='evCharging';}).map(function (k) {
           const active = !!state.filters.amenities[k];
           return '<button type="button" class="chip' + (active ? ' is-active' : '') + '" data-adv-amenity="' + k + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
             amenityIconSvg(k) + '<span>' + escapeHtml(t('amenity.' + k)) + '</span></button>';
         }).join('') + '</div>' +
+        (window.ParkFinderBookingServices ? window.ParkFinderBookingServices.serviceFiltersHtml(state.filters) : '') +
         '<div class="summary-grid" style="margin-top:8px">' +
           '<div><span>' + escapeHtml(t('filters.maxPrice')) + '</span>' +
             '<select id="advMaxPrice" class="input-sm" style="width:100%;margin-top:4px">' + q('#maxPriceFilter').innerHTML + '</select></div>' +
@@ -3824,6 +3828,13 @@ function renderAdvancedFiltersModal() {
       '</div>' +
     '</div>';
 
+  ['filterEvCharging','filterAdditionalServices'].forEach(function(id){
+    const input=q('#'+id,container);if(!input)return;
+    input.addEventListener('change',function(){
+      if(id==='filterEvCharging')state.filters.amenities.evCharging=input.checked;else state.filters.additionalServices=input.checked;
+      renderResults(false);renderAdvancedFiltersModal();q('#'+id,container).focus();
+    });
+  });
   q('#advMaxPrice', container).value = state.filters.maxPriceArs;
   q('#advMinRating', container).value = state.filters.minRating;
   q('#advMaxDist', container).value = state.filters.maxDistanceKm;
@@ -4279,9 +4290,9 @@ async function openBookingQr(booking) {
         '<div><h3 id="bookingQrTitle">' + escapeHtml(t('bookings.qrTitle')) + '</h3><p class="modal-sub">' + escapeHtml(t('bookings.qrSubtitle')) + '</p></div>' +
         '<button class="icon-btn" type="button" data-close="qrModal" aria-label="' + escapeHtml(t('common.close')) + '">×</button>' +
       '</div>' +
-      '<div class="qr-detail">' + (onlineToken ? '<p>'+escapeHtml(state.lang==='en'?'Illustrative QR — use the secure token below. No physical scanning is claimed.':'QR ilustrativo: usá el token seguro. No se valida escaneo físico.')+'</p>' : '') + qrSvg(booking.id) + '<div class="qr-caption">' + escapeHtml(t('success.qrCaption')) + '</div><code>' + escapeHtml(booking.id) + '</code></div>' +
-      (onlineToken ? '<label>'+escapeHtml(state.lang==='en'?'Access token (masked)':'Token de acceso (oculto)')+'<input id="onlineQrToken" type="password" readonly value="'+escapeHtml(onlineToken)+'" style="width:100%;box-sizing:border-box"></label>' : '') +
-      (onlineToken ? '<button type="button" class="btn btn-secondary" id="copyOnlineQrToken">'+escapeHtml(state.lang==='en'?'Copy secure token':'Copiar token seguro')+'</button><p id="onlineQrCopyStatus" role="status" aria-live="polite"></p>' : '') +
+      '<div class="qr-detail">' + (onlineToken ? '<p>'+escapeHtml(state.lang==='en'?'Reference QR. Access is validated with the credential below.':'QR de referencia. El acceso se valida con la credencial que aparece abajo.')+'</p>' : '') + qrSvg(booking.id) + '<div class="qr-caption">' + escapeHtml(t('success.qrCaption')) + '</div><code>' + escapeHtml(booking.id) + '</code></div>' +
+      (onlineToken ? '<label>'+escapeHtml(state.lang==='en'?'Access credential (hidden)':'Credencial de acceso (oculta)')+'<input id="onlineQrToken" type="password" readonly value="'+escapeHtml(onlineToken)+'" style="width:100%;box-sizing:border-box"></label>' : '') +
+      (onlineToken ? '<button type="button" class="btn btn-secondary" id="copyOnlineQrToken">'+escapeHtml(state.lang==='en'?'Copy credential':'Copiar credencial')+'</button><p id="onlineQrCopyStatus" role="status" aria-live="polite"></p>' : '') +
       '<div class="summary-grid">' +
         '<div><span>' + escapeHtml(t('bookings.garage')) + '</span><strong>' + escapeHtml(booking.garage) + '</strong></div>' +
         '<div><span>' + escapeHtml(t('bookings.dateTime')) + '</span><strong>' + escapeHtml(formatIntervalLabel(booking)) + '</strong></div>' +
@@ -4833,6 +4844,7 @@ function init() {
     if (el) el.addEventListener('change', function () { renderResults(false); });
   });
 
+  document.addEventListener('parkfinder:service-catalog-ready',function(){if(q('#advancedFiltersModal').classList.contains('show'))renderAdvancedFiltersModal();});
   q('#advancedFiltersBtn').addEventListener('click', openAdvancedFiltersModal);
   q('#clearFiltersBtn').addEventListener('click', function () { clearFilters(false); });
 
