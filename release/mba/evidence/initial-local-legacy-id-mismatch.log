@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/parkfinder-mba-final/release/mba/local_team_setup.py", line 9, in <module>
+    lab.sql("INSERT INTO user_roles(user_id,role) VALUES('"+identity['id']+"','operator') ON CONFLICT DO NOTHING;DELETE FROM user_roles WHERE user_id='"+identity['id']+"' AND role='driver';"+''.join("INSERT INTO operator_assignments(user_id,facility_id) VALUES('"+identity['id']+"','"+f+"') ON CONFLICT DO NOTHING;" for f in row['facility_ids']))
+  File "/workspace/parkfinder-mba-final/consolidation/sprint_02c2/lab.py", line 18, in sql
+    def sql(body,check=True):return docker('exec','-i',PG,'psql','-XqAt','-U','postgres','-d',DB,'-v','ON_ERROR_STOP=1',body=body,check=check)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-mba-final/consolidation/sprint_02c2/lab.py", line 17, in docker
+    def docker(*args,**kw):return run(['docker','--host=unix:///var/run/docker.sock',*args],**kw)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/parkfinder-mba-final/consolidation/sprint_02c2/lab.py", line 14, in run
+    if check and r.returncode:raise RuntimeError(r.stderr[-3000:])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ERROR:  insert or update on table "operator_assignments" violates foreign key constraint "operator_assignments_facility_id_fkey"
+DETAIL:  Key (facility_id)=(8f6c763b-66c8-46f7-83e8-184bb71c9441) is not present in table "parking_facilities".
+

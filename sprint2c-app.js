@@ -42,11 +42,14 @@
         appleFuture: 'Apple · Próximamente',
         confirmEmailNotice: 'Cuenta creada. Revisá tu correo electrónico para confirmar el acceso y luego iniciá sesión.',
         recoverySent: 'Si el correo está registrado, enviamos un enlace de recuperación mediante Supabase Auth.',
+        recoveryContact: 'Ayuda de acceso',
+        recoveryUnavailable: 'La recuperación por correo todavía no está operativa. Contactá al administrador del equipo MBA que te compartió esta URL. Indicá tu correo de acceso; no compartas tu contraseña.',
         signedInToast: 'Sesión iniciada como {email}.',
         signedOutToast: 'Sesión cerrada correctamente.',
         offlineBlocked: 'El servicio de autenticación real (Supabase Auth) no está disponible sin conexión. No se puede simular un inicio de sesión.',
         weakPassword: 'La contraseña debe tener al menos 6 caracteres.',
         invalidEmail: 'Ingresá un correo electrónico válido.',
+        emailOwnershipNotice: 'Beta académica: el correo se usa como identificador y su titularidad no se verifica. Revisá que esté escrito correctamente. Si perdés el acceso, contactá al administrador del equipo MBA.',
         nameRequired: 'Ingresá tu nombre completo.',
         newPassword: 'Nueva contraseña',
         repeatPassword: 'Repetí la nueva contraseña',
@@ -204,11 +207,14 @@
         appleFuture: 'Apple · Coming soon',
         confirmEmailNotice: 'Account created. Check your inbox to confirm your email and then sign in.',
         recoverySent: 'If the email is registered, a password recovery link has been sent via Supabase Auth.',
+        recoveryContact: 'Account access help',
+        recoveryUnavailable: 'Email recovery is not operational yet. Contact the MBA team administrator who shared this URL. Provide your sign-in email; do not share your password.',
         signedInToast: 'Signed in as {email}.',
         signedOutToast: 'Signed out successfully.',
         offlineBlocked: 'Real authentication (Supabase Auth) is unavailable offline. Sign-in is never simulated.',
         weakPassword: 'Password must be at least 6 characters long.',
         invalidEmail: 'Please enter a valid email address.',
+        emailOwnershipNotice: 'Academic beta: email is used as an identifier and ownership is not verified. Check the spelling. If you lose access, contact the MBA team administrator.',
         nameRequired: 'Enter your full name.',
         newPassword: 'New password',
         repeatPassword: 'Repeat new password',
@@ -656,6 +662,7 @@
             '<input id="authEmail" type="email" autocomplete="email" required placeholder="nombre@ejemplo.com" /></div>' +
           '<div class="form-field"><label for="authPassword">' + host.escapeHtml(ts('auth.passwordLabel')) + '</label>' +
             '<input id="authPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres" /></div>' +
+          '<p class="muted small" id="authEmailOwnershipNotice">' + host.escapeHtml(ts('auth.emailOwnershipNotice')) + '</p>' +
           '<button type="submit" id="authSubmitBtn" class="btn btn-primary">' + host.escapeHtml(ts('auth.registerBtn')) + '</button>' +
         '</form>';
     } else if (tab === 'new-password') {
@@ -667,6 +674,8 @@
             '<input id="authRepeatPassword" type="password" autocomplete="new-password" minlength="6" required /></div>' +
           '<button type="submit" id="authSubmitBtn" class="btn btn-primary">' + host.escapeHtml(ts('auth.savePassword')) + '</button>' +
         '</form>';
+    } else if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && !window.ParkFinderRuntime.emailRecoveryEnabled) {
+      formHtml = '<p id="authRecoveryUnavailable" role="status">' + host.escapeHtml(ts('auth.recoveryUnavailable')) + '</p>';
     } else {
       formHtml =
         '<form id="authRecoveryForm" class="auth-form" novalidate>' +
@@ -689,7 +698,7 @@
         (tab === 'new-password' ? '' : '<div class="auth-tabs" role="tablist">' +
           '<button type="button" class="auth-tab" role="tab" data-auth-tab="login" aria-selected="' + (tab === 'login') + '">' + host.escapeHtml(ts('auth.tabLogin')) + '</button>' +
           '<button type="button" class="auth-tab" role="tab" data-auth-tab="register" aria-selected="' + (tab === 'register') + '">' + host.escapeHtml(ts('auth.tabRegister')) + '</button>' +
-          '<button type="button" class="auth-tab" role="tab" data-auth-tab="recovery" aria-selected="' + (tab === 'recovery') + '">' + host.escapeHtml(ts('auth.tabRecovery')) + '</button>' +
+          '<button type="button" class="auth-tab" role="tab" data-auth-tab="recovery" aria-selected="' + (tab === 'recovery') + '">' + host.escapeHtml(ts(window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && !window.ParkFinderRuntime.emailRecoveryEnabled ? 'auth.recoveryContact' : 'auth.tabRecovery')) + '</button>' +
         '</div>') +
 
         feedbackHtml +
@@ -1029,6 +1038,7 @@
 
         tabContent +
 
+        ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && window.ParkFinderRuntime.onlineServicesEnabled) ? '<a id="onlineServicesLink" class="btn btn-secondary" href="/addons-module/">' + (host.state.lang === 'en' ? 'EV and wash simulator' : 'Simulador EV y lavado') + '</a>' : '') +
         ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) ? '<a id="onlineOperatorLink" class="btn btn-secondary" href="/operator-panel/">' + (host.state.lang === 'en' ? 'Operator panel' : 'Panel operador') + '</a>' : '') +
         '<div class="modal-actions">' +
           '<button class="btn btn-primary" type="button" data-close="profileModal">' + host.escapeHtml(host.t('common.done')) + '</button>' +

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "3e9eded7-3494-5305-b765-368035ca978b",
+    "email": "mba-driver-01@parkfinder.example.invalid",
+    "purpose": "conductor01",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "d3389bfb-9cf5-5fdf-beb1-af5cbae4caf1",
+    "email": "mba-driver-02@parkfinder.example.invalid",
+    "purpose": "conductor02",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "d6626c2e-2673-55a8-baaf-e11f3917e242",
+    "email": "mba-operator-01@parkfinder.example.invalid",
+    "purpose": "operador01",
+    "role": "operator",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "ec232259-956e-5b2a-a795-ebadf11773bb",
+    "email": "mba-operator-02@parkfinder.example.invalid",
+    "purpose": "operador02",
+    "role": "operator",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "29fad0f8-fef1-530e-8d39-30c2e9967c59",
+    "email": "profesor_conductor@parkfinder.example.invalid",
+    "purpose": "profesor_conductor",
+    "role": "driver",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  },
+  {
+    "id": "8512a3e9-ef20-5943-b341-1433a634e7e8",
+    "email": "profesor_operador@parkfinder.example.invalid",
+    "purpose": "profesor_operador",
+    "role": "operator",
+    "created_this_run": true,
+    "auth_provider": "local GoTrue Admin API",
+    "confirmed": true,
+    "user_metadata_role_ignored": true
+  }
+]

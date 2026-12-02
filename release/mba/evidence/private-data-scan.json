@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "actual_synthetic_private_values_checked": 16,
+  "credential_or_private_JWT_findings": [],
+  "scope": "new release source/evidence; modern public publishable key is intentionally public",
+  "owner_infrastructure_configuration_file": "not present, never included"
+}

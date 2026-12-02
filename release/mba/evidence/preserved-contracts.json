@@ -1,0 +1,17 @@
+{
+  "base": "4ab0eeba7b456d88b188aa15bafcc8ae9cbb9680",
+  "byte_identical": {
+    "core-booking.js": "971fb02b117c930376f41189bba3dd9216e49a2adb8486576c6805f50d9cb5b2",
+    "supabase-client.js": "d5004fa301c7d40c8d6cc88fe5f02f733aae240a966fc790c2ac03d1e60e4339",
+    "operator-panel/operator-domain.js": "9f5cb4877b41873e56d4737785d6e5e2a16c50ad0001726c8f9e99e7ebe93893",
+    "addons-module/addons-domain.js": "26b2e8adc9dd1934155d103902b946ba2137f033cc4a629e71f020426dd6ae59",
+    "addons-module/addons-ev-domain.js": "72411193bdacf9420a1b2cf471cc32a97de5e5eabec179a99f02b7a45e0bc4b6",
+    "addons-module/addons-adapter.js": "55df1ee14f4a7788bb4b090d5315ad12b3474ce105db39a6de1156cfeb257f12",
+    "addons-module/addons-catalog.js": "fc0113f0ba20383dea884ff5a8d581df4e14a98776e08e82c987ec7ed711cdf2",
+    "supabase/sprint_02c/09_sprint_02c1_fa_h01_h02.sql": "913a4347d1e6b01ef6f073fb7b9eafe83806427bd8b1e97d57a1fb0cc1298390",
+    "datasets/caba_demo_60/catalog.json": "e1bfe54aea0256390f9b7e334b6c6fa98d69379cc439387524bcc215da3d0015"
+  },
+  "business_rules_or_schema_rewritten": false,
+  "actual_SQL_park_functions_changed": false,
+  "existing_service_fixture_reused": true
+}

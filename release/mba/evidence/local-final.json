@@ -1,0 +1,84 @@
+[
+  {
+    "id": "REL-FINAL-SIX-ACCOUNTS",
+    "result": "PASS",
+    "observed": {
+      "genuine_logins": 6,
+      "drivers": 3,
+      "operators": 3,
+      "fixture_assignments": 5,
+      "cloud_credentials_created": false
+    }
+  },
+  {
+    "id": "REL-FINAL-RECOVERY-HONESTY",
+    "result": "PASS",
+    "observed": {
+      "admin_contact_instruction": true,
+      "email_recovery_not_offered": true,
+      "email_requests": 0
+    }
+  },
+  {
+    "id": "REL-FINAL-SERVICES-ACCESS",
+    "result": "PASS",
+    "observed": {
+      "native_driver_session": true,
+      "EV_default_enabled": true,
+      "wash_and_EV_existing_UI": true,
+      "local_scope_visible": true,
+      "operator_controls_hidden_for_driver": true
+    }
+  },
+  {
+    "id": "REL-FINAL-WASH-EV-CONTRACT",
+    "result": "PASS",
+    "observed": {
+      "simulated_wash_order": true,
+      "simulated_EV_session": true,
+      "total_conserved": true,
+      "SQL_bookings_and_physical_inventory_unchanged": true,
+      "shared_between_devices": false
+    }
+  },
+  {
+    "id": "REL-FINAL-SIMULATED-ROLE-BOUNDARY",
+    "result": "PASS",
+    "observed": {
+      "driver_cannot_select_operator": true,
+      "driver_cannot_fulfill_orders": true,
+      "real_SQL_roles_unchanged": true
+    }
+  },
+  {
+    "id": "REL-FINAL-PARKING-CORE",
+    "result": "PASS",
+    "observed": {
+      "reserve": "PASS",
+      "UUID_extension_total": 5400,
+      "assigned_native_operator_visibility_and_manual_token": "PASS",
+      "unassigned_operator_denied": true,
+      "cancelled": "PASS",
+      "original_bookings_and_physical_spaces_preserved": true,
+      "external_payment": false
+    }
+  },
+  {
+    "id": "REL-FINAL-PROFESSOR-SCOPE",
+    "result": "PASS",
+    "observed": {
+      "native_operator_assigned_facilities": 3,
+      "simulator_only_same_assigned_scenarios": true,
+      "unassigned_facility_denied": true
+    }
+  },
+  {
+    "id": "REL-FINAL-TELEMETRY",
+    "result": "PASS",
+    "observed": {
+      "uncaught_JS_errors": 0,
+      "mobile_390_320_no_horizontal_overflow": true,
+      "real_online_smoke": "NOT RUN"
+    }
+  }
+]

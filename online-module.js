@@ -6,6 +6,7 @@
  const sb=()=>window.ParkFinderSupabase.getNativeClient();
  const isOp=location.pathname.includes('/operator-panel/');
  const isServices=location.pathname.includes('/addons-module/');
+ if(isServices && rt.onlineServicesEnabled)return; // Existing simulator owns this authenticated route.
  const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let context=null,bookings=[],selected=null;
  const en=()=> (localStorage.getItem('parkfinder.v3.lang')||localStorage.getItem('parkfinder.v2.lang'))==='en';
@@ -13,7 +14,7 @@
  async function rpc(name,args){const r=await sb().rpc(name,args||{});return r.error?{ok:false,code:r.error.code||'NETWORK_ERROR'}:r.data;}
  function prefs(){document.documentElement.lang=en()?'en':'es';const theme=localStorage.getItem('parkfinder.v3.theme')||localStorage.getItem('parkfinder.v2.theme')||'light';document.documentElement.dataset.theme=theme;document.body.classList.toggle('dark',theme==='dark');}
  function shell(content){
-  prefs();document.getElementById('app').innerHTML='<main class="online-shell"><header class="online-actions"><a href="/">parkFinder</a><strong>'+text(isOp?'Operador · Beta online':'Servicios · Beta online',isOp?'Operator · Online beta':'Services · Online beta')+'</strong><button id="onlineLang" class="btn btn-secondary">ES / EN</button><button id="onlineTheme" class="btn btn-secondary">'+text('Tema','Theme')+'</button><button id="onlineLogout" class="btn btn-secondary">'+text('Cerrar sesión','Log out')+'</button></header><p>'+text('Datos sintéticos · EV desactivado · Mercado Pago diferido','Synthetic data · EV disabled · Mercado Pago deferred')+'</p><div id="onlineStatus" role="status" aria-live="polite"></div>'+content+'</main>';
+  prefs();document.getElementById('app').innerHTML='<main class="online-shell"><header class="online-actions"><a href="/">parkFinder</a><strong>'+text(isOp?'Operador · Beta online':'Servicios · Beta online',isOp?'Operator · Online beta':'Services · Online beta')+'</strong><button id="onlineLang" class="btn btn-secondary">ES / EN</button><button id="onlineTheme" class="btn btn-secondary">'+text('Tema','Theme')+'</button><button id="onlineLogout" class="btn btn-secondary">'+text('Cerrar sesión','Log out')+'</button></header><p>'+text('Datos sintéticos · EV y lavado simulados · Mercado Pago diferido','Synthetic data · EV and wash simulated · Mercado Pago deferred')+'</p><div id="onlineStatus" role="status" aria-live="polite"></div>'+content+'</main>';
   document.getElementById('onlineLang').onclick=()=>{const lang=en()?'es':'en';localStorage.setItem('parkfinder.v3.lang',lang);localStorage.setItem('parkfinder.v2.lang',lang);load();};
   document.getElementById('onlineTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('parkfinder.v3.theme',t);localStorage.setItem('parkfinder.v2.theme',t);prefs();};
   document.getElementById('onlineLogout').onclick=async()=>{await sb().auth.signOut();clearTokens();load();};

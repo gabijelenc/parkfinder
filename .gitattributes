@@ -10,3 +10,5 @@ release/controlled/evidence/** -whitespace
 release/controlled/reference/** -whitespace
 # Preserve focused native Auth execution logs.
 auth/self-service/evidence/** -whitespace
+# Preserve final academic execution evidence.
+release/mba/evidence/** -whitespace

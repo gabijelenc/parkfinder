@@ -39,6 +39,6 @@
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});else show();
   }
-  Object.defineProperty(window,'ParkFinderRuntime',{value:Object.freeze({mode,deployment,buildProfile:policy&&policy.profile,valid:!error,error,isOnline:mode==='ONLINE_BETA',isAcademic:mode==='ACADEMIC_LOCAL'&&!error,backendUrl,publishableKey:key,evEnabled:false,mercadoPagoEnabled:false,onlineServicesEnabled:false,failure}),writable:false,configurable:false});
+  Object.defineProperty(window,'ParkFinderRuntime',{value:Object.freeze({mode,deployment,buildProfile:policy&&policy.profile,valid:!error,error,isOnline:mode==='ONLINE_BETA',isAcademic:mode==='ACADEMIC_LOCAL'&&!error,backendUrl,publishableKey:key,evEnabled:mode==='ONLINE_BETA',mercadoPagoEnabled:false,onlineServicesEnabled:mode==='ONLINE_BETA',emailRecoveryEnabled:false,failure}),writable:false,configurable:false});
   if(error)failure(error);
 })();

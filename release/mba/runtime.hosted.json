@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "mode": "ONLINE_BETA",
+  "deployment": "HOSTED",
+  "backendUrl": "https://qerrmfdpxbjwmeprwrbc.supabase.co",
+  "publishableKey": "sb_publishable_8QDBhQ5Tm4-9HMkDL_X3RA_AzVGxNUP"
+}

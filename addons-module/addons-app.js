@@ -1,10 +1,12 @@
-if (!window.ParkFinderRuntime || window.ParkFinderRuntime.isAcademic) {
+if (!window.ParkFinderRuntime || window.ParkFinderRuntime.isAcademic || (window.ParkFinderRuntime.valid && window.ParkFinderRuntime.isOnline && window.ParkFinderRuntime.onlineServicesEnabled)) {
 /* =============================================================================
  * parkFinder — ParkFinder EV + V3 Add-ons (Antigravity Independent Module)
  * addons-app.js — Interactive Urban Minimal v0.2 UI Controller
  * ============================================================================= */
-(function () {
+(async function () {
   'use strict';
+  const hosted = window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline;
+  if (hosted && !(await window.ParkFinderHostedServices.initialize())) return;
 
   const Catalog = window.ParkFinderAddonsCatalog;
   const I18n = window.ParkFinderAddonsI18n;
@@ -1241,6 +1243,7 @@ if (!window.ParkFinderRuntime || window.ParkFinderRuntime.isAcademic) {
       ${renderBottomNav()}
     `;
 
+    if (hosted) window.ParkFinderHostedServices.decorate();
     bindInputs();
   }
 
@@ -1355,6 +1358,7 @@ if (!window.ParkFinderRuntime || window.ParkFinderRuntime.isAcademic) {
     const action = btn.getAttribute('data-action');
 
     if (action === 'nav') {
+      if (hosted && btn.getAttribute('data-tab') === 'operator' && !window.ParkFinderHostedServices.isOperator()) return;
       ui.tab = btn.getAttribute('data-tab');
       render();
       window.scrollTo({ top: 0, behavior: 'instant' });

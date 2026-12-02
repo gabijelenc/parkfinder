@@ -1,0 +1,55 @@
+{
+  "batch": "PF-MBA-20261202-a084ef8",
+  "accounts": [
+    {
+      "email": "mba-driver-01@parkfinder.example.invalid",
+      "role": "driver",
+      "name": "conductor01",
+      "username": "conductor01"
+    },
+    {
+      "email": "mba-driver-02@parkfinder.example.invalid",
+      "role": "driver",
+      "name": "conductor02",
+      "username": "conductor02"
+    },
+    {
+      "email": "mba-operator-01@parkfinder.example.invalid",
+      "role": "operator",
+      "name": "operador01",
+      "facility_id": "9277bbf9-ff44-55d9-90cd-d0f05e6c51ad",
+      "username": "operador01",
+      "facility_ids": [
+        "9277bbf9-ff44-55d9-90cd-d0f05e6c51ad"
+      ]
+    },
+    {
+      "email": "mba-operator-02@parkfinder.example.invalid",
+      "role": "operator",
+      "name": "operador02",
+      "facility_id": "b307cb52-3d67-5263-b54a-45f45d34d521",
+      "username": "operador02",
+      "facility_ids": [
+        "b307cb52-3d67-5263-b54a-45f45d34d521"
+      ]
+    },
+    {
+      "email": "profesor_conductor@parkfinder.example.invalid",
+      "role": "driver",
+      "name": "profesor_conductor",
+      "username": "profesor_conductor"
+    },
+    {
+      "email": "profesor_operador@parkfinder.example.invalid",
+      "role": "operator",
+      "name": "profesor_operador",
+      "username": "profesor_operador",
+      "facility_id": "9277bbf9-ff44-55d9-90cd-d0f05e6c51ad",
+      "facility_ids": [
+        "9277bbf9-ff44-55d9-90cd-d0f05e6c51ad",
+        "b307cb52-3d67-5263-b54a-45f45d34d521",
+        "8f6c763b-66c8-46f7-83e8-184bb71c9441"
+      ]
+    }
+  ]
+}
