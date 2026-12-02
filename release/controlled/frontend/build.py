@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 H=Path(__file__).resolve().parents[1];ROOT=H.parents[1]
 spec=importlib.util.spec_from_file_location('s03_public_builder',ROOT/'readiness/sprint_02c3/frontend/build.py');legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
 PROPOSED_ORIGIN='https://parkfinder-mba.pages.dev'
-APPROVED_ORIGINS=frozenset((PROPOSED_ORIGIN,'https://icy-truth-4a11.gjelenc.workers.dev'))
+APPROVED_ORIGINS=frozenset((PROPOSED_ORIGIN,'https://icy-truth-4a11.gjelenc.workers.dev','https://demo.parkfinder.workers.dev'))
 PROPOSED_BACKEND='https://qerrmfdpxbjwmeprwrbc.supabase.co'
 def checked_url(value,origin=False,local=False):
  u=urlsplit(value)
