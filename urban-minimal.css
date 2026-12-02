@@ -88,3 +88,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { 
 #operatorMobileLink{text-decoration:none}
 
 @media(max-width:959px){.mobile-bottom-nav.has-operator{grid-template-columns:repeat(5,minmax(0,1fr))}.mobile-bottom-nav.has-operator .mbn-item{min-width:0;font-size:.6rem}}
+/* Keep About reachable beside the theme/language controls on narrow phones. */
+@media(max-width:360px){#statusBtn{font-size:0;padding:6px;min-width:40px;width:40px;flex-shrink:0}#statusBtn::after{content:'Info';font-size:10px}}
