@@ -185,8 +185,13 @@
       startAt: b.startsAt,
       endAt: b.endsAt,
       timezone: SUPABASE_CONFIG.businessTimezone,
-      cost: Number(b.totalAmount || 0),
-      totalAmount: Number(b.totalAmount || 0),
+      cost: Number(b.totalAmount || 0) + Number(b.servicesTotal || 0),
+      totalAmount: Number(b.totalAmount || 0) + Number(b.servicesTotal || 0),
+      parkingAmount: Number(b.totalAmount || 0),
+      servicesTotal: Number(b.servicesTotal || 0),
+      services: b.services || [],
+      servicesReversed: Number(b.servicesReversed || 0),
+      servicesRetained: Number(b.servicesRetained || 0),
       currency: b.currency || 'ARS',
       quote: b.quote || null,
       paymentMethod: b.paymentMethod || 'pay_at_garage',
@@ -840,6 +845,11 @@
       }
       var data = res.data || {};
       if (!data.ok) return { ok: false, code: data.code || 'ERROR', bookings: [] };
+      if (window.ParkFinderBookingServices) {
+        var serviceData = await window.ParkFinderBookingServices.rpc('pf_my_booking_services');
+        if (!serviceData.ok) return {ok:false,code:'SERVICE_STATE_UNAVAILABLE',bookings:[]};
+        data.bookings = (data.bookings || []).map(function(b){return window.ParkFinderBookingServices.merge(b,serviceData.packages.find(function(p){return p.bookingId===b.id;}));});
+      }
       return {
         ok: true,
         code: 'OK',
@@ -954,7 +964,7 @@
     var headers = [
       'booking_code', 'status', 'garage', 'address', 'starts_at_ba', 'ends_at_ba',
       'duration_hours', 'vehicle_type', 'plate', 'total_ars', 'payment_method',
-      'payment_status', 'persistence_scope', 'provenance_note'
+      'payment_status', 'persistence_scope', 'provenance_note', 'parking_ars', 'services_ars', 'services_reversed_simulated_ars'
     ];
     var rows = [headers.join(',')];
     (bookings || []).forEach(function (b) {
@@ -972,7 +982,10 @@
         b.paymentMethod || 'pay_at_garage',
         b.paymentStatus || 'simulated_demo',
         b.persistenceScope || 'offline_demo',
-        'booked_estimated_demo_not_real_payment'
+        'booked_estimated_demo_not_real_payment',
+        Math.round(Number(b.parkingAmount == null ? b.cost || b.totalAmount || 0 : b.parkingAmount)),
+        Number(b.servicesTotal || 0),
+        Number(b.servicesReversed || 0)
       ].map(csvCell).join(','));
     });
     return rows.join('\r\n');

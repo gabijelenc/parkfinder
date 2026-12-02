@@ -1,0 +1,13 @@
+{
+  "protected_domain_assets_byte_identical_to": "64dca821cbdf3adcdcfec54054eb1e00fc27e264",
+  "assets": [
+    "core-booking.js",
+    "operator-panel/operator-domain.js",
+    "addons-module/addons-domain.js",
+    "addons-module/addons-ev-domain.js"
+  ],
+  "private_local_password_scan": "PASS",
+  "build_id": "dd504d6a30d5df8b",
+  "remote_apply": "REJECTED \u2014 NOT EXECUTED",
+  "GitHub_push": "WITHHELD"
+}

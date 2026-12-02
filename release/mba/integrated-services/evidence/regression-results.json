@@ -1,0 +1,47 @@
+{
+  "scope": "Genuine isolated native RPCs; synthetic only; explicit clock fixtures identified",
+  "PASS": 6,
+  "cases": [
+    {
+      "id": "SVC-13-COMPLETED-RETENTION",
+      "status": "PASS",
+      "observed": "Completed wash retained; only unused services reversed"
+    },
+    {
+      "id": "SVC-14-PARTIAL-REVERSAL",
+      "status": "PASS",
+      "observed": {
+        "clock_fixture": "Local started_at backdated 20min; no clock bypass in product",
+        "amounts": {
+          "amount": 8500.0,
+          "retained": 3778.0,
+          "reversed": 4722.0
+        }
+      }
+    },
+    {
+      "id": "SVC-15-UUID-EXTENSION",
+      "status": "PASS",
+      "observed": {
+        "parking_increment": 3000.0,
+        "service_amount_unchanged": "8500.00",
+        "combined_new_total": 29500.0
+      }
+    },
+    {
+      "id": "SVC-16-EXPIRED-QUOTE",
+      "status": "PASS",
+      "observed": "Expired service quote cannot confirm parking; explicit local expiry fixture"
+    },
+    {
+      "id": "SVC-17-OLD-CLIENT",
+      "status": "PASS",
+      "observed": "Native parking-only confirmation/cancellation remains compatible, no service orders created"
+    },
+    {
+      "id": "SVC-18-NATIVE-CLOSURE-QR",
+      "status": "PASS",
+      "observed": "Check-out blocked during active service, then completes after interruption; revoked QR and idempotent closure preserved"
+    }
+  ]
+}

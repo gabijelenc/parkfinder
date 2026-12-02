@@ -1,6 +1,6 @@
 {
   "functional_base": "6b8e58e24dc7fbb26d56c4004d83da169d523857",
-  "build_id": "47283ea9c4388735",
+  "build_id": "dd504d6a30d5df8b",
   "origin": "https://icy-truth-4a11.gjelenc.workers.dev",
   "source_asset_hashes_identical": false,
   "public_hashes_verified": 53,
@@ -11,7 +11,15 @@
   "online_smoke": "PENDING_OWNER_GITHUB_BUILD",
   "regression_cause": "Previous release origin omitted final c in gjelenc; confirmed from owner URL and Wrangler deploy log",
   "source_assets_changed_since_functional_base": [
-    "index.html"
+    "addons-module/hosted-services.js",
+    "index.html",
+    "integrated-services.js",
+    "online-module.js",
+    "operator-panel/index.html",
+    "sprint2c-app.js",
+    "styles.css",
+    "supabase-client.js"
   ],
-  "map_browser_validation": "MAP_CHECKS.json"
+  "map_browser_validation": "MAP_CHECKS.json",
+  "integrated_services_results": "../integrated-services/TEST_MATRIX.csv"
 }

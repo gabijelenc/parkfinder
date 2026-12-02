@@ -1,0 +1,30 @@
+ID,STATUS,OBSERVED,EVIDENCE
+SVC-01-QUOTE,PASS,"{""parking"": 18000.0, ""services"": 15348, ""total"": 33348.0, ""items"": 2}",evidence/api-results.json
+SVC-02-CONSENT-ATOMIC,PASS,"""SERVICE_CONSENT_REQUIRED""",evidence/api-results.json
+SVC-03-COMPATIBILITY,PASS,"""Unknown services and ICE EV rejected""",evidence/api-results.json
+SVC-04-DUPLICATE-COMPONENTS,PASS,"""INCOMPATIBLE_SERVICES""",evidence/api-results.json
+SVC-05-CONFIRM-IDEMPOTENT,PASS,"{""orders"": 2, ""parking_payments"": 1}",evidence/api-results.json
+SVC-06-ISOLATION,PASS,"""Other driver/foreign operator denied""",evidence/api-results.json
+SVC-07-OPERATOR-VISIBILITY,PASS,"""Assigned operator sees both services; driver cannot operate""",evidence/api-results.json
+SVC-08-CANCEL-ACTIVE-ROLLBACK,PASS,"""Booking, payment and QR unchanged on rejection""",evidence/api-results.json
+SVC-09-CANCEL-REVERSAL-QR,PASS,"{""servicesTotal"": 15348.0, ""simulatedReversed"": 15346.0, ""retained"": 2.0}",evidence/api-results.json
+SVC-10-CONCURRENCY,PASS,"""One charger, two concurrent confirmations: one success and one rejection, no orphan confirmation""",evidence/api-results.json
+SVC-11-PRESERVATION,PASS,"""UUID function byte-identical; 4629 physical spaces; audit events present""",evidence/api-results.json
+SVC-12-RLS-WRITES,PASS,"""Direct order price/status mutation denied""",evidence/api-results.json
+SVC-13-COMPLETED-RETENTION,PASS,"""Completed wash retained; only unused services reversed""",evidence/regression-results.json
+SVC-14-PARTIAL-REVERSAL,PASS,"{""clock_fixture"": ""Local started_at backdated 20min; no clock bypass in product"", ""amounts"": {""amount"": 8500.0, ""retained"": 3778.0, ""reversed"": 4722.0}}",evidence/regression-results.json
+SVC-15-UUID-EXTENSION,PASS,"{""parking_increment"": 3000.0, ""service_amount_unchanged"": ""8500.00"", ""combined_new_total"": 29500.0}",evidence/regression-results.json
+SVC-16-EXPIRED-QUOTE,PASS,"""Expired service quote cannot confirm parking; explicit local expiry fixture""",evidence/regression-results.json
+SVC-17-OLD-CLIENT,PASS,"""Native parking-only confirmation/cancellation remains compatible, no service orders created""",evidence/regression-results.json
+SVC-18-NATIVE-CLOSURE-QR,PASS,"""Check-out blocked during active service, then completes after interruption; revoked QR and idempotent closure preserved""",evidence/regression-results.json
+SVC-UI-01-INLINE-CHOICES,PASS,"""Wash and EV choices inside native checkout, no detached module""",evidence/browser-results.json
+SVC-UI-02-QUOTE-CONSENT,PASS,"{""total_visible_before_confirmation"": ""Total de la reserva: ARS 33.348"", ""disabled_until_consent"": true}",evidence/browser-results.json
+SVC-UI-03-MOBILE,PASS,"""320/390 total accessible by scrolling; no horizontal document overflow""",evidence/browser-results.json
+SVC-UI-04-ONE-CONFIRMATION,PASS,"""One native confirmation; combined success and My Bookings breakdown""",evidence/browser-results.json
+SVC-UI-09-QR-BREAKDOWN,PASS,"""Native QR token dialog shows the same combined total and service breakdown""",evidence/browser-results.json
+SVC-UI-05-CROSS-USER-OPERATOR,PASS,"""Assigned operator sees native booking and both services in independent browser storage""",evidence/browser-results.json
+SVC-UI-06-CANCEL-GUARD,PASS,"""Driver cancellation rejected while operator service active; reservation confirmed""",evidence/browser-results.json
+SVC-UI-07-INTERRUPT-THEN-CANCEL,PASS,"""Operator interrupts simulated service, then native driver cancellation succeeds""",evidence/browser-results.json
+SVC-UI-10-CSV,PASS,"""Exported combined total equals parking plus services, with separate simulated reversal column""",evidence/browser-results.json
+SVC-UI-11-PROFILE,PASS,"""Personal summary renders with service financial components; no separate simulator link required""",evidence/browser-results.json
+SVC-UI-08-JAVASCRIPT,PASS,"""0 uncaught JS errors""",evidence/browser-results.json

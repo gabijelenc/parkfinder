@@ -1,5 +1,5 @@
 {
-  "build_id": "47283ea9c4388735",
+  "build_id": "dd504d6a30d5df8b",
   "browser_cases": [
     {
       "mode": "HOSTED",
@@ -18,10 +18,17 @@
   ],
   "CSP_exact_tile_host_and_origin_referrer": "PASS",
   "source_assets_changed_since_6b8e58e": [
-    "index.html"
+    "addons-module/hosted-services.js",
+    "index.html",
+    "integrated-services.js",
+    "online-module.js",
+    "operator-panel/index.html",
+    "sprint2c-app.js",
+    "styles.css",
+    "supabase-client.js"
   ],
   "other_functional_assets_preserved": true,
-  "public_hashes_verified": 53,
+  "public_hashes_verified": 54,
   "remote_DB_writes": false,
   "live_OSM_availability": "Not asserted by intercepted browser check",
   "online_smoke": "Pending actual Cloudflare deployment"

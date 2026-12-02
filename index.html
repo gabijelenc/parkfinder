@@ -35,6 +35,7 @@
 <script src="core-booking.js"></script>
 <script src="supabase-client.js"></script>
 <script src="online-module.js"></script>
+<script src="integrated-services.js"></script>
 <script src="sprint2c-app.js"></script>
 </head>
 <body>
@@ -4105,6 +4106,7 @@ function openSuccessModal(booking) {
 
       (booking.quote ? '<div class="booking-quote-summary">' + escapeHtml(t('success.quoteLockedNote', { base: lockedBase })) + '</div>' : '') +
 
+      (window.ParkFinderBookingServices ? window.ParkFinderBookingServices.breakdown(booking) : '') +
       '<div class="qr-box">' +
         qrSvg(booking.id) +
         '<div class="qr-caption">' + escapeHtml(t('success.qrCaption')) + '</div>' +
@@ -4285,6 +4287,7 @@ async function openBookingQr(booking) {
         '<div><span>' + escapeHtml(t('bookings.total')) + '</span><strong>' + formatArs(booking.cost) + '</strong></div>' +
       '</div>' +
       (window.ParkFinderAcademic ? window.ParkFinderAcademic.breakdownHtml(booking) : '') +
+      (window.ParkFinderBookingServices ? window.ParkFinderBookingServices.breakdown(booking) : '') +
       '<div class="modal-actions">' +
         '<button class="btn btn-ghost" type="button" data-close="qrModal">' + escapeHtml(t('common.close')) + '</button>' +
         '<button class="btn btn-primary" type="button" id="qrBackBtn">' + escapeHtml(t('bookings.back')) + '</button>' +

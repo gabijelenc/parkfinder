@@ -1,0 +1,80 @@
+{
+  "scope": "Genuine isolated GoTrue/PostgREST/PostgreSQL; synthetic only",
+  "cases": [
+    {
+      "id": "SVC-01-QUOTE",
+      "status": "PASS",
+      "observed": {
+        "parking": 18000.0,
+        "services": 15348,
+        "total": 33348.0,
+        "items": 2
+      }
+    },
+    {
+      "id": "SVC-02-CONSENT-ATOMIC",
+      "status": "PASS",
+      "observed": "SERVICE_CONSENT_REQUIRED"
+    },
+    {
+      "id": "SVC-03-COMPATIBILITY",
+      "status": "PASS",
+      "observed": "Unknown services and ICE EV rejected"
+    },
+    {
+      "id": "SVC-04-DUPLICATE-COMPONENTS",
+      "status": "PASS",
+      "observed": "INCOMPATIBLE_SERVICES"
+    },
+    {
+      "id": "SVC-05-CONFIRM-IDEMPOTENT",
+      "status": "PASS",
+      "observed": {
+        "orders": 2,
+        "parking_payments": 1
+      }
+    },
+    {
+      "id": "SVC-06-ISOLATION",
+      "status": "PASS",
+      "observed": "Other driver/foreign operator denied"
+    },
+    {
+      "id": "SVC-07-OPERATOR-VISIBILITY",
+      "status": "PASS",
+      "observed": "Assigned operator sees both services; driver cannot operate"
+    },
+    {
+      "id": "SVC-08-CANCEL-ACTIVE-ROLLBACK",
+      "status": "PASS",
+      "observed": "Booking, payment and QR unchanged on rejection"
+    },
+    {
+      "id": "SVC-09-CANCEL-REVERSAL-QR",
+      "status": "PASS",
+      "observed": {
+        "servicesTotal": 15348.0,
+        "simulatedReversed": 15346.0,
+        "retained": 2.0
+      }
+    },
+    {
+      "id": "SVC-10-CONCURRENCY",
+      "status": "PASS",
+      "observed": "One charger, two concurrent confirmations: one success and one rejection, no orphan confirmation"
+    },
+    {
+      "id": "SVC-11-PRESERVATION",
+      "status": "PASS",
+      "observed": "UUID function byte-identical; 4629 physical spaces; audit events present"
+    },
+    {
+      "id": "SVC-12-RLS-WRITES",
+      "status": "PASS",
+      "observed": "Direct order price/status mutation denied"
+    }
+  ],
+  "PASS": 12,
+  "native_extension_hash": "ba837301c5a74a6cb3ef8dd9fd71276d",
+  "cloud_tests": false
+}

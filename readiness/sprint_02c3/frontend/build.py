@@ -2,7 +2,7 @@
 import argparse,hashlib,json,shutil
 from pathlib import Path
 H=Path(__file__).resolve().parents[1];ROOT=H.parents[1]
-ROOT_ASSETS='index.html styles.css integration.css urban-minimal.css urban-minimal.js core-booking.js sprint2c-app.js supabase-client.js integration-preferences.js integration-bridge.js academic-session.js runtime-policy.js runtime-mode.js online-module.js online-module.css'.split()
+ROOT_ASSETS='index.html styles.css integration.css urban-minimal.css urban-minimal.js core-booking.js sprint2c-app.js supabase-client.js integration-preferences.js integration-bridge.js academic-session.js runtime-policy.js runtime-mode.js online-module.js online-module.css integrated-services.js'.split()
 def assets():
  paths=[ROOT/x for x in ROOT_ASSETS]
  for folder in ('addons-module','operator-panel','assets','vendor'):

@@ -1038,7 +1038,7 @@
 
         tabContent +
 
-        ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && window.ParkFinderRuntime.onlineServicesEnabled) ? '<a id="onlineServicesLink" class="btn btn-secondary" href="/addons-module/">' + (host.state.lang === 'en' ? 'EV and wash simulator' : 'Simulador EV y lavado') + '</a>' : '') +
+        ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && window.ParkFinderRuntime.onlineServicesEnabled) ? '<a id="onlineServicesLink" class="btn btn-secondary" href="/#results">' + (host.state.lang === 'en' ? 'Wash and EV: select them when booking' : 'Lavado y EV: elegilos al reservar') + '</a>' : '') +
         ((window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline) ? '<a id="onlineOperatorLink" class="btn btn-secondary" href="/operator-panel/">' + (host.state.lang === 'en' ? 'Operator panel' : 'Panel operador') + '</a>' : '') +
         '<div class="modal-actions">' +
           '<button class="btn btn-primary" type="button" data-close="profileModal">' + host.escapeHtml(host.t('common.done')) + '</button>' +
@@ -1255,14 +1255,24 @@
 
   function computeLocalOrServerAnalytics(bookings, serverAnalytics) {
     if (serverAnalytics && serverAnalytics.ok && serverAnalytics.summary) {
+      var serviceStats = (bookings || []).reduce(function(acc,b){
+        var active = ['confirmed','checked_in','completed'].indexOf(b.status)!==-1;
+        var demo = b.paymentMethod==='demo_simulated';
+        if(active) acc.booked += Number(b.servicesTotal || 0);
+        if(active && demo) acc.paid += Number(b.servicesTotal || 0)-Number(b.servicesReversed || 0);
+        if(demo) acc.reversed += Number(b.servicesReversed || 0);
+        if(!active && demo) acc.retained += Number(b.servicesRetained || 0);
+        if(active && b.paymentMethod==='pay_at_garage') acc.pending += (b.services || []).reduce(function(n,i){return n+(i.status==='cancelled'?0:i.status==='interrupted'?Number(i.retainedAmount||0):Number(i.amount||0));},0);
+        return acc;
+      },{booked:0,paid:0,reversed:0,retained:0,pending:0});
       return {
-        bookedEstimatedArs: Number(serverAnalytics.summary.bookedEstimatedArs || 0),
-        amountPendingArs: Number(serverAnalytics.summary.amountPendingArs || 0),
+        bookedEstimatedArs: Number(serverAnalytics.summary.bookedEstimatedArs || 0)+serviceStats.booked,
+        amountPendingArs: Number(serverAnalytics.summary.amountPendingArs || 0)+serviceStats.pending,
         // Old analytics cannot distinguish cancelled approved demo payments or partial reversals.
-        simulatedPaidArs: serverAnalytics.summary.simulatedReversedArs == null ? null : Number(serverAnalytics.summary.simulatedPaidArs || 0),
+        simulatedPaidArs: serverAnalytics.summary.simulatedReversedArs == null ? null : Number(serverAnalytics.summary.simulatedPaidArs || 0)+serviceStats.paid,
         externallyApprovedArs: Number(serverAnalytics.summary.externallyApprovedArs || 0),
-        refundedArs: serverAnalytics.summary.simulatedReversedArs == null ? null : Number(serverAnalytics.summary.simulatedReversedArs),
-        simulatedRetainedArs: serverAnalytics.summary.simulatedRetainedArs == null ? null : Number(serverAnalytics.summary.simulatedRetainedArs),
+        refundedArs: serverAnalytics.summary.simulatedReversedArs == null ? null : Number(serverAnalytics.summary.simulatedReversedArs)+serviceStats.reversed,
+        simulatedRetainedArs: serverAnalytics.summary.simulatedRetainedArs == null ? null : Number(serverAnalytics.summary.simulatedRetainedArs)+serviceStats.retained,
         unreconciledDemoCancelledArs: serverAnalytics.summary.unreconciledDemoCancelledArs == null ? null : Number(serverAnalytics.summary.unreconciledDemoCancelledArs),
         activeOrConfirmedCount: Number(serverAnalytics.summary.activeOrConfirmedCount || 0),
         bookedEstimatedHours: Number(serverAnalytics.summary.bookedEstimatedHours || 0),
@@ -1480,6 +1490,7 @@
         max: res.maxHeightM ? Number(res.maxHeightM).toFixed(2) : Core().MAX_DURATION_HOURS
       });
     }
+    if (window.ParkFinderBookingServices && /SERVICE|EV_VEHICLE/.test(code + ' ' + (res.message || ''))) return window.ParkFinderBookingServices.error(res.message || code);
     return res.message || code;
   }
 
@@ -1591,6 +1602,7 @@
         '</div>' +
 
         vehHtml +
+        (window.ParkFinderBookingServices ? '<section id="integratedServices" class="qa-panel"></section>' : '') +
         payHtml +
 
         '<div class="modal-notes">' +
@@ -1686,13 +1698,14 @@
       });
     }
 
+    if (window.ParkFinderBookingServices) window.ParkFinderBookingServices.mount(container, hold, garage);
     var confirmBtn = host.q('#reserveConfirmBtn', container);
     if (confirmBtn) {
       confirmBtn.addEventListener('click', async function () {
         if (!host.state.activeHold) return;
         confirmBtn.disabled = true;
         confirmBtn.textContent = ts('checkout.confirming');
-        var res = await Sb().confirmBookingDemo(host.state.activeHold.id, host.state.checkoutPaymentMethod);
+        var res = window.ParkFinderBookingServices ? await window.ParkFinderBookingServices.confirm(host.state.activeHold, host.state.checkoutPaymentMethod) : await Sb().confirmBookingDemo(host.state.activeHold.id, host.state.checkoutPaymentMethod);
         if (!res.ok) {
           if (res.code === 'HOLD_EXPIRED') {
             stopHoldCountdown();
@@ -1708,8 +1721,8 @@
         }
         stopHoldCountdown();
         host.state.activeHold = null;
-        var mapped = Sb().mapServerBookingToUi(res.booking, Core());
         await refreshServerBookings();
+        var mapped = host.getBookings().find(function(b){return b.uuid===res.booking.id;}) || Sb().mapServerBookingToUi(res.booking, Core());
         await refreshCatalogFromServer();
         host.closeModal('reserveModal');
         host.openSuccessModal(mapped);
@@ -1844,6 +1857,7 @@
             '</div>' +
             quoteLine +
             (window.ParkFinderAcademic ? window.ParkFinderAcademic.breakdownHtml(b) : '') +
+            (window.ParkFinderBookingServices ? window.ParkFinderBookingServices.breakdown(b) : '') +
             awaitingNote +
             (demoCancellationNote(b) ? '<div class="muted small">' + host.escapeHtml(demoCancellationNote(b)) + '</div>' : '') +
             eventsHtml +
@@ -2124,7 +2138,7 @@
         (p && p.ok
           ? '<div class="extend-preview-box">' +
               '<div style="display:flex;justify-content:space-between"><span>' + host.escapeHtml(ts('extend.incrementalLabel')) + '</span><strong id="extendIncAmount">+' + host.formatArs(p.incrementalAmount) + '</strong></div>' +
-              '<div style="display:flex;justify-content:space-between"><span>' + host.escapeHtml(ts('extend.newTotalLabel')) + '</span><strong id="extendNewTotal">' + host.formatArs(p.newTotalAmount) + '</strong></div>' +
+              '<div style="display:flex;justify-content:space-between"><span>' + host.escapeHtml(ts('extend.newTotalLabel')) + '</span><strong id="extendNewTotal">' + host.formatArs(Number(p.newTotalAmount) + (b.servicesTotal || 0)) + '</strong></div>' +
               '<div class="muted small">' + host.escapeHtml(ts('extend.preservedNote')) + '</div>' +
               (p.quoteExpiresAt ? '<div class="muted small">' + host.escapeHtml((host.state.lang === 'en' ? 'Server quote valid until ' : 'Cotización válida hasta ') + new Date(p.quoteExpiresAt).toLocaleTimeString()) + '</div>' : '') +
             '</div>'

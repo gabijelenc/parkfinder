@@ -1,0 +1,19 @@
+{
+  "local_validation": {
+    "native_API_PASS": 18,
+    "browser_PASS": 11,
+    "total_final_cases_PASS": 29
+  },
+  "remote_migration": "NOT_EXECUTED \u2014 automatic approval review rejected pending explicit authorization for this exact DDL/catalog change",
+  "remote_readback": {
+    "new_service_orders_table_absent": true,
+    "facilities": 71,
+    "physical_spaces": 4629
+  },
+  "GitHub_push": "WITHHELD \u2014 connected Cloudflare build must not deploy frontend before backend migration",
+  "production_smoke": "NOT_RUN",
+  "stable_Worker": "UNCHANGED",
+  "Mercado_Pago": "DISABLED",
+  "EV": "SIMULATED",
+  "C22": "DEFERRED \u2014 accepted academic residual risk"
+}

@@ -39,8 +39,11 @@ assert 'img-src \'self\' data: blob: https://tile.openstreetmap.org;' in manifes
 assert 'Referrer-Policy: strict-origin-when-cross-origin' in (pub/'_headers').read_text()
 assert 'img-src *' not in manifest['CSP']
 import subprocess
-changed=[n for n,h in manifest['source_assets'].items() if hashlib.sha256(subprocess.check_output(['git','-C',str(R),'show','6b8e58e:'+n])).hexdigest()!=h]
-assert changed==['index.html'],changed
+changed=[]
+for n,h in manifest['source_assets'].items():
+ previous=subprocess.run(['git','-C',str(R),'show','6b8e58e:'+n],capture_output=True)
+ if previous.returncode or hashlib.sha256(previous.stdout).hexdigest()!=h:changed.append(n)
+assert set(changed)=={'index.html','styles.css','sprint2c-app.js','supabase-client.js','online-module.js','operator-panel/index.html','addons-module/hosted-services.js','integrated-services.js'},changed
 hs=json.loads((pub/'PUBLIC_ASSETS_SHA256.json').read_text());assert all(hashlib.sha256((pub/n).read_bytes()).hexdigest()==h for n,h in hs.items())
 result={'build_id':manifest['build_id'],'browser_cases':results,'CSP_exact_tile_host_and_origin_referrer':'PASS','source_assets_changed_since_6b8e58e':changed,'other_functional_assets_preserved':True,'public_hashes_verified':len(hs),'remote_DB_writes':False,'live_OSM_availability':'Not asserted by intercepted browser check','online_smoke':'Pending actual Cloudflare deployment'}
 (D/'MAP_CHECKS.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

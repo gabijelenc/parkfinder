@@ -4401,3 +4401,11 @@ body:has(#toast.show) .modal.show {
   .modal:has(.action-dialog) { padding-inline: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   .action-dialog .modal-actions { gap: 6px; }
 }
+
+/* Native reservation optional services: scroll with checkout content. */
+#integratedServices { margin: 12px 0; overflow-wrap: anywhere; }
+#integratedServices select { width: 100%; max-width: 100%; box-sizing: border-box; }
+#bookingServiceQuote { display: grid; gap: 6px; margin: 12px 0; }
+.booking-service-summary { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
+.booking-service-badge { font-size: 12px; margin: 6px 0; }
+#bookingEvProfileField[hidden] { display: none; }
