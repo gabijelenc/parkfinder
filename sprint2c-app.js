@@ -12,7 +12,7 @@
   var S2C_I18N = {
     es: {
       mode: {
-        supabase: 'En línea · Cuenta sincronizada',
+        supabase: 'En línea',
         offline: 'Demo Offline · Solo local',
         pending: 'Servicio en preparación',
         retrying: 'Conectando…',
@@ -177,7 +177,7 @@
     },
     en: {
       mode: {
-        supabase: 'Online · Account synced',
+        supabase: 'Online',
         offline: 'Offline Demo · Local only',
         pending: 'Service being prepared',
         retrying: 'Connecting…',

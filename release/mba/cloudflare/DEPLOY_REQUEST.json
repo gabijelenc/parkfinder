@@ -4,7 +4,7 @@
   "functional_candidate": "6b8e58e24dc7fbb26d56c4004d83da169d523857",
   "target_worker": "icy-truth-4a11",
   "target_origin": "https://icy-truth-4a11.gjelenc.workers.dev",
-  "expected_build_id": "8dd949988676b6fd",
+  "expected_build_id": "e140d7848695cb2f",
   "root_directory": "release/mba/cloudflare",
   "production_branch": "release/mba-academic-final",
   "functional_changes": "UI filters and copy only; native booking/payment/service contracts unchanged from d806736",
