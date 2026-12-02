@@ -1,13 +1,13 @@
 {
-  "purpose": "Correct exact academic Worker hostname using owner URL and successful Cloudflare log",
+  "purpose": "Restore hosted OpenStreetMap street tiles with attribution, exact CSP and browser origin referrer; keep synthetic lab offline",
   "configuration_commit": "67e432a676d04b07395f08c689727eb41b0566af",
   "functional_candidate": "6b8e58e24dc7fbb26d56c4004d83da169d523857",
   "target_worker": "icy-truth-4a11",
   "target_origin": "https://icy-truth-4a11.gjelenc.workers.dev",
-  "expected_build_id": "2e70c507f1ee0aa9",
+  "expected_build_id": "47283ea9c4388735",
   "root_directory": "release/mba/cloudflare",
   "production_branch": "release/mba-academic-final",
-  "functional_changes": false,
+  "functional_changes": "Map background restoration only; booking/Auth/operator/service domains unchanged",
   "stable_worker_modified": false,
   "deployment_result": "PENDING_CLOUDFLARE",
   "online_smoke": "NOT_VERIFIED"

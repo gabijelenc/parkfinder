@@ -2866,12 +2866,28 @@ function renderMap(recenter) {
     state.map = L.map(mapEl, { zoomControl: false, scrollWheelZoom: true })
       .setView(state.destCoords || [-34.6037, -58.3816], 13);
     L.control.zoom({ position: 'topright' }).addTo(state.map);
-    L.GridLayer.prototype.createTile = function () {
-      var tile = document.createElement('div');
-      tile.className = 'academic-map-tile';
-      return tile;
-    };
-    new L.GridLayer().addTo(state.map);
+    const hostedMap = window.ParkFinderRuntime && window.ParkFinderRuntime.valid &&
+      window.ParkFinderRuntime.isOnline && window.ParkFinderRuntime.deployment === 'HOSTED';
+    const mapNotice = q('.academic-map-notice');
+    if (mapNotice) mapNotice.hidden = !!hostedMap;
+    if (hostedMap) {
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+        referrerPolicy: 'strict-origin-when-cross-origin',
+        updateWhenIdle: true,
+        keepBuffer: 1
+      }).addTo(state.map);
+    } else {
+      const SchematicLayer = L.GridLayer.extend({
+        createTile: function () {
+          var tile = document.createElement('div');
+          tile.className = 'academic-map-tile';
+          return tile;
+        }
+      });
+      new SchematicLayer().addTo(state.map);
+    }
     state.layerGroup = L.layerGroup().addTo(state.map);
   }
   if (!state.layerGroup) {
