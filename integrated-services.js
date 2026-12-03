@@ -32,7 +32,7 @@ async function mount(container,hold,garage,vehicle){
    return '<label class="svc-picker">'+title+'<select id="'+id+'"><option value="">'+none+'</option>'+
      choices.map(o=>'<option value="'+esc(o.code)+'"'+(s.codes.includes(o.code)?' selected':'')+'>'+esc(label(o))+'</option>').join('')+'</select></label>';
  }
- slot.innerHTML='<h4>'+tr('Servicios opcionales','Optional services')+'</h4><small>'+tr('Simulados · Podés reservar solo estacionamiento.','Simulated · You can book parking only.')+'</small>'+
+ slot.innerHTML='<h4>'+tr('Servicios opcionales','Optional services')+'</h4>'+
    '<div class="svc-options">'+picker('bookingWash',tr('Lavado y limpieza','Wash and cleaning'),washes,tr('Sin lavado','No wash'),o=>o.label+' · '+money(Math.round(o.amount*o.meta.vehiclePriceFactors[type]))+' · '+o.duration+' min')+
    picker('bookingEv',tr('Carga eléctrica','EV charging'),chargers,tr('Sin carga','No charging'),o=>o.meta.connectorType.toUpperCase()+' · '+o.meta.nominalKw+' kW')+'</div>'+
    (offers.some(o=>o.code.startsWith('ev:'))&&!chargers.length?'<small>'+tr('Sin cargadores compatibles para este vehículo.','No compatible chargers for this vehicle.')+'</small>':'')+
@@ -62,7 +62,7 @@ async function mount(container,hold,garage,vehicle){
     line(i.label+(i.estimatedKwh!=null?' · ~'+i.estimatedKwh+' kWh':''),money(i.amount))).join('')+
     '<div class="svc-line svc-total" id="bookingGrandTotal"><span>'+tr('Total de la reserva','Booking total')+'</span><strong>'+money(r.grandTotal)+'</strong></div>';
   setTimeout(()=>{if(ticket===s.ticket && slot.isConnected && s.quote===r){retry.hidden=false;toggle();}},Math.max(0,Date.parse(r.expiresAt)-Date.now()+20));
-  slot.querySelector('#bookingServiceConsents').innerHTML=(r.requiresAccessConsent?'<label class="payment-option"><input id="serviceConsentAccess" type="checkbox">'+tr('Autorizo el acceso al interior del vehículo para el servicio simulado.','I consent to interior access for the simulated service.')+'</label>':'')+(r.requiresMovementConsent?'<label class="payment-option"><input id="serviceConsentMovement" type="checkbox">'+tr('Autorizo el movimiento del vehículo al sector de lavado o carga para la simulación.','I consent to moving the vehicle to the wash or charging area for the simulation.')+'</label>':'');
+  slot.querySelector('#bookingServiceConsents').innerHTML=(r.requiresAccessConsent?'<label class="svc-consent"><input id="serviceConsentAccess" type="checkbox">'+tr('Autorizo el acceso al interior del vehículo para este servicio.','I consent to interior access for this service.')+'</label>':'')+(r.requiresMovementConsent?'<label class="svc-consent"><input id="serviceConsentMovement" type="checkbox">'+tr('Autorizo que trasladen mi vehículo al sector de lavado o carga.','I authorize moving my vehicle to the wash or charging area.')+'</label>':'');
   slot.querySelector('#serviceConsentAccess')?.addEventListener('change',e=>{s.access=e.target.checked;toggle();});slot.querySelector('#serviceConsentMovement')?.addEventListener('change',e=>{s.movement=e.target.checked;toggle();});toggle();
  }
  ev?.addEventListener('change',updateProfiles);

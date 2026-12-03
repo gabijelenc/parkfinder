@@ -1619,7 +1619,7 @@
         '</div>' +
 
         vehHtml +
-        (window.ParkFinderBookingServices ? '<section id="integratedServices" class="qa-panel"></section>' : '') +
+        (window.ParkFinderBookingServices ? '<section id="integratedServices"></section>' : '') +
         payHtml +
 
         '<div class="modal-notes">' +

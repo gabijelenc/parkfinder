@@ -4430,10 +4430,17 @@ body:has(#toast.show) .modal.show {
 
 #advancedFiltersModal .filter-chips { flex-wrap: wrap; overflow: visible; min-width: 0; }
 
-#integratedServices .svc-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
-#integratedServices .svc-picker{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid var(--border);border-radius:10px}
-#integratedServices [hidden]{display:none!important}
-#integratedServices .svc-line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:3px 0}
-#integratedServices .svc-line strong{white-space:nowrap}
-#integratedServices .svc-total{border-top:1px solid var(--border);margin-top:6px;padding-top:8px;font-weight:700}
-#integratedServices .svc-total strong{font-size:1.2em;color:var(--text)}
+#integratedServices { display:grid; gap:14px; padding:16px 0; border-block:1px solid var(--border); }
+#integratedServices h4 { margin:0; font-size:1.05rem; }
+#integratedServices .svc-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:12px; }
+#integratedServices .svc-options:empty, #bookingServiceConsents:empty, #integratedServices [hidden] { display:none!important; }
+#integratedServices .svc-picker { display:grid; gap:6px; min-width:0; font-size:.875rem; font-weight:600; }
+#integratedServices select { min-height:44px; padding:8px 10px; font:inherit; font-weight:400; background-color:var(--surface); color:var(--ink); border:1px solid var(--border-strong); border-radius:8px; }
+[data-theme="dark"] #integratedServices select { color-scheme:dark; }
+#integratedServices #bookingServiceQuote { margin:0; padding:12px 14px; border-radius:10px; background:var(--surface-subtle,var(--bg)); }
+#integratedServices .svc-line { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+#integratedServices .svc-line strong { white-space:nowrap; font-variant-numeric:tabular-nums; }
+#integratedServices .svc-total { border-top:1px solid var(--border); margin-top:3px; padding-top:8px; font-weight:700; }
+#integratedServices .svc-total strong { font-size:1.2em; color:var(--accent-text); }
+#integratedServices .svc-consent { display:flex; align-items:flex-start; gap:10px; padding:6px 0; line-height:1.45; cursor:pointer; }
+#integratedServices .svc-consent input { flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--accent-text); }
