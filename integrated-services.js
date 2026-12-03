@@ -9,22 +9,63 @@ async function catalog(){if(!catalogPromise)catalogPromise=rpc('pf_services_cata
 const messages={SERVICE_RESOURCE_FULL:['No quedan turnos para ese servicio. Elegí otro o continuá sin servicios.','No service slots remain. Choose another service or continue without services.'],SERVICE_DURATION_EXCEEDS_STAY:['La estadía no alcanza para los servicios elegidos.','The stay is too short for the selected services.'],EV_VEHICLE_INCOMPATIBLE:['El perfil eléctrico, conector o altura no es compatible con el vehículo y cargador elegidos.','The EV profile, connector or height is incompatible with the vehicle and charger.'],SERVICE_CONSENT_REQUIRED:['Aceptá los consentimientos requeridos.','Accept the required consents.'],SERVICE_QUOTE_EXPIRED:['La cotización de servicios venció. Volvé a cotizar.','The service quote expired. Request it again.'],ACTIVE_SERVICE_IN_PROGRESS:['Hay un lavado o carga EV en curso. El operador debe finalizarlo o interrumpirlo antes de cancelar o cerrar la reserva.','A wash or EV session is in progress. The operator must finish or interrupt it before cancellation or checkout.']};
 function error(code){for(const [key,labels] of Object.entries(messages))if(String(code).includes(key))return en()?labels[1]:labels[0];return tr('No se pudo completar la operación. Revisá la selección y reintentá.','Could not complete the operation. Check the selection and try again.');}
 function breakdown(b){if(!b?.services?.length)return '';return '<section class="booking-service-summary"><strong>'+tr('Servicios de esta reserva · simulados','Services on this booking · simulated')+'</strong>'+b.services.map(i=>'<div>'+esc(i.label)+' · '+esc(statusLabel(i.status||'reserved'))+' · '+money(i.amount)+(i.estimatedKwh!=null?' · ~'+esc(i.estimatedKwh)+' kWh':'')+'</div>').join('')+'<div>'+tr('Estacionamiento: ','Parking: ')+money(b.parkingAmount??b.totalAmount)+' · '+tr('Servicios: ','Services: ')+money(b.servicesTotal)+'</div>'+(b.servicesReversed?'<div>'+tr('Reversión simulada de servicios: ','Simulated service reversal: ')+money(b.servicesReversed)+'</div>':'')+'<small>'+tr('Sin cobros reales. La extensión modifica solo el estacionamiento; no amplía los servicios.','No real charges. Extensions change parking only and do not extend services.')+'</small></section>';}
-async function mount(container,hold,garage){
+async function mount(container,hold,garage,vehicle){
  const slot=container.querySelector('#integratedServices');if(!slot)return;if(!hold){slot.textContent=tr('Elegí un vehículo para consultar servicios.','Choose a vehicle to view services.');return;}
- let s=sessions.get(hold.id);if(!s){s={codes:[],profile:'ev_compact',access:false,movement:false,quote:null,ticket:0};sessions.set(hold.id,s);}const btn=container.querySelector('#reserveConfirmBtn');if(btn)btn.disabled=true;
+ let s=sessions.get(hold.id);if(!s){s={codes:[],profile:'',access:false,movement:false,quote:null,ticket:0};sessions.set(hold.id,s);}const btn=container.querySelector('#reserveConfirmBtn');if(btn)btn.disabled=true;
  slot.textContent=tr('Consultando lavado y carga EV…','Loading wash and EV services…');
  let cat;try{cat=await catalog();}catch(_){slot.textContent=error('SERVICES_UNAVAILABLE');return;}if(!slot.isConnected)return;
- const offers=cat.offers.filter(o=>o.facility_id===hold.facilityId),washes=offers.filter(o=>!o.code.startsWith('ev:')),chargers=offers.filter(o=>o.code.startsWith('ev:'));
- slot.innerHTML='<h4>'+tr('Sumá lavado o carga EV a tu reserva','Add wash or EV charging to your booking')+'</h4><p class="small">'+tr('Servicios simulados para esta demostración. Revisá el detalle y el total antes de confirmar.','Simulated services for this demo. Review the details and total before confirming.')+'</p>'+(offers.length?'<div class="form-grid-2"><label class="form-field">'+tr('Lavado / limpieza','Wash / cleaning')+'<select id="bookingWash"><option value="">'+tr('Sin lavado','No wash')+'</option>'+washes.map(o=>'<option value="'+esc(o.code)+'"'+(s.codes.includes(o.code)?' selected':'')+'>'+esc(o.label)+' · '+money(o.amount)+' '+tr('base','base')+'</option>').join('')+'</select></label><label class="form-field">'+tr('Carga EV','EV charging')+'<select id="bookingEv"><option value="">'+tr('Sin carga EV','No EV charging')+'</option>'+chargers.map(o=>'<option value="'+esc(o.code)+'"'+(s.codes.includes(o.code)?' selected':'')+'>'+esc(o.label)+'</option>').join('')+'</select></label></div><label class="form-field" id="bookingEvProfileField" hidden>'+tr('Si elegís EV, declarás un perfil eléctrico compatible','For EV, declare a compatible electric vehicle profile')+'<select id="bookingEvProfile">'+Object.entries(cat.profiles).filter(([,p])=>['bev','phev'].includes(p.powertrain)).map(([key,p])=>'<option value="'+esc(key)+'"'+(key===s.profile?' selected':'')+'>'+esc(p.powertrain.toUpperCase()+' · '+p.vehicleType+' · '+p.connectorType+' · '+p.batteryKwh+' kWh')+'</option>').join('')+'</select></label>':'<p>'+tr('Esta cochera no ofrece lavado ni EV. Podés confirmar solo el estacionamiento.','This garage does not offer wash or EV. You can book parking only.')+'</p>')+'<div id="bookingServiceQuote" role="status" aria-live="polite"></div><div id="bookingServiceConsents"></div><button class="btn btn-secondary btn-sm" type="button" id="serviceRequote">'+tr('Actualizar cotización','Refresh quote')+'</button>';
+ const offers=cat.offers.filter(o=>o.facility_id===hold.facilityId);
+ const type=vehicle?.vehicle_type || hold.vehicleSnapshot?.vehicle_type;
+ const height=vehicle?.height_m ?? hold.vehicleSnapshot?.height_m;
+ function compatibleProfiles(charger){
+   const m=charger.meta;
+   if(!m.supportedVehicleTypes.includes(type) || (height!=null && Number(height)>m.maxHeightM)) return [];
+   return Object.entries(cat.profiles).filter(([,p])=>
+     p.vehicleType===type && ['bev','phev'].includes(p.powertrain) &&
+     (p.connectorType===m.connectorType || (p.connectorType==='ccs2' && m.connectorType==='type2')) &&
+     (m.currentType==='DC'?p.maxDcKw:p.maxAcKw)>0);
+ }
+ const washes=offers.filter(o=>!o.code.startsWith('ev:') && o.meta.supportedVehicles.includes(type));
+ const chargers=offers.filter(o=>o.code.startsWith('ev:') && compatibleProfiles(o).length);
+ function picker(id,title,choices,none,label){
+   if(!choices.length)return '';
+   return '<label class="svc-picker">'+title+'<select id="'+id+'"><option value="">'+none+'</option>'+
+     choices.map(o=>'<option value="'+esc(o.code)+'"'+(s.codes.includes(o.code)?' selected':'')+'>'+esc(label(o))+'</option>').join('')+'</select></label>';
+ }
+ slot.innerHTML='<h4>'+tr('Servicios opcionales','Optional services')+'</h4><small>'+tr('Simulados · Podés reservar solo estacionamiento.','Simulated · You can book parking only.')+'</small>'+
+   '<div class="svc-options">'+picker('bookingWash',tr('Lavado y limpieza','Wash and cleaning'),washes,tr('Sin lavado','No wash'),o=>o.label+' · '+money(Math.round(o.amount*o.meta.vehiclePriceFactors[type]))+' · '+o.duration+' min')+
+   picker('bookingEv',tr('Carga eléctrica','EV charging'),chargers,tr('Sin carga','No charging'),o=>o.meta.connectorType.toUpperCase()+' · '+o.meta.nominalKw+' kW')+'</div>'+
+   (offers.some(o=>o.code.startsWith('ev:'))&&!chargers.length?'<small>'+tr('Sin cargadores compatibles para este vehículo.','No compatible chargers for this vehicle.')+'</small>':'')+
+   '<label class="svc-picker" id="bookingEvProfileField" hidden>'+tr('Perfil de tu vehículo eléctrico','Your electric vehicle profile')+'<select id="bookingEvProfile"></select></label>'+
+   '<div id="bookingServiceQuote" role="status" aria-live="polite"></div><div id="bookingServiceConsents"></div>'+
+   '<button class="btn btn-secondary btn-sm" type="button" id="serviceRequote" hidden>'+tr('Volver a cotizar','Refresh quote')+'</button>';
+ const ev=slot.querySelector('#bookingEv'), profile=slot.querySelector('#bookingEvProfile'), retry=slot.querySelector('#serviceRequote');
+ function updateProfiles(){
+   const charger=chargers.find(o=>o.code===ev?.value);
+   profile.parentElement.hidden=!charger;
+   const profiles=charger?compatibleProfiles(charger):[];
+   profile.innerHTML='<option value="">'+tr('Elegí tu perfil','Choose your profile')+'</option>'+profiles.map(([key,p])=>
+     '<option value="'+esc(key)+'">'+esc((p.powertrain==='bev'?tr('Eléctrico','Electric'):tr('Híbrido enchufable','Plug-in hybrid'))+' · '+p.connectorType.toUpperCase()+' · '+p.batteryKwh+' kWh')+'</option>').join('');
+   profile.value=profiles.some(([key])=>key===s.profile)?s.profile:'';
+ }
+ updateProfiles();
  function ready(){return !!s.quote?.ok&&(!s.quote.requiresAccessConsent||s.access)&&(!s.quote.requiresMovementConsent||s.movement)&&Date.parse(hold.holdExpiresAt)>Date.now()&&Date.parse(s.quote.expiresAt)>Date.now();}
  function toggle(){if(btn&&btn.isConnected)btn.disabled=!ready();}
- async function quote(){const ticket=++s.ticket;s.quote=null;if(btn)btn.disabled=true;const status=slot.querySelector('#bookingServiceQuote');status.textContent=tr('Cotizando…','Quoting…');s.codes=[slot.querySelector('#bookingWash')?.value,slot.querySelector('#bookingEv')?.value].filter(Boolean);s.profile=slot.querySelector('#bookingEvProfile')?.value||s.profile;const profileField=slot.querySelector('#bookingEvProfileField');if(profileField)profileField.hidden=!slot.querySelector('#bookingEv')?.value;s.access=false;s.movement=false;
+ async function quote(){const ticket=++s.ticket;s.quote=null;if(btn)btn.disabled=true;const status=slot.querySelector('#bookingServiceQuote');status.textContent=tr('Cotizando…','Quoting…');s.codes=[slot.querySelector('#bookingWash')?.value,slot.querySelector('#bookingEv')?.value].filter(Boolean);s.profile=profile.value;s.access=false;s.movement=false;
+  retry.hidden=true;
+  slot.querySelector('#bookingServiceConsents').replaceChildren();
+  if(ev?.value && !s.profile){status.textContent=tr('Elegí el perfil que corresponde a tu vehículo para ver el precio de la carga.','Choose the profile matching your vehicle to see the charging price.');return;}
   const r=await rpc('pf_quote_booking_services',{p_booking_id:hold.id,p_codes:s.codes,p_ev_profile:s.profile});if(ticket!==s.ticket||!slot.isConnected)return;s.quote=r;
-  if(!r?.ok){status.textContent=error(r?.code);slot.querySelector('#bookingServiceConsents').replaceChildren();toggle();return;}
-  status.innerHTML='<div>'+tr('Estacionamiento','Parking')+': '+money(r.parkingTotal)+'</div>'+r.items.map(i=>'<div>'+esc(i.label)+': '+money(i.amount)+(i.estimatedKwh!=null?' · ~'+esc(i.estimatedKwh)+' kWh':'')+'</div>').join('')+'<strong id="bookingGrandTotal">'+tr('Total de la reserva','Booking total')+': '+money(r.grandTotal)+'</strong><p class="small">'+tr('Carga EV simulada: energía e importe estimados para el perfil elegido. El horario debe estar dentro de tu estadía.','Simulated EV charging: energy and cost estimated for the chosen profile. The service must fit within your stay.')+'</p>';
+  if(!r?.ok){retry.hidden=false;status.textContent=error(r?.code);slot.querySelector('#bookingServiceConsents').replaceChildren();toggle();return;}
+  const line=(label,value)=>'<div class="svc-line"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+  status.innerHTML=line(tr('Estacionamiento','Parking'),money(r.parkingTotal))+r.items.map(i=>
+    line(i.label+(i.estimatedKwh!=null?' · ~'+i.estimatedKwh+' kWh':''),money(i.amount))).join('')+
+    '<div class="svc-line svc-total" id="bookingGrandTotal"><span>'+tr('Total de la reserva','Booking total')+'</span><strong>'+money(r.grandTotal)+'</strong></div>';
+  setTimeout(()=>{if(ticket===s.ticket && slot.isConnected && s.quote===r){retry.hidden=false;toggle();}},Math.max(0,Date.parse(r.expiresAt)-Date.now()+20));
   slot.querySelector('#bookingServiceConsents').innerHTML=(r.requiresAccessConsent?'<label class="payment-option"><input id="serviceConsentAccess" type="checkbox">'+tr('Autorizo el acceso al interior del vehículo para el servicio simulado.','I consent to interior access for the simulated service.')+'</label>':'')+(r.requiresMovementConsent?'<label class="payment-option"><input id="serviceConsentMovement" type="checkbox">'+tr('Autorizo el movimiento del vehículo al sector de lavado o carga para la simulación.','I consent to moving the vehicle to the wash or charging area for the simulation.')+'</label>':'');
   slot.querySelector('#serviceConsentAccess')?.addEventListener('change',e=>{s.access=e.target.checked;toggle();});slot.querySelector('#serviceConsentMovement')?.addEventListener('change',e=>{s.movement=e.target.checked;toggle();});toggle();
  }
+ ev?.addEventListener('change',updateProfiles);
  for(const id of ['bookingWash','bookingEv','bookingEvProfile'])slot.querySelector('#'+id)?.addEventListener('change',quote);slot.querySelector('#serviceRequote').onclick=quote;await quote();
 }
 async function confirm(hold,method){const s=sessions.get(hold.id);if(!s?.quote?.ok)return {ok:false,code:'SERVICE_QUOTE_REQUIRED'};if(Date.parse(s.quote.expiresAt)<=Date.now())return {ok:false,code:'SERVICE_QUOTE_EXPIRED'};return rpc('pf_confirm_booking_with_services',{p_booking_id:hold.id,p_quote_id:s.quote.quoteId,p_payment_method:method,p_consent_access:s.access,p_consent_movement:s.movement});}

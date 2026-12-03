@@ -1715,7 +1715,7 @@
       });
     }
 
-    if (window.ParkFinderBookingServices) window.ParkFinderBookingServices.mount(container, hold, garage);
+    if (window.ParkFinderBookingServices) window.ParkFinderBookingServices.mount(container, hold, garage, pickBestVehicleForCheckout());
     var confirmBtn = host.q('#reserveConfirmBtn', container);
     if (confirmBtn) {
       confirmBtn.addEventListener('click', async function () {
