@@ -3548,7 +3548,13 @@ function renderCompareModal() {
     '</tr>';
   }
 
-  const amenityRows = Core.AMENITY_KEYS.map(function (key) {
+  const services = window.ParkFinderBookingServices;
+  const english = state.lang === 'en';
+  const serviceRows = services ? [
+    ['wash', english ? 'Wash and cleaning' : 'Lavado y limpieza'],
+    ['ev', english ? 'EV chargers' : 'Cargadores EV']
+  ].map(([kind,label]) => row(label, it => '<span data-compare-service="'+kind+'" data-facility="'+escapeHtml(it.garage.uuid)+'">…</span>')).join('') : '';
+  const amenityRows = Core.AMENITY_KEYS.filter(key => !services || key !== 'evCharging').map(function (key) {
     return row(t('amenity.' + key), function (it) {
       const st = it.amenities[key];
       const cls = st === 'yes' ? 'badge-func' : (st === 'no' ? 'badge-danger' : 'badge-simulado');
@@ -3584,6 +3590,7 @@ function renderCompareModal() {
             row(t('compare.rowPrice'), function (it) {
               return '<span class="' + (hl.lowestPriceId === it.id ? 'compare-highlight' : '') + '">' + formatArs(it.totalArs) + '</span>';
             }) +
+            serviceRows +
             row(t('compare.rowAvg'), function (it) { return formatArs(it.avgHourlyArs) + '/h'; }) +
             row(t('compare.rowDistance'), function (it) {
               if (it.distanceKm === null) return '—';
@@ -3620,6 +3627,22 @@ function renderCompareModal() {
         '<button class="btn btn-secondary" type="button" data-close="compareModal">' + escapeHtml(t('common.close')) + '</button>' +
       '</div>' +
     '</div>';
+
+  if (services) {
+    const cells = container.querySelectorAll('[data-compare-service]');
+    const vehicleType = state.vehicleType;
+    services.catalog().then(catalog => {
+      cells.forEach(cell => {
+        const offers = catalog.offers.filter(o => o.facility_id === cell.dataset.facility);
+        const lines = cell.dataset.compareService === 'wash'
+          ? offers.filter(o => !o.code.startsWith('ev:') && o.meta.supportedVehicles.includes(vehicleType))
+              .map(o => o.label + ' · ' + formatArs(Math.round(o.amount * o.meta.vehiclePriceFactors[vehicleType])))
+          : offers.filter(o => o.code.startsWith('ev:') && o.meta.supportedVehicleTypes.includes(vehicleType))
+              .map(o => o.meta.nominalKw + ' kW · ' + o.meta.connectorType.toUpperCase());
+        cell.textContent = lines.length ? [...new Set(lines)].join('\n') : (english ? 'Not offered for this vehicle' : 'Sin oferta para este vehículo');
+      });
+    }).catch(() => cells.forEach(cell => { cell.textContent = english ? 'Catalog unavailable' : 'Catálogo no disponible'; }));
+  }
 
   Array.prototype.forEach.call(container.querySelectorAll('[data-cmp-reserve]'), function (btn) {
     btn.addEventListener('click', function () {
@@ -4109,6 +4132,10 @@ function openSuccessModal(booking) {
         '</div>' +
       '</div>' +
 
+      '<div class="success-arrival-actions">' +
+        (dirUrl ? '<a id="successDirections" class="btn btn-secondary" href="' + escapeHtml(dirUrl) + '" target="_blank" rel="noopener noreferrer">' + (state.lang==='en'?'Get directions':'Cómo llegar') + '</a>' : '') +
+        (['confirmed','checked_in'].includes(booking.status) ? '<button class="btn btn-primary" type="button" id="successCredential">' + (state.lang==='en'?'View credential':'Ver credencial') + '</button>' : '') +
+      '</div>' +
       '<div class="booking-id">' +
         '<span>' + escapeHtml(t('success.bookingId')) + '</span>' +
         '<strong id="bookingIdText">' + escapeHtml(booking.id) + '</strong>' +
@@ -4139,7 +4166,6 @@ function openSuccessModal(booking) {
       '</div>' +
 
       '<div class="modal-actions">' +
-        (dirUrl ? '<a class="btn btn-secondary" href="' + escapeHtml(dirUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('card.directionsDemo')) + '</a>' : '') +
         (window.ParkFinderSprint2C ? '<button class="btn btn-secondary" type="button" id="successIcsBtn">' + escapeHtml(window.ParkFinderSprint2C.ts('bookings2c.icsBtn')) + '</button>' : '') +
         (window.ParkFinderSprint2C ? '<button class="btn btn-secondary" type="button" id="successShareBtn">' + escapeHtml(window.ParkFinderSprint2C.ts('bookings2c.shareBtn')) + '</button>' : '') +
         '<button class="btn btn-primary" type="button" id="successDone">' + escapeHtml(t('common.done')) + '</button>' +
@@ -4148,6 +4174,19 @@ function openSuccessModal(booking) {
 
   openModal('successModal');
   q('#copyIdBtn').addEventListener('click', function () { copyText(booking.id); });
+  q('#successCredential')?.addEventListener('click', async function () {
+    this.disabled = true;
+    try {
+      if (window.ParkFinderSprint2C?.isServerMode()) {
+        const refreshed = await window.ParkFinderSprint2C.refreshServerBookings();
+        if (!refreshed?.ok) { toast(state.lang==='en'?'Could not verify the credential. Try again.':'No se pudo verificar la credencial. Reintentá.', 'err'); return; }
+        const current = refreshed.bookings.find(b => b.uuid === booking.uuid);
+        if (!current) { toast(state.lang==='en'?'Booking unavailable':'Reserva no disponible','err'); return; }
+        await openBookingQr(current);
+      } else { await openBookingQr(booking); }
+      if (q('#qrModal').classList.contains('show')) closeModal('successModal');
+    } finally { this.disabled = false; }
+  });
   const icsBtn = q('#successIcsBtn');
   if (icsBtn && window.ParkFinderSprint2C) icsBtn.addEventListener('click', function () { window.ParkFinderSprint2C.downloadBookingIcs(booking); });
   const shareBtn = q('#successShareBtn');

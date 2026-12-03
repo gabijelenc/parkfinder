@@ -4453,3 +4453,6 @@ body:has(#toast.show) .modal.show {
 #integratedServices .svc-choice small { display:block; margin-top:2px; color:var(--ink-muted); font-weight:400; }
 #integratedServices .svc-choice:has(input:checked) { background:var(--surface-subtle,var(--bg)); border-inline-start-color:var(--accent-text); }
 #integratedServices .svc-choice:focus-within { outline:2px solid var(--accent-text); outline-offset:-2px; }
+
+.success-arrival-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.compare-table [data-compare-service]{white-space:pre-line}
