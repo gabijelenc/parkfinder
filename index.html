@@ -4302,6 +4302,11 @@ async function openBookingQr(booking) {
         '<div><h3 id="bookingQrTitle">' + escapeHtml(t('bookings.qrTitle')) + '</h3><p class="modal-sub">' + escapeHtml(t('bookings.qrSubtitle')) + '</p></div>' +
         '<button class="icon-btn" type="button" data-close="qrModal" aria-label="' + escapeHtml(t('common.close')) + '">×</button>' +
       '</div>' +
+      '<section class="booking-service-summary" id="arrivalSummary"><h4>' + escapeHtml(state.lang==='en'?'Arrival summary':'Resumen al llegar') + '</h4>' +
+        '<strong>' + escapeHtml(booking.garage) + '</strong><div>' + escapeHtml(booking.address || findGarageById(booking.garageId)?.address || (state.lang==='en'?'Address unavailable':'Dirección no disponible')) + '</div>' +
+        '<div>' + escapeHtml(t('bookings.plate')) + ' · ' + escapeHtml(booking.plate) + '</div>' +
+        ((booking.services || []).length ? booking.services.map(item => '<div>'+escapeHtml(item.label)+' · '+escapeHtml(window.ParkFinderBookingServices.statusLabel(item.status))+'</div>').join('') :
+          '<div>'+escapeHtml(state.lang==='en'?'No additional services booked':'Sin servicios adicionales contratados')+'</div>') + '</section>' +
       '<div class="qr-detail">' + (onlineToken ? '<p>'+escapeHtml(state.lang==='en'?'Reference QR. Access is validated with the credential below.':'QR de referencia. El acceso se valida con la credencial que aparece abajo.')+'</p>' : '') + qrSvg(booking.id) + '<div class="qr-caption">' + escapeHtml(t('success.qrCaption')) + '</div><code>' + escapeHtml(booking.id) + '</code></div>' +
       (onlineToken ? '<label>'+escapeHtml(state.lang==='en'?'Access credential (hidden)':'Credencial de acceso (oculta)')+'<input id="onlineQrToken" type="password" readonly value="'+escapeHtml(onlineToken)+'" style="width:100%;box-sizing:border-box"></label>' : '') +
       (onlineToken ? '<button type="button" class="btn btn-secondary" id="copyOnlineQrToken">'+escapeHtml(state.lang==='en'?'Copy credential':'Copiar credencial')+'</button><p id="onlineQrCopyStatus" role="status" aria-live="polite"></p>' : '') +
@@ -4332,6 +4337,7 @@ async function openBookingQr(booking) {
   const back = q('#qrBackBtn');
   if (back) back.addEventListener('click', function () {
     closeModal('qrModal');
+    closeModal('bookingsModal');
     openBookingsModal();
   });
 }

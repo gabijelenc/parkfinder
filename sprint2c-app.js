@@ -1762,6 +1762,70 @@
     return 'upcoming';
   }
 
+  function showRebooking(button, booking) {
+    var row = button.closest('.booking-row');
+    var en = host.state.lang === 'en';
+    var previous = row.querySelector('.rebook-form');
+    if (previous) { previous.querySelector('input').focus(); return; }
+    var vehicle = host.state.vehicles.find(function (v) { return v.id === booking.vehicleId; });
+    if (!vehicle) {
+      host.toast(en ? 'The original vehicle is no longer available.' : 'El vehículo original ya no está disponible.', 'err');
+      return;
+    }
+    var form = document.createElement('form');
+    form.className = 'booking-service-summary rebook-form';
+    var today = Core().getBuenosAiresLocalParts(Date.now()).dateStr;
+    form.innerHTML = '<strong>' + host.escapeHtml(booking.garage + ' · ' + vehicle.plate) + '</strong>' +
+      '<label>' + (en ? 'New arrival date' : 'Nueva fecha de entrada') +
+      '<input required type="date" min="' + today + '"></label>' +
+      '<small>' + host.escapeHtml(booking.arrival + ' ART · ' + host.formatDuration(booking.durationMinutes)) + '</small>' +
+      '<button type="submit" class="btn btn-secondary">' + (en ? 'Check availability and price' : 'Consultar disponibilidad y precio') + '</button>' +
+      '<div role="status"></div><button type="button" class="btn btn-primary" hidden>' + (en ? 'Continue to booking' : 'Continuar a la reserva') + '</button>';
+    row.appendChild(form);
+    var input = form.querySelector('input');
+    var result = form.querySelector('[role=status]');
+    var proceed = form.querySelector('[type=button]');
+    var request = 0;
+    input.focus();
+    input.oninput = function () { request++; proceed.hidden = true; result.textContent = ''; };
+    form.onsubmit = async function (event) {
+      event.preventDefault();
+      var current = ++request;
+      proceed.hidden = true;
+      var date = input.value;
+      var start = Core().toBuenosAiresIso(date, Core().parseTimeMinutes(booking.arrival, false));
+      var end = Core().getBuenosAiresLocalParts(Date.parse(start) + booking.durationMinutes * 60000);
+      var interval = Core().validateInterval({arrivalDate:date, arrival:booking.arrival, departureDate:end.dateStr, departure:end.timeStr, allowPast:false});
+      if (!interval.valid) { result.textContent = host.t('validation.' + interval.code, {max:Core().MAX_DURATION_HOURS}); return; }
+      result.textContent = en ? 'Checking…' : 'Consultando…';
+      var response = await Sb().fetchCatalogAvailability({startsAt:interval.startAt, endsAt:interval.endAt, vehicleType:vehicle.vehicle_type, vehicleHeightM:vehicle.height_m, includeQa:!!host.state.sandboxMode}, Core());
+      if (current !== request || !form.isConnected) return;
+      if (!response.ok) { result.textContent = mapServerError(response); return; }
+      var garage = response.facilities.find(function (g) { return g.uuid === booking.facilityId; });
+      var evaluation = garage && garage.serverEvaluation;
+      if (!evaluation || !evaluation.eligible || !evaluation.quote || !Number.isFinite(evaluation.quote.totalArs)) {
+        result.textContent = en ? 'Unavailable for this vehicle and time.' : 'Sin disponibilidad para este vehículo y horario.';
+        return;
+      }
+      result.textContent = (en ? 'Parking · ' : 'Estacionamiento · ') + host.formatArs(evaluation.quote.totalArs) + ' · ' + host.formatIntervalLabel(interval);
+      proceed.hidden = false;
+      proceed.onclick = function () {
+        if (current !== request || !form.isConnected || proceed.disabled) return;
+        proceed.disabled = true;
+        host.q('#dateInput').value = date;
+        host.q('#arrivalInput').value = booking.arrival;
+        host.q('#departureDateInput').value = end.dateStr;
+        host.q('#departureInput').value = end.timeStr;
+        host.q('#vehicleSel').value = vehicle.vehicle_type;
+        host.state.selectedVehicleId = vehicle.id;
+        host.state.vehicleChoiceExplicit = true;
+        host.readForm();
+        host.closeModal('bookingsModal');
+        openServerReserveModal(garage);
+      };
+    };
+  }
+
   function extensionShortcuts(b) {
     if (!['confirmed','checked_in'].includes(b.status) || b.paymentMethod === 'mercado_pago' ||
         b.paymentMethod === 'demo_simulated' || b.paymentStatus === 'approved') return '';
@@ -1883,6 +1947,7 @@
           : (dirUrl ? '<a class="btn btn-ghost btn-sm" href="' + host.escapeHtml(dirUrl) + '" target="_blank" rel="noopener noreferrer">' + host.escapeHtml(host.t('map.directionsShort')) + '</a>' : '') +
             '<button class="btn btn-ghost btn-sm" type="button" data-ics-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.icsBtn')) + '</button>' +
             '<button class="btn btn-ghost btn-sm" type="button" data-share-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(ts('bookings2c.shareBtn')) + '</button>' +
+            (isCompleted && isServerMode() ? '<button type="button" class="btn btn-secondary btn-sm" data-rebook="' + host.escapeHtml(b.id) + '">' + (host.state.lang === 'en' ? 'Book again' : 'Volver a reservar') + '</button>' : '') +
             extensionShortcuts(b) +
             (!isCompleted ? '<button class="btn btn-secondary btn-sm" type="button" data-view-qr="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(host.t('bookings.viewQr')) + '</button>' : '') +
             (canMutate ? '<button class="btn btn-danger-ghost btn-sm" type="button" data-cancel-booking="' + host.escapeHtml(b.id) + '">' + host.escapeHtml(host.t('bookings.cancel')) + '</button>' : '');
@@ -1934,6 +1999,13 @@
           '<button class="btn btn-secondary" type="button" data-close="bookingsModal">' + host.escapeHtml(host.t('common.close')) + '</button>' +
         '</div>' +
       '</div>';
+
+    container.querySelectorAll('[data-rebook]').forEach(function (button) {
+      button.onclick = function () {
+        var booking = all.find(function (b) { return b.id === button.dataset.rebook && b.status === 'completed'; });
+        if (booking) showRebooking(button, booking);
+      };
+    });
 
     Array.prototype.forEach.call(container.querySelectorAll('[data-b-tab]'), function (btn) {
       btn.addEventListener('click', function () {
