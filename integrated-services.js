@@ -27,21 +27,25 @@ async function mount(container,hold,garage,vehicle){
  }
  const washes=offers.filter(o=>!o.code.startsWith('ev:') && o.meta.supportedVehicles.includes(type));
  const chargers=offers.filter(o=>o.code.startsWith('ev:') && compatibleProfiles(o).length);
- function picker(id,title,choices,none,label){
+ function picker(id,title,choices,none,describe){
    if(!choices.length)return '';
-   return '<label class="svc-picker">'+title+'<select id="'+id+'"><option value="">'+none+'</option>'+
-     choices.map(o=>'<option value="'+esc(o.code)+'"'+(s.codes.includes(o.code)?' selected':'')+'>'+esc(label(o))+'</option>').join('')+'</select></label>';
+   const selected=choices.find(o=>s.codes.includes(o.code))?.code || '';
+   const options=[{code:'',title:none},...choices.map(o=>({code:o.code,...describe(o)}))];
+   return '<fieldset class="svc-group" id="'+id+'"><legend>'+esc(title)+'</legend>'+
+     options.map(o=>'<label class="svc-choice"><input type="radio" name="'+id+'" value="'+esc(o.code)+'"'+(o.code===selected?' checked':'')+'>'+
+       '<span>'+esc(o.title)+(o.detail?'<small>'+esc(o.detail)+'</small>':'')+'</span></label>').join('')+'</fieldset>';
  }
+ const selectedCode=id=>slot.querySelector('#'+id+' input:checked')?.value || '';
  slot.innerHTML='<h4>'+tr('Servicios opcionales','Optional services')+'</h4>'+
-   '<div class="svc-options">'+picker('bookingWash',tr('Lavado y limpieza','Wash and cleaning'),washes,tr('Sin lavado','No wash'),o=>o.label+' · '+money(Math.round(o.amount*o.meta.vehiclePriceFactors[type]))+' · '+o.duration+' min')+
-   picker('bookingEv',tr('Carga eléctrica','EV charging'),chargers,tr('Sin carga','No charging'),o=>o.meta.connectorType.toUpperCase()+' · '+o.meta.nominalKw+' kW')+'</div>'+
+   '<div class="svc-options">'+picker('bookingWash',tr('Lavado y limpieza','Wash and cleaning'),washes,tr('Sin lavado','No wash'),o=>({title:o.label,detail:money(Math.round(o.amount*o.meta.vehiclePriceFactors[type]))+' · '+o.duration+' min'}))+
+   picker('bookingEv',tr('Carga eléctrica','EV charging'),chargers,tr('Sin carga','No charging'),o=>({title:o.meta.nominalKw+' kW',detail:o.meta.connectorType.toUpperCase()+' · '+o.meta.currentType}))+'</div>'+
    (offers.some(o=>o.code.startsWith('ev:'))&&!chargers.length?'<small>'+tr('Sin cargadores compatibles para este vehículo.','No compatible chargers for this vehicle.')+'</small>':'')+
    '<label class="svc-picker" id="bookingEvProfileField" hidden>'+tr('Perfil de tu vehículo eléctrico','Your electric vehicle profile')+'<select id="bookingEvProfile"></select></label>'+
    '<div id="bookingServiceQuote" role="status" aria-live="polite"></div><div id="bookingServiceConsents"></div>'+
    '<button class="btn btn-secondary btn-sm" type="button" id="serviceRequote" hidden>'+tr('Volver a cotizar','Refresh quote')+'</button>';
  const ev=slot.querySelector('#bookingEv'), profile=slot.querySelector('#bookingEvProfile'), retry=slot.querySelector('#serviceRequote');
  function updateProfiles(){
-   const charger=chargers.find(o=>o.code===ev?.value);
+   const charger=chargers.find(o=>o.code===selectedCode('bookingEv'));
    profile.parentElement.hidden=!charger;
    const profiles=charger?compatibleProfiles(charger):[];
    profile.innerHTML='<option value="">'+tr('Elegí tu perfil','Choose your profile')+'</option>'+profiles.map(([key,p])=>
@@ -51,10 +55,10 @@ async function mount(container,hold,garage,vehicle){
  updateProfiles();
  function ready(){return !!s.quote?.ok&&(!s.quote.requiresAccessConsent||s.access)&&(!s.quote.requiresMovementConsent||s.movement)&&Date.parse(hold.holdExpiresAt)>Date.now()&&Date.parse(s.quote.expiresAt)>Date.now();}
  function toggle(){if(btn&&btn.isConnected)btn.disabled=!ready();}
- async function quote(){const ticket=++s.ticket;s.quote=null;if(btn)btn.disabled=true;const status=slot.querySelector('#bookingServiceQuote');status.textContent=tr('Cotizando…','Quoting…');s.codes=[slot.querySelector('#bookingWash')?.value,slot.querySelector('#bookingEv')?.value].filter(Boolean);s.profile=profile.value;s.access=false;s.movement=false;
+ async function quote(){const ticket=++s.ticket;s.quote=null;if(btn)btn.disabled=true;const status=slot.querySelector('#bookingServiceQuote');status.textContent=tr('Cotizando…','Quoting…');s.codes=[selectedCode('bookingWash'),selectedCode('bookingEv')].filter(Boolean);s.profile=profile.value;s.access=false;s.movement=false;
   retry.hidden=true;
   slot.querySelector('#bookingServiceConsents').replaceChildren();
-  if(ev?.value && !s.profile){status.textContent=tr('Elegí el perfil que corresponde a tu vehículo para ver el precio de la carga.','Choose the profile matching your vehicle to see the charging price.');return;}
+  if(selectedCode('bookingEv') && !s.profile){status.textContent=tr('Elegí el perfil que corresponde a tu vehículo para ver el precio de la carga.','Choose the profile matching your vehicle to see the charging price.');return;}
   const r=await rpc('pf_quote_booking_services',{p_booking_id:hold.id,p_codes:s.codes,p_ev_profile:s.profile});if(ticket!==s.ticket||!slot.isConnected)return;s.quote=r;
   if(!r?.ok){retry.hidden=false;status.textContent=error(r?.code);slot.querySelector('#bookingServiceConsents').replaceChildren();toggle();return;}
   const line=(label,value)=>'<div class="svc-line"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';

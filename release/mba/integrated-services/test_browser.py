@@ -11,8 +11,8 @@ with sync_playwright() as w:
  start=datetime.datetime.now(ZoneInfo('America/Argentina/Buenos_Aires'))+datetime.timedelta(minutes=8);end=start+datetime.timedelta(hours=3)
  for sel,value in [('#dateInput',start.date().isoformat()),('#departureDateInput',end.date().isoformat()),('#arrivalInput',start.strftime('%H:%M')),('#departureInput',end.strftime('%H:%M'))]:p.fill(sel,value)
  p.click('#searchBtn');p.locator('.card[data-garage="garage-obelisco"] .btn-reserve').click();p.wait_for_selector('#bookingWash');bid=p.evaluate('ParkFinderApp.state.activeHold.id')
- assert p.locator('#bookingEv option').count()>1;rec('SVC-UI-01-INLINE-CHOICES','Wash and EV choices inside native checkout, no detached module')
- p.select_option('#bookingWash','exterior_wash');p.wait_for_selector('#serviceConsentMovement');p.select_option('#bookingEv',index=1);p.wait_for_selector('#bookingGrandTotal');p.wait_for_function("()=>!document.getElementById('bookingServiceQuote').textContent.includes('Cotizando')")
+ assert p.locator('#bookingEv input').count()>1;rec('SVC-UI-01-INLINE-CHOICES','Wash and EV choices inside native checkout, no detached module')
+ p.check('#bookingWash input[value=exterior_wash]');p.wait_for_selector('#serviceConsentMovement');p.locator('#bookingEv input').nth(1).check();p.select_option('#bookingEvProfile',index=1);p.wait_for_selector('#bookingGrandTotal');p.wait_for_function("()=>!document.getElementById('bookingServiceQuote').textContent.includes('Cotizando')")
  expect(p.locator('#reserveConfirmBtn')).to_be_disabled();p.check('#serviceConsentMovement');expect(p.locator('#reserveConfirmBtn')).to_be_enabled();total=p.locator('#bookingGrandTotal').inner_text();rec('SVC-UI-02-QUOTE-CONSENT',{'total_visible_before_confirmation':total,'disabled_until_consent':True})
  for width,height in [(390,844),(320,740)]:
   p.set_viewport_size({'width':width,'height':height});p.locator('#bookingGrandTotal').scroll_into_view_if_needed();assert p.locator('#bookingGrandTotal').is_visible();assert p.evaluate('document.documentElement.scrollWidth<=innerWidth');p.screenshot(path=str(D/f'checkout-services-{width}.png'))
