@@ -334,11 +334,11 @@
 
   <!-- Hybrid Workspace: Desktop 40% List | Divider | 60% Map · Mobile Full-Screen Map + Draggable Bottom Sheet -->
   <div class="workspace-shell">
-    <div class="layout" id="marketplaceLayout" data-mobile-view="list" data-sheet-state="half">
+    <div class="layout" id="marketplaceLayout" data-mobile-view="map" data-sheet-state="peek">
       <section class="panel" id="resultsSheet" aria-label="Resultados de estacionamientos" data-i18n-aria="results.aria">
         <!-- Mobile Draggable & Keyboard-Accessible Bottom Sheet Handle -->
         <div class="sheet-handle-wrap">
-          <button type="button" class="sheet-handle-btn" id="sheetHandle" aria-label="Ajustar altura del panel de resultados" aria-expanded="true">
+          <button type="button" class="sheet-handle-btn" id="sheetHandle" aria-label="Ajustar altura del panel de resultados" aria-expanded="false">
             <span class="sheet-handle-pill" aria-hidden="true"></span>
             <span class="sheet-handle-text" id="sheetHandleLabel">—</span>
           </button>
@@ -407,7 +407,7 @@
 <!-- Mobile Floating Map / List Toggle Pill -->
 <button type="button" class="mobile-view-toggle" id="mobileViewToggle" aria-label="Cambiar entre mapa y lista">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-  <span id="mobileViewToggleLabel" data-i18n="mobile.showMap">Ver mapa</span>
+  <span id="mobileViewToggleLabel" data-i18n="mobile.showList">Ver lista</span>
 </button>
 
 <!-- Mobile Bottom Navigation (Explorar, Mis reservas, Favoritos, Mi perfil) -->
@@ -625,8 +625,8 @@ const state = {
   recentDestinations: [],
   favoritesTab: 'garages',
   recommendations: null,
-  mobileView: 'list',
-  sheetState: 'half', // peek | half | full
+  mobileView: 'map',
+  sheetState: 'peek', // peek | half | full
   offline: false,
   sandboxMode: false,
   searching: false,
@@ -2067,7 +2067,8 @@ function selectDestinationEntry(entry) {
   }
   recordRecentDestination(entry.label, state.destCoords, state.zoneId);
   updateFavDestButton();
-  setMobileSearchExpanded(false);
+  if (window.matchMedia('(max-width:959px)').matches && state.interval?.valid) setMobileView('map');
+  setMobileSearchExpanded(!state.interval?.valid && !isInit);
   renderResults(true);
 }
 
@@ -4721,13 +4722,15 @@ function setMobileSearchExpanded(expanded) {
   if (!card || !toggle) return;
   card.classList.toggle('is-collapsed', !expanded);
   toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  if (window.matchMedia('(max-width:959px)').matches && state.map) requestAnimationFrame(() => state.map.invalidateSize());
   if (label) label.textContent = expanded ? t('search.doneEditBtn') : t('search.editBtn');
 }
 
 function updateMobileViewButton() {
   const label = q('#mobileViewToggleLabel');
   if (!label) return;
-  label.textContent = state.mobileView === 'map' ? t('mobile.showList') : t('mobile.showMap');
+  label.dataset.i18n = state.mobileView === 'map' ? 'mobile.showList' : 'mobile.showMap';
+  label.textContent = t(label.dataset.i18n);
 }
 
 function setMobileView(view) {
@@ -4772,7 +4775,8 @@ async function onSearch(event, isInit) {
   if (!isInit) {
     recordRecentDestination(state.destLabel, dest, state.zoneId);
   }
-  setMobileSearchExpanded(false);
+  if (window.matchMedia('(max-width:959px)').matches && state.interval?.valid) setMobileView('map');
+  setMobileSearchExpanded(!state.interval?.valid && !isInit);
   renderResults(true);
 }
 
@@ -4862,7 +4866,7 @@ function init() {
   q('#bookingsBtn').addEventListener('click', openBookingsModal);
   q('#favoritesBtn').addEventListener('click', openFavoritesModal);
   q('#profileBtn').addEventListener('click', openProfileModal);
-  q('#mbnExplore').addEventListener('click', function () { closeDetailPanel(); });
+  q('#mbnExplore').addEventListener('click', function () { closeDetailPanel(); setMobileSearchExpanded(false); setMobileView('map'); window.scrollTo(0,0); });
   q('#mbnBookings').addEventListener('click', openBookingsModal);
   q('#mbnFavorites').addEventListener('click', openFavoritesModal);
   q('#mbnProfile').addEventListener('click', openProfileModal);

@@ -92,3 +92,24 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { 
 @media(max-width:360px){#statusBtn{font-size:0;padding:6px;min-width:40px;width:40px;flex-shrink:0}#statusBtn::after{content:'Info';font-size:10px}}
 
 .rebook-form{display:grid;gap:.65rem;justify-items:start}.rebook-form label{display:grid;gap:.25rem}.rebook-form button[hidden]{display:none!important}
+
+@media (max-width:959px) {
+  body:has(#marketplaceLayout[data-mobile-view="map"]):has(#searchCard.is-collapsed) {
+    padding-bottom:0;
+  }
+  body:has(#marketplaceLayout[data-mobile-view="map"]):has(#searchCard.is-collapsed) :is(.topbar,.filter-bar-wrap,.mobile-bottom-nav,.footer) {
+    display:none;
+  }
+  #top:has(#marketplaceLayout[data-mobile-view="map"]):has(#searchCard.is-collapsed) .layout {
+    height:100dvh; min-height:0;
+  }
+  #top:has(#marketplaceLayout[data-mobile-view="map"]):has(#searchCard.is-collapsed) .search-section {
+    position:absolute; inset:env(safe-area-inset-top,0px) 0 auto; z-index:800;
+    padding:10px 12px; background:transparent; pointer-events:none;
+  }
+  #top:has(#marketplaceLayout[data-mobile-view="map"]) #searchCard.is-collapsed {
+    pointer-events:auto;
+  }
+  #top:has(#searchCard.is-collapsed) .layout[data-mobile-view="map"] :is(.map-head,.map-footnote) { display:none; }
+  #top:has(#searchCard.is-collapsed) .layout[data-mobile-view="map"] .leaflet-top { top:calc(88px + env(safe-area-inset-top,0px)); }
+}
