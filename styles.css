@@ -4456,3 +4456,5 @@ body:has(#toast.show) .modal.show {
 
 .success-arrival-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .compare-table [data-compare-service]{white-space:pre-line}
+
+#alternativeLogin[hidden], #alternativeLogin button[hidden], #profilePasskey[hidden] { display:none; }

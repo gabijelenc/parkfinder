@@ -220,6 +220,8 @@
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true,
+          flowType: 'pkce',
+          experimental: { passkey: true },
           storageKey: SUPABASE_CONFIG.storageKey
         }
       });

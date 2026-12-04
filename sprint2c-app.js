@@ -490,6 +490,17 @@
       }
     });
 
+    const callbackUrl = new URL(location.href);
+    if (callbackUrl.searchParams.get('auth_return') === 'google') {
+      // Supabase consumes the PKCE code before init returns.
+      history.replaceState(history.state, '', callbackUrl.pathname);
+      if (initRes.session?.user && !callbackUrl.searchParams.has('error') && !callbackUrl.searchParams.has('code')) {
+        await finishDriverSignIn(initRes.session, initRes.session.user);
+        return initRes;
+      }
+      openAuthModal('login');
+      renderAuthModal({error:host.state.lang === 'en' ? 'Google sign-in could not be completed. Try again.' : 'No se pudo completar el acceso con Google. Reintentá.'});
+    }
     if (initRes.session && initRes.session.user) {
       host.state.session = initRes.session;
       host.state.user = initRes.session.user;
@@ -642,6 +653,87 @@
     host.openModal('authModal');
   }
 
+  async function getAlternativeAuthSettings() {
+    var runtime = window.ParkFinderRuntime;
+    if (!runtime?.isOnline || !isServerMode()) return {};
+    try {
+      var response = await fetch(runtime.backendUrl + '/auth/v1/settings', {
+        headers: { apikey: runtime.publishableKey },
+        signal: AbortSignal.timeout(5000)
+      });
+      return response.ok ? await response.json() : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function passkeysSupported(settings) {
+    return settings.passkeys_enabled === true && window.isSecureContext && !!window.PublicKeyCredential;
+  }
+
+  async function wireAlternativeLogin(container) {
+    var box = host.q('#alternativeLogin', container);
+    if (!box) return;
+    var settings = await getAlternativeAuthSettings();
+    if (!box.isConnected) return;
+
+    var google = host.q('#authWithGoogle', box);
+    var passkey = host.q('#authWithPasskey', box);
+    // The existing academic setup auto-confirms email. Google linking requires reviewed account ownership.
+    google.hidden = settings.external?.google !== true || settings.mailer_autoconfirm !== false;
+    passkey.hidden = !passkeysSupported(settings);
+    box.hidden = google.hidden && passkey.hidden;
+
+    async function begin(action) {
+      const controls = container.querySelectorAll('#alternativeLogin button, #authSubmitBtn');
+      controls.forEach(button => { button.disabled = true; });
+      const feedback = host.q('#alternativeAuthNotice', box);
+      feedback.textContent = '';
+      try {
+        await action();
+      } catch (_) {
+        feedback.textContent = host.state.lang === 'en'
+          ? 'Sign-in could not be completed. Try again or use your password.'
+          : 'No se pudo iniciar sesión. Reintentá o ingresá con tu contraseña.';
+      } finally {
+        controls.forEach(button => { button.disabled = false; });
+      }
+    }
+
+    google.onclick = () => begin(async () => {
+      const redirectTo = new URL('/?auth_return=google', location.origin).href;
+      const result = await Sb().getClient().auth.signInWithOAuth({
+        provider: 'google', options: { redirectTo, skipBrowserRedirect: true }
+      });
+      if (result.error || !result.data.url) throw Error('OAuth unavailable');
+      location.assign(result.data.url);
+    });
+    passkey.onclick = () => begin(async () => {
+      const result = await Sb().getClient().auth.signInWithPasskey();
+      if (result.error || !result.data.session) throw Error('Passkey sign-in unavailable');
+      await finishDriverSignIn(result.data.session, result.data.user);
+    });
+  }
+
+  async function finishDriverSignIn(session, user) {
+    host.state.session = session;
+    host.state.user = user;
+    await hydrateSignedInUser(user.id);
+    if (window.ParkFinderRuntime?.isOnline && host.state.roles.includes('operator')) {
+      location.assign('/operator-panel/');
+      return;
+    }
+    await refreshCatalogFromServer();
+    host.closeModal('authModal');
+    host.toast(ts('auth.signedInToast', { email:user.email || '' }), 'ok');
+    if (host.state.pendingReserveGarageId) {
+      var target = host.findGarageById(host.state.pendingReserveGarageId);
+      host.state.pendingReserveGarageId = null;
+      host.state.pendingReserveGarageName = null;
+      if (target) host.selectGarage(target);
+    }
+  }
+
   function renderAuthModal(feedback) {
     var container = host.q('#authModal');
     if (!container) return;
@@ -718,13 +810,11 @@
         feedbackHtml +
         formHtml +
 
-        '<div class="auth-social-box">' +
-          '<span class="muted small">' + host.escapeHtml(ts('auth.socialTitle')) + '</span>' +
+        (tab === 'login' ? '<div id="alternativeLogin" class="auth-social-box" hidden>' +
           '<div class="auth-social-row">' +
-            '<button type="button" class="btn-social-future" disabled aria-disabled="true">' + host.escapeHtml(ts('auth.googleFuture')) + '</button>' +
-            '<button type="button" class="btn-social-future" disabled aria-disabled="true">' + host.escapeHtml(ts('auth.appleFuture')) + '</button>' +
-          '</div>' +
-        '</div>' +
+            '<button type="button" id="authWithGoogle" class="btn btn-secondary" hidden>' + (host.state.lang==='en'?'Continue with Google':'Continuar con Google') + '</button>' +
+            '<button type="button" id="authWithPasskey" class="btn btn-secondary" hidden>' + (host.state.lang==='en'?'Sign in with a passkey':'Ingresar con passkey') + '</button>' +
+          '</div><div id="alternativeAuthNotice" role="status"></div></div>' : '') +
       '</div>';
 
     Array.prototype.forEach.call(container.querySelectorAll('[data-auth-tab]'), function (btn) {
@@ -734,6 +824,7 @@
       });
     });
 
+    wireAlternativeLogin(container);
     var loginForm = host.q('#authLoginForm', container);
     if (loginForm) {
       loginForm.addEventListener('submit', async function (ev) {
@@ -752,24 +843,7 @@
           renderAuthModal({ error: res.message || ts('auth.offlineBlocked') });
           return;
         }
-        host.state.session = res.session;
-        host.state.user = res.user;
-        await hydrateSignedInUser(res.user.id);
-        // UI routing uses SQL-loaded roles; the operator RPCs enforce live role/facility permissions.
-        if (window.ParkFinderRuntime && window.ParkFinderRuntime.isOnline && (host.state.roles || []).indexOf('operator') !== -1) {
-          location.assign('/operator-panel/');
-          return;
-        }
-        await refreshCatalogFromServer();
-        host.closeModal('authModal');
-        host.toast(ts('auth.signedInToast', { email: res.user.email || email }), 'ok');
-        if (host.state.pendingReserveGarageId) {
-          var gid = host.state.pendingReserveGarageId;
-          host.state.pendingReserveGarageId = null;
-          host.state.pendingReserveGarageName = null;
-          var target = host.findGarageById(gid);
-          if (target) host.selectGarage(target);
-        }
+        await finishDriverSignIn(res.session, res.user);
       });
     }
 
@@ -908,6 +982,9 @@
 
       tabContent =
         accountSection +
+        (user ? '<div id="profilePasskey" class="pref-row" hidden><div><strong>Passkeys</strong>' +
+          '<div id="profilePasskeyNotice" class="muted small" role="status"></div></div>' +
+          '<button type="button" class="btn btn-secondary btn-sm">' + (host.state.lang==='en'?'Add a passkey':'Agregar una passkey') + '</button></div>' : '') +
         '<div class="pref-row">' +
           '<div><strong>' + host.escapeHtml(host.t('profile.appearance')) + '</strong><div class="muted small">' + host.escapeHtml(host.t('profile.appearanceDesc')) + '</div></div>' +
           '<button type="button" class="btn btn-secondary btn-sm" id="profileThemeBtn">' + host.escapeHtml(host.state.theme === 'dark' ? host.t('theme.light') : host.t('theme.dark')) + '</button>' +
@@ -1061,6 +1138,26 @@
           '<button class="btn btn-primary" type="button" data-close="profileModal">' + host.escapeHtml(host.t('common.done')) + '</button>' +
         '</div>' +
       '</div>';
+
+    var passkeySection = host.q('#profilePasskey', container);
+    if (passkeySection && user.email_confirmed_at) {
+      getAlternativeAuthSettings().then(function (settings) {
+        if (!passkeySection.isConnected || !passkeysSupported(settings)) return;
+        passkeySection.hidden = false;
+        const button = passkeySection.querySelector('button');
+        const notice = host.q('#profilePasskeyNotice', passkeySection);
+        button.onclick = async function () {
+          button.disabled = true;
+          try {
+            const result = await Sb().getClient().auth.registerPasskey();
+            if (result.error) throw result.error;
+            notice.textContent = host.state.lang === 'en' ? 'Passkey added.' : 'Passkey agregada.';
+          } catch (_) {
+            notice.textContent = host.state.lang === 'en' ? 'Passkey setup could not be completed.' : 'No se pudo completar el alta de la passkey.';
+          } finally { button.disabled = false; }
+        };
+      });
+    }
 
     // Wire tab switching
     Array.prototype.forEach.call(container.querySelectorAll('[data-prof-tab]'), function (btn) {
