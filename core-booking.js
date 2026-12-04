@@ -468,6 +468,7 @@
     { id: 'santelmo', type: 'zone', zoneId: 'santelmo', label: 'San Telmo', subtitleEs: 'Barrio · Casco histórico', subtitleEn: 'Area · Historic quarter', coords: [-34.6148, -58.3736], keywords: 'san telmo defensa dorrego mercado', provenance: 'synthetic_demo_catalog' },
     { id: 'colegiales', type: 'zone', zoneId: 'colegiales', label: 'Colegiales', subtitleEs: 'Barrio · Av. Federico Lacroze', subtitleEn: 'Area · Federico Lacroze Ave', coords: [-34.5739, -58.4552], keywords: 'colegiales lacroze alvarez thomas', provenance: 'synthetic_demo_catalog' },
     { id: 'chacarita', type: 'zone', zoneId: 'chacarita', label: 'Chacarita', subtitleEs: 'Barrio · Corrientes y Dorrego', subtitleEn: 'Area · Corrientes & Dorrego', coords: [-34.5919, -58.4403], keywords: 'chacarita corrientes dorrego jorge newbery', provenance: 'synthetic_demo_catalog' },
+    { id: 'poi-estadio-monumental', type: 'poi', label: 'Estadio Monumental · River Plate', subtitleEs: 'Av. Presidente Figueroa Alcorta 7597, CABA', subtitleEn: 'Av. Presidente Figueroa Alcorta 7597, CABA', coords: [-34.5453, -58.4498], keywords: 'club atlético river plate estadio más monumental antonio vespucio liberti', provenance: 'demo_destination_catalog' },
     { id: 'poi-teatro-colon', type: 'poi', label: 'Teatro Colón', subtitleEs: 'Punto de interés · Cerrito 628', subtitleEn: 'POI · Cerrito 628', coords: [-34.6011, -58.3831], keywords: 'teatro colon opera cerrito libertad', provenance: 'synthetic_demo_catalog' },
     { id: 'poi-luna-park', type: 'poi', label: 'Estadio Luna Park', subtitleEs: 'Punto de interés · Av. Madero 470', subtitleEn: 'POI · Av. Madero 470', coords: [-34.6022, -58.3688], keywords: 'luna park conciertos recitales madero bouchard', provenance: 'synthetic_demo_catalog' },
     { id: 'poi-cck', type: 'poi', label: 'Centro Cultural Palacio Libertad (CCK)', subtitleEs: 'Punto de interés · Sarmiento 151', subtitleEn: 'POI · Sarmiento 151', coords: [-34.6034, -58.3694], keywords: 'cck palacio libertad centro cultural sarmiento', provenance: 'synthetic_demo_catalog' },
@@ -2161,9 +2162,13 @@
   }
 
   /* Offline-safe destination search combining favorites, recents and demo catalog (zones, POIs, businesses). */
+  function normalizeDestinationQuery(text) {
+    return normalizeSearchText(text).replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(?:av|avda|avenida)\b/g, 'avenida').replace(/\s+/g, ' ').trim();
+  }
+
   function searchDestinations(query, options) {
     var opts = options || {};
-    var qNorm = normalizeSearchText(query);
+    var qNorm = normalizeDestinationQuery(query);
     var favorites = Array.isArray(opts.favorites) ? opts.favorites : [];
     var recents = Array.isArray(opts.recents) ? opts.recents : [];
     var catalog = Array.isArray(opts.catalog) ? opts.catalog : DEMO_DESTINATIONS;
@@ -2177,7 +2182,7 @@
       var dedupeKey = normalizeSearchText(entry.label);
       if (seenKeys[dedupeKey]) return;
       if (qNorm) {
-        var haystack = normalizeSearchText(
+        var haystack = normalizeDestinationQuery(
           entry.label + ' ' +
           (entry.subtitleEs || '') + ' ' +
           (entry.subtitleEn || '') + ' ' +

@@ -1101,7 +1101,7 @@ const I18N = {
       copyManual: 'Copiá manualmente: {id}',
       offlineOn: 'Modo sin conexión activado. La lista local, filtros y reservas siguen funcionando.',
       offlineOff: 'Mapa y búsqueda de direcciones disponibles nuevamente.',
-      geocodeFallback: 'No se pudo ubicar esa dirección. Se usa la última ubicación guardada.',
+      geocodeFallback: 'Destino no encontrado. Probá otro nombre o dirección.',
       langChanged: 'Idioma cambiado a español.'
     },
     common: {
@@ -1521,7 +1521,7 @@ const I18N = {
       copyManual: 'Copy manually: {id}',
       offlineOn: 'Offline mode enabled. Local list, filters and bookings keep working.',
       offlineOff: 'Map and address lookup available again.',
-      geocodeFallback: 'Could not locate that address. Using the last saved location.',
+      geocodeFallback: 'Destination not found. Try another name or address.',
       langChanged: 'Language switched to English.'
     },
     common: {
@@ -1997,6 +1997,46 @@ function saveZoneCache(cache) {
   lsPrefSet(LS.zoneCoords, JSON.stringify(cache));
 }
 
+let citySearchId = 0;
+let cityMatches = null;
+async function searchCaba(query) {
+  async function read(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(url, {signal:controller.signal, credentials:'omit'});
+      if (!response.ok) throw Error('search unavailable');
+      return await response.json();
+    } finally { clearTimeout(timer); }
+  }
+  const parts = query.replace(/,?\s*\bCABA\.?$/i, '').trim();
+  if (/\d|\s(?:y|esq\.?)\s/i.test(parts)) {
+    const url = new URL('https://servicios.usig.buenosaires.gob.ar/normalizar/');
+    url.search = new URLSearchParams({direccion:parts+', CABA',geocodificar:'true'});
+    try {
+      const data = await read(url);
+      const streets = (data.direccionesNormalizadas || []).filter(x => x.cod_partido==='caba' && x.coordenadas?.y && x.coordenadas?.x)
+        .map(x => ({label:x.direccion,coords:[Number(x.coordenadas.y),Number(x.coordenadas.x)],subtitleEs:'USIG · Buenos Aires Ciudad',subtitleEn:'USIG · Buenos Aires City',group:'city'}))
+        .filter(x => Core.isValidCoordinates(...x.coords));
+      if (streets.length) return streets.slice(0,6);
+    } catch (_) { /* The place index also includes streets and addresses. */ }
+  }
+  const url = new URL('https://photon.komoot.io/api/');
+  url.search = new URLSearchParams({q:parts,bbox:'-58.532,-34.706,-58.335,-34.527',limit:'8'});
+  const data = await read(url);
+  return (data.features || []).filter(f => {
+    const p=f.properties;
+    return p.countrycode?.toLowerCase()==='ar' && (['Ciudad Autónoma de Buenos Aires','Autonomous City of Buenos Aires','Buenos Aires City'].includes(p.state) || /^Comuna (?:[1-9]|1[0-5])$/.test(p.county));
+  }).map(f => {
+    const p=f.properties;
+    const address=[p.street,p.housenumber].filter(Boolean).join(' ');
+    const name=p.name || address;
+    const category = {park:['Parque','Park'],suburb:['Barrio','Neighborhood'],bus_stop:['Parada','Bus stop']}[p.osm_value];
+    const label=[name,address && address!==name ? address : '',p.district,category?.[state.lang==='en'?1:0]].filter(Boolean).join(' · ');
+    return {label,coords:[f.geometry.coordinates[1],f.geometry.coordinates[0]],subtitleEs:'© OpenStreetMap · Photon',subtitleEn:'© OpenStreetMap · Photon',group:'city'};
+  }).filter(x=>x.label && Core.isValidCoordinates(...x.coords));
+}
+
 async function geocodeAddress(rawAddress) {
   const address = String(rawAddress || '').trim();
   if (!address) return null;
@@ -2052,6 +2092,8 @@ async function geocodeAddress(rawAddress) {
 }
 
 function selectDestinationEntry(entry) {
+  citySearchId++;
+  setSearchLoading(false);
   if (!entry || !Array.isArray(entry.coords)) return;
   closeDestDropdown();
   state.destCoords = [Number(entry.coords[0]), Number(entry.coords[1])];
@@ -2068,7 +2110,7 @@ function selectDestinationEntry(entry) {
   recordRecentDestination(entry.label, state.destCoords, state.zoneId);
   updateFavDestButton();
   if (window.matchMedia('(max-width:959px)').matches && state.interval?.valid) setMobileView('map');
-  setMobileSearchExpanded(!state.interval?.valid && !isInit);
+  setMobileSearchExpanded(!state.interval?.valid);
   renderResults(true);
 }
 
@@ -2117,8 +2159,10 @@ function renderDestDropdown() {
     limit: 12
   });
 
-  const groupsOrder = ['favorite', 'recent', 'zone', 'poi', 'business'];
+  if (cityMatches?.query === query.trim()) items.push(...cityMatches.entries);
+  const groupsOrder = ['city','favorite', 'recent', 'zone', 'poi', 'business'];
   const groupTitles = {
+    city: state.lang==='en'?'Matches in Buenos Aires':'Coincidencias en CABA',
     favorite: t('search.groupFavorites'),
     recent: t('search.groupRecents'),
     zone: t('search.groupZones'),
@@ -2158,7 +2202,11 @@ function renderDestDropdown() {
     });
   });
 
+  if (query.trim().length>=2 && window.ParkFinderRuntime?.isOnline && cityMatches?.query!==query.trim()) {
+    html += '<button type="button" class="dd-geo-btn" id="searchAllCaba">'+(state.lang==='en'?'Search across Buenos Aires City':'Buscar en toda CABA')+'</button>';
+  }
   dd.innerHTML = html;
+  q('#searchAllCaba',dd)?.addEventListener('click',()=>onSearch(null,false,true));
   dd._itemMap = {};
   groupsOrder.forEach(function (gKey) {
     items.filter(function (x) { return x.group === gKey; }).forEach(function (item, idx) {
@@ -4737,7 +4785,9 @@ function setMobileView(view) {
   setSheetState(view === 'map' ? 'peek' : 'half');
 }
 
-async function onSearch(event, isInit) {
+async function onSearch(event, isInit, forceCity) {
+  const searchId = ++citySearchId;
+  setSearchLoading(false);
   if (event && event.preventDefault) event.preventDefault();
   closeDestDropdown();
   readForm();
@@ -4753,7 +4803,27 @@ async function onSearch(event, isInit) {
   if (zoneId === 'custom') {
     if (customAddress) {
       setSearchLoading(true);
-      const coords = await geocodeAddress(customAddress);
+      let coords;
+      if (window.ParkFinderRuntime?.isOnline) {
+        const local = Core.searchDestinations(customAddress,{favorites:state.favoriteDestinations,recents:state.recentDestinations});
+        const exact = local.find(x => Core.normalizeSearchText(x.label)===Core.normalizeSearchText(customAddress));
+        const match = exact || (local.length===1 && local[0].group!=='recent' && local[0].group!=='favorite' ? local[0] : null);
+        if (match && !forceCity) {
+          selectDestinationEntry(match);
+          setSearchLoading(false);
+          return;
+        }
+        try {
+          const entries = await searchCaba(customAddress);
+          if (searchId!==citySearchId || q('#customAddr').value.trim()!==customAddress) return;
+          cityMatches={query:customAddress,entries};
+          if (entries.length===1) { selectDestinationEntry(entries[0]); return; }
+          if (entries.length) { setMobileSearchExpanded(true); openDestDropdown(); q('#destDropdown .dd-item')?.focus(); return; }
+        } catch (_) {
+          if(searchId===citySearchId) { setMobileSearchExpanded(true); toast(state.lang==='en'?'City search unavailable. Try again.':'No se pudo consultar el buscador de CABA. Reintentá.', 'warn'); }
+          return;
+        } finally { if(searchId===citySearchId)setSearchLoading(false); }
+      } else { coords = await geocodeAddress(customAddress); }
       setSearchLoading(false);
       if (coords) {
         dest = coords;
@@ -4761,9 +4831,10 @@ async function onSearch(event, isInit) {
       }
     }
     if (!dest) {
-      dest = state.destCoords || ZONE_MAP['obeliso'].coords;
-      state.destLabel = state.destLabel || t('destLine.zone');
       toast(t('toast.geocodeFallback'), 'warn');
+      setMobileSearchExpanded(true);
+      q('#customAddr').focus();
+      return;
     }
   } else {
     const zone = ZONE_MAP[zoneId] || ZONE_MAP['obeliso'];
@@ -4875,7 +4946,7 @@ function init() {
   q('#searchForm').addEventListener('submit', function (ev) { onSearch(ev, false); });
   const addrInput = q('#customAddr');
   addrInput.addEventListener('focus', openDestDropdown);
-  addrInput.addEventListener('input', openDestDropdown);
+  addrInput.addEventListener('input', function () { citySearchId++; cityMatches=null; setSearchLoading(false); openDestDropdown(); });
   q('#favDestBtn').addEventListener('click', function () { toggleFavoriteDestination(); });
 
   q('#sortSel').addEventListener('change', function () { renderResults(false); });
