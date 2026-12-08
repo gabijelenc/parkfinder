@@ -3979,6 +3979,19 @@ main {
   gap: 8px;
 }
 
+.auth-social-row .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-social-row .btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
 .btn-social-future {
   min-height: 44px;
   padding: 8px 12px;

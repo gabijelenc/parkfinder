@@ -734,6 +734,14 @@
     }
   }
 
+  const googleSignInIcon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 48 48">' +
+    '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' +
+    '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>' +
+    '<path fill="#FBBC05" d="M10.53 28.59A14.27 14.27 0 0 1 9.78 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.8 23.8 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>' +
+    '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+  const passkeySignInIcon = '<svg aria-hidden="true" focusable="false" viewBox="0 -960 960 960" fill="currentColor">' +
+    '<path d="M120-160v-112q0-34 17.5-62.5T184-378q62-31 126-46.5T440-440q20 0 40 1.5t40 4.5q-4 58 21 109.5t73 84.5v80H120ZM760-40l-60-60v-186q-44-13-72-49.5T600-420q0-58 41-99t99-41q58 0 99 41t41 99q0 45-25.5 80T790-290l50 50-60 60 60 60-80 80ZM440-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm300 80q17 0 28.5-11.5T780-440q0-17-11.5-28.5T740-480q-17 0-28.5 11.5T700-440q0 17 11.5 28.5T740-400Z"/></svg>';
+
   function renderAuthModal(feedback) {
     var container = host.q('#authModal');
     if (!container) return;
@@ -812,8 +820,8 @@
 
         (tab === 'login' ? '<div id="alternativeLogin" class="auth-social-box" hidden>' +
           '<div class="auth-social-row">' +
-            '<button type="button" id="authWithGoogle" class="btn btn-secondary" hidden>' + (host.state.lang==='en'?'Continue with Google':'Continuar con Google') + '</button>' +
-            '<button type="button" id="authWithPasskey" class="btn btn-secondary" hidden>' + (host.state.lang==='en'?'Sign in with a passkey':'Ingresar con passkey') + '</button>' +
+            '<button type="button" id="authWithGoogle" class="btn btn-secondary" hidden>' + googleSignInIcon + (host.state.lang==='en'?'Continue with Google':'Continuar con Google') + '</button>' +
+            '<button type="button" id="authWithPasskey" class="btn btn-secondary" hidden>' + passkeySignInIcon + (host.state.lang==='en'?'Sign in with a passkey':'Ingresar con passkey') + '</button>' +
           '</div><div id="alternativeAuthNotice" role="status"></div></div>' : '') +
       '</div>';
 
