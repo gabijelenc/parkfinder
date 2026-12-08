@@ -19,3 +19,26 @@
 .op-heading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 
 .op-tabs{flex-wrap:wrap;column-gap:clamp(8px,2vw,24px)}
+
+.op-heading-actions .btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border:1px solid var(--action-border); background:var(--action-bg); color:var(--action-text);
+}
+.op-heading-actions #opArrivals {
+  --action-bg:#31d6a4; --action-border:#20b88d; --action-text:#05271f;
+  --action-hover:#53e3b6; --action-active:#22bf91;
+}
+.op-heading-actions #opRefresh {
+  --action-bg:#162c40; --action-border:#678297; --action-text:#f4f9fc;
+  --action-hover:#233e55; --action-active:#0e2031;
+}
+.op-heading-actions .btn svg {
+  width:18px; height:18px; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+@media (hover:hover) {
+  .op-heading-actions .btn:hover:enabled { background:var(--action-hover); }
+}
+.op-heading-actions .btn:active:enabled { background:var(--action-active); transform:translateY(1px); }
+.op-heading-actions .btn:focus-visible { outline:3px solid var(--accent-text,#06745a); outline-offset:3px; }
+.op-heading-actions .btn:disabled { opacity:.55; cursor:not-allowed; }
